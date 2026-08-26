@@ -2,314 +2,38 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JSON Transaction Generator</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: #fff;
-            padding: 30px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: auto;
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .card {
-            background: #1e293b;
-            padding: 25px;
-            border-radius: 15px;
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 7px;
-            color: #cbd5e1;
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid #475569;
-            border-radius: 8px;
-            background: #0f172a;
-            color: white;
-            outline: none;
-        }
-
-        input:focus,
-        select:focus {
-            border-color: #38bdf8;
-        }
-
-        button {
-            padding: 11px 18px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            margin-right: 8px;
-            margin-bottom: 8px;
-        }
-
-        .add {
-            background: #22c55e;
-            color: white;
-        }
-
-        .generate {
-            background: #3b82f6;
-            color: white;
-        }
-
-        .copy {
-            background: #f59e0b;
-            color: white;
-        }
-
-        .remove {
-            background: #ef4444;
-            color: white;
-        }
-
-        .transaction {
-            border: 1px solid #475569;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-        }
-
-        .transaction-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .transaction-header h3 {
-            margin: 0;
-        }
-
-        textarea {
-            width: 100%;
-            min-height: 350px;
-            resize: vertical;
-            background: #020617;
-            color: #22c55e;
-            border: 1px solid #475569;
-            border-radius: 10px;
-            padding: 15px;
-            font-family: Consolas, monospace;
-            font-size: 14px;
-        }
-    </style>
+    <title>JSON API</title>
 </head>
-
 <body>
 
-<div class="container">
-
-    <h1>JSON Transaction Generator</h1>
-
-    <div class="card">
-
-        <label>Status</label>
-        <select id="status">
-            <option value="success">success</option>
-            <option value="failed">failed</option>
-        </select>
-
-        <h2>Transactions</h2>
-
-        <div id="transactions"></div>
-
-        <button class="add" onclick="addTransaction()">
-            + Thêm giao dịch
-        </button>
-
-        <button class="generate" onclick="generateJSON()">
-            Tạo JSON
-        </button>
-
-    </div>
-
-    <div class="card">
-
-        <h2>JSON Output</h2>
-
-        <textarea id="output" readonly></textarea>
-
-        <br><br>
-
-        <button class="copy" onclick="copyJSON()">
-            Copy JSON
-        </button>
-
-    </div>
-
-</div>
-
 <script>
+const TOKEN = "123";
 
-let transactionCount = 0;
+const token = new URLSearchParams(
+    window.location.search
+).get("token");
 
-function addTransaction() {
-
-    transactionCount++;
-
-    const container = document.getElementById("transactions");
-
-    const div = document.createElement("div");
-
-    div.className = "transaction";
-
-    div.id = "transaction-" + transactionCount;
-
-    div.innerHTML = `
-        <div class="transaction-header">
-            <h3>Giao dịch #${transactionCount}</h3>
-
-            <button class="remove"
-                    onclick="removeTransaction(${transactionCount})">
-                Xóa
-            </button>
-        </div>
-
-        <label>Transaction ID</label>
-
-        <input
-            type="text"
-            class="transactionID"
-            placeholder="VIT123"
-        >
-
-        <label>Amount</label>
-
-        <input
-            type="number"
-            class="amount"
-            placeholder="100000"
-        >
-
-        <label>Description</label>
-
-        <input
-            type="text"
-            class="description"
-            placeholder="VietinBank GD"
-        >
-
-        <label>Date</label>
-
-        <input
-            type="date"
-            class="date"
-        >
+if (token !== TOKEN) {
+    document.body.innerHTML = `
+        <h1>401 Unauthorized</h1>
+        <p>Invalid token</p>
     `;
-
-    container.appendChild(div);
-}
-
-
-function removeTransaction(id) {
-
-    const transaction = document.getElementById(
-        "transaction-" + id
-    );
-
-    if (transaction) {
-        transaction.remove();
-    }
-}
-
-
-function generateJSON() {
-
-    const status = document.getElementById("status").value;
-
-    const transactions = [];
-
-    document
-        .querySelectorAll(".transaction")
-        .forEach(transaction => {
-
-            const transactionID =
-                transaction
-                .querySelector(".transactionID")
-                .value;
-
-            const amount =
-                Number(
-                    transaction
-                    .querySelector(".amount")
-                    .value
-                );
-
-            const description =
-                transaction
-                .querySelector(".description")
-                .value;
-
-            const date =
-                transaction
-                .querySelector(".date")
-                .value;
-
-            transactions.push({
-                transactionID: transactionID,
-                amount: amount,
-                description: description,
-                date: date
-            });
-
-        });
-
-
-    const result = {
-        status: status,
-        transactions: transactions
+} else {
+    const data = {
+        status: "success",
+        transactions: [
+            {
+                transactionID: "VIT123",
+                amount: 100000,
+                description: "VietinBank GD",
+                date: "2024-06-10"
+            }
+        ]
     };
 
-
-    document.getElementById("output").value =
-        JSON.stringify(result, null, 2);
+    document.body.innerHTML =
+        `<pre>${JSON.stringify(data, null, 2)}</pre>`;
 }
-
-
-function copyJSON() {
-
-    const output =
-        document.getElementById("output");
-
-    if (!output.value) {
-        generateJSON();
-    }
-
-    navigator.clipboard.writeText(output.value);
-
-    alert("Đã copy JSON!");
-}
-
-
-// Tạo sẵn một giao dịch
-addTransaction();
-
 </script>
 
 </body>
