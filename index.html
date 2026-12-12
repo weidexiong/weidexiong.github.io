@@ -1,2474 +1,592 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quizizz - Tư Tưởng Hồ Chí Minh (92 Câu Keyword)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS & RESET
-       ========================================================================== */
-    :root {
-      --bg-dark: #2c1230;
-      --bg-mid: #461a42;
-      --bg-card: #38153b;
-      --bg-card-light: rgba(255, 255, 255, 0.08);
-      --border-soft: rgba(255, 255, 255, 0.14);
-      --text-main: #ffffff;
-      --text-muted: #d8c2db;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập Tư tưởng Hồ Chí Minh</title>
+<meta name="claude:search" content="Ứng dụng trắc nghiệm ôn thi môn Tư tưởng Hồ Chí Minh với 92 câu điền keyword. Chọn chương, làm bài theo kiểu Quizizz có hẹn giờ, chuỗi đúng, quyền trợ giúp, ôn lại câu sai và kho flashcard từ khóa. Giao diện tối hoặc sáng, dùng được trên máy tính và điện thoại.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2fb;--glow:rgba(168,85,247,.18);--surface:rgba(255,255,255,.88);--surface2:rgba(80,40,140,.06);--solid:#fff;
+  --line:rgba(70,40,120,.14);--text:#26173b;--muted:#6a5b82;--brand:#7c3aed;--gold:#b45309;
+  --ok:#059669;--ok-soft:rgba(5,150,105,.12);--bad:#e11d48;--bad-soft:rgba(225,29,72,.1);--shadow:0 12px 32px rgba(60,30,110,.12);
+  --grad:linear-gradient(135deg,#7c3aed,#c026d3);
+  --r:18px;--r2:12px;
+  color-scheme:light dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0a24;--glow:rgba(168,85,247,.28);--surface:rgba(255,255,255,.06);--surface2:rgba(255,255,255,.08);--solid:#2a1239;--line:rgba(255,255,255,.13);--text:#faf5ff;--muted:#c4b2d6;--brand:#a855f7;--gold:#fbbf24;--ok:#34d399;--ok-soft:rgba(52,211,153,.16);--bad:#fb7185;--bad-soft:rgba(251,113,133,.16);--shadow:0 14px 36px rgba(0,0,0,.35);}}
+:root[data-theme="dark"]{--bg:#1a0a24;--glow:rgba(168,85,247,.28);--surface:rgba(255,255,255,.06);--surface2:rgba(255,255,255,.08);--solid:#2a1239;--line:rgba(255,255,255,.13);--text:#faf5ff;--muted:#c4b2d6;--brand:#a855f7;--gold:#fbbf24;--ok:#34d399;--ok-soft:rgba(52,211,153,.16);--bad:#fb7185;--bad-soft:rgba(251,113,133,.16);--shadow:0 14px 36px rgba(0,0,0,.35);}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 520px at 90% -10%,var(--glow),transparent 62%),radial-gradient(700px 420px at -10% 110%,var(--glow),transparent 60%)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,.chcard:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hidden{display:none!important}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+i[data-ic]{display:inline-flex}
+.shell{max-width:1040px;margin:0 auto;padding:14px clamp(12px,3vw,24px) 48px}
 
-      /* Quizizz 4-color palette */
-      --opt-a: #2d70ae;
-      --opt-a-shadow: #1e4d78;
-      --opt-b: #2d9da6;
-      --opt-b-shadow: #1d6c73;
-      --opt-c: #efa929;
-      --opt-c-shadow: #b87c11;
-      --opt-d: #d5546d;
-      --opt-d-shadow: #9e3348;
+/* nav */
+.nav{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand snd" "tabs tabs";gap:12px;align-items:center;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(12px);margin-bottom:18px}
+.brand{grid-area:brand;display:flex;align-items:center;gap:12px;min-width:0}
+.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--grad);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.5px;flex-shrink:0;box-shadow:0 6px 16px rgba(124,58,237,.35)}
+.brand b{display:block;font-size:1.02rem;font-weight:700;line-height:1.2}
+.brand small{color:var(--muted);font-size:.8rem}
+.tabs{grid-area:tabs;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface2);border-radius:14px}
+.tab{padding:10px 12px;border-radius:11px;font-weight:600;font-size:.92rem;color:var(--muted);transition:background .25s,color .25s,box-shadow .25s}
+.tab.on{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.4)}
+.snd{grid-area:snd}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);font-weight:600;font-size:.9rem;transition:background .2s,transform .15s}
+.icon-btn:active{transform:scale(.95)}
+@media (min-width:720px){
+  .nav{grid-template-columns:auto 1fr auto;grid-template-areas:"brand tabs snd"}
+  .tabs{justify-self:center;grid-template-columns:auto auto}.tab{padding:10px 20px}
+}
 
-      --correct: #00c985;
-      --correct-shadow: #008c5c;
-      --wrong: #ff3b5c;
-      --wrong-shadow: #b81d38;
-      --accent: #a855f7;
-      --gold: #fbbf24;
+/* generic */
+.view{animation:rise .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,24px);box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.ptitle{font-size:1.1rem;font-weight:700;margin-bottom:14px}
+.sub{color:var(--muted);font-size:.9rem}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 20px;border-radius:14px;font-weight:700;font-size:1.02rem;color:#fff;transition:transform .15s,box-shadow .15s,filter .2s}
+.btn:active{transform:translateY(3px)}
+.btn.go{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 5px 0 #047857}.btn.go:active{box-shadow:0 2px 0 #047857}
+.btn.re{background:linear-gradient(135deg,#f43f5e,#e11d48);box-shadow:0 5px 0 #9f1239}.btn.re:active{box-shadow:0 2px 0 #9f1239}
+.btn.pr{background:var(--grad);box-shadow:0 5px 0 #6d28d9}.btn.pr:active{box-shadow:0 2px 0 #6d28d9}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+@media (hover:hover){.btn:not(:disabled):hover{filter:brightness(1.07)}.icon-btn:hover,.chcard:hover{background:var(--surface2)}}
 
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-    }
+/* lobby */
+.lobby{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+.chcard{text-align:left;padding:12px 14px;border-radius:var(--r2);border:2px solid var(--line);background:var(--surface2);transition:border-color .2s,background .2s,transform .2s}
+.chcard b{display:block;font-size:.95rem}.chcard span{font-size:.8rem;color:var(--muted)}
+.chcard.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 16%,transparent);transform:translateY(-1px)}
+.row{margin-bottom:16px}.row>strong{display:block;margin-bottom:8px;font-size:.95rem}
+.seg{display:flex;gap:4px;padding:4px;background:var(--surface2);border-radius:14px}
+.seg button{flex:1;padding:9px 6px;border-radius:10px;font-weight:600;font-size:.9rem;color:var(--muted);transition:background .2s,color .2s}
+.seg button.on{background:var(--brand);color:#fff;box-shadow:0 3px 10px rgba(124,58,237,.35)}
+.sw{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:500;font-size:.95rem;margin-bottom:14px}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw i{position:relative;width:46px;height:26px;border-radius:99px;background:var(--line);transition:background .25s;flex-shrink:0}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .25s}
+.sw input:checked+i{background:var(--ok)}.sw input:checked+i::after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:3px solid var(--brand);outline-offset:2px}
+.actions{display:grid;gap:12px;margin-top:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{padding:14px 8px;border-radius:var(--r2);background:var(--surface2);border:1px solid var(--line);text-align:center}
+.stat b{display:block;font-size:1.5rem;font-weight:800;color:var(--gold);line-height:1.2}.stat span{font-size:.8rem;color:var(--muted)}
+.tips{padding:14px;border-radius:var(--r2);background:var(--surface2);font-size:.88rem;color:var(--muted)}
+.tips b{color:var(--text)}.tips p+p{margin-top:6px}
+.kbd{display:inline-block;min-width:22px;padding:0 6px;border-radius:6px;border:1px solid var(--line);background:var(--solid);text-align:center;font-weight:700;font-size:.8rem;color:var(--text)}
+.link-btn{width:100%;margin-top:12px;justify-content:center}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+/* quiz */
+.quiz{display:flex;flex-direction:column;gap:12px}
+.timer{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.timer i{display:block;height:100%;width:100%;border-radius:99px;background:var(--ok);transform-origin:left;transition:background .3s}
+.timer i.warn{background:var(--gold)}.timer i.crit{background:var(--bad)}.timer i.ice{background:#38bdf8}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap}
+.hud>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:.9rem}
+.chip.gold{color:var(--gold)}.chip.streak{color:#ea580c}
+.chip.pop{animation:pop .45s ease}
+@keyframes pop{50%{transform:scale(1.2)}}
+.pus{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pu{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 6px;border-radius:12px;border:1.5px solid var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent);font-weight:700;font-size:.85rem;transition:background .2s,transform .15s,opacity .2s}
+.pu em{font-style:normal;min-width:22px;padding:1px 6px;border-radius:99px;background:var(--brand);color:#fff;font-size:.78rem}
+.pu:active:not(:disabled){transform:scale(.96)}
+.pu.act{background:var(--gold);color:#fff;border-color:var(--gold)}.pu.act em{background:#fff;color:var(--gold)}
+.pu:disabled{opacity:.35;cursor:not-allowed}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,4vw,30px);text-align:center;box-shadow:var(--shadow);min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;animation:rise .3s ease}
+.qtag{padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand);font-size:.78rem;font-weight:700;letter-spacing:.3px}
+.qtext{font-size:clamp(1.05rem,2.4vw,1.4rem);font-weight:700;line-height:1.5;max-width:820px}
+.blank{display:inline-block;width:2.4em;border-bottom:3px solid var(--brand);margin:0 3px;transform:translateY(2px)}
+.opts{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:720px){.opts{grid-template-columns:1fr 1fr;gap:14px}}
+.opt{--c:#2f6fb0;--s:#1f4d7c;position:relative;display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 16px;border-radius:var(--r);background:var(--c);box-shadow:0 5px 0 var(--s);color:#fff;font-weight:600;font-size:clamp(.95rem,1.6vw,1.06rem);text-align:left;transition:transform .12s,box-shadow .12s,opacity .3s,filter .2s}
+.opt:nth-child(2){--c:#1f9aa3;--s:#146a70}.opt:nth-child(3){--c:#c9830a;--s:#8f5b05}.opt:nth-child(4){--c:#cf4a66;--s:#932f45}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--s)}
+.opt .key{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(0,0,0,.22);font-weight:800;font-size:.9rem;flex-shrink:0}
+.opt .txt{flex:1}.opt .mark{display:none;width:26px;height:26px}
+.opt.eli{opacity:.15;pointer-events:none;transform:scale(.97)}
+.opt.dim{opacity:.4}
+.opt.right{--c:#059669;--s:#047857;opacity:1;animation:pulse .5s ease}
+.opt.wrong{--c:#e11d48;--s:#9f1239;opacity:1;animation:shake .4s ease}
+.opt.right .mark,.opt.wrong .mark{display:block}
+@keyframes pulse{50%{transform:scale(1.02)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{position:sticky;bottom:0;z-index:5;margin-top:4px;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:var(--r) var(--r) 0 0;background:var(--solid);border:2px solid var(--ok);border-bottom:0;box-shadow:0 -10px 30px rgba(0,0,0,.18);animation:sheet .3s cubic-bezier(.2,.8,.2,1);display:grid;gap:10px}
+.fb.bad{border-color:var(--bad)}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.fbh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fbt{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;color:var(--ok)}.fb.bad .fbt{color:var(--bad)}
+.fbp{font-weight:800;color:var(--gold)}
+.fbx{padding:10px 14px;border-radius:var(--r2);background:var(--surface2);font-size:.93rem;line-height:1.55;max-height:30vh;overflow-y:auto}
+.fbx strong{color:var(--brand)}
+.fb .btn{width:100%}
+@media (min-width:720px){.fb{border-radius:var(--r);border-bottom:2px solid var(--ok);bottom:12px}.fb.bad{border-bottom-color:var(--bad)}.fb .btn{width:auto;justify-self:end;min-width:200px}}
 
-    body {
-      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #5c2259 0%, var(--bg-mid) 40%, var(--bg-dark) 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.5;
-    }
+/* summary */
+.sumhead{text-align:center;margin-bottom:18px}.sumhead h2{font-size:clamp(1.3rem,3vw,1.8rem);margin-bottom:4px}
+.ring{--p:0;width:132px;height:132px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:104px;height:104px;border-radius:50%;background:var(--solid);display:grid;place-items:center;font-size:1.7rem;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.sumact{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.review{display:grid;gap:10px;max-height:480px;overflow-y:auto;padding-right:2px;margin-top:10px}
+.ritem{padding:12px 14px;border-radius:var(--r2);background:var(--surface2);border-left:5px solid var(--ok)}
+.ritem.bad{border-left-color:var(--bad)}.ritem .q{font-weight:700;margin-bottom:4px;font-size:.95rem}.ritem .m{font-size:.86rem;color:var(--muted)}
+.ritem strong{color:var(--brand)}
 
-    button, input, select {
-      font-family: inherit;
-    }
+/* flash */
+.fctl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.search{flex:1;min-width:200px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--solid);outline:none;transition:border-color .2s}
+.search:focus{border-color:var(--brand)}
+.fch{margin-bottom:20px}.fch h3{font-size:1.02rem;color:var(--brand);padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.fitem{padding:11px 14px;border-radius:var(--r2);background:var(--surface2);border:1px solid var(--line);margin-bottom:8px;font-size:.93rem}
+.kw{display:inline;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold);font-weight:700;cursor:pointer;transition:background .25s,color .25s}
+.hidekw .kw:not(.rev){color:transparent;background:color-mix(in srgb,var(--brand) 40%,transparent);user-select:none}
 
-    .hidden {
-      display: none !important;
-    }
+/* toast + confetti */
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-140%);z-index:50;max-width:92vw;padding:11px 20px;border-radius:99px;background:var(--text);color:var(--bg);font-weight:600;font-size:.92rem;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
 
-    /* Confetti Canvas */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
-    }
-
-    /* Custom Toast Message (No alert()) */
-    #toast-box {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-100px);
-      background: rgba(20, 8, 24, 0.95);
-      border: 2px solid var(--accent);
-      color: #fff;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-weight: 700;
-      z-index: 10000;
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      text-align: center;
-      max-width: 90vw;
-    }
-    #toast-box.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* ==========================================================================
-       2. LAYOUT CONTAINERS
-       ========================================================================== */
-    .app-container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 16px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top Navigation (Lobby & Flashcards) */
-    .top-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    .brand-badge {
-      background: linear-gradient(135deg, #a855f7, #ec4899);
-      padding: 4px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
-    }
-
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-muted);
-      border: 1px solid var(--border-soft);
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-size: 0.95rem;
-    }
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-    }
-    .nav-btn.active {
-      background: linear-gradient(135deg, #9333ea, #c026d3);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.45);
-    }
-
-    /* ==========================================================================
-       3. LOBBY SCREEN
-       ========================================================================== */
-    .lobby-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 20px;
-    }
-
-    .panel {
-      background: rgba(26, 9, 30, 0.65);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-    }
-
-    .panel-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #fff;
-    }
-
-    .chapter-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .chapter-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 2px solid transparent;
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: left;
-      color: #fff;
-    }
-    .chapter-card:hover {
-      background: rgba(255, 255, 255, 0.12);
-      transform: translateY(-2px);
-    }
-    .chapter-card.selected {
-      background: rgba(168, 85, 247, 0.22);
-      border-color: #c084fc;
-      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
-    }
-    .chapter-card .ch-name {
-      font-weight: 700;
-      font-size: 0.98rem;
-      display: block;
-    }
-    .chapter-card .ch-count {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .option-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .pill-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-muted);
-      border: 1px solid var(--border-soft);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-size: 0.9rem;
-    }
-    .pill-btn.active {
-      background: var(--opt-b);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 3px 0 var(--opt-b-shadow);
-    }
-
-    /* Toggle Switch */
-    .switch-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .switch {
-      position: relative;
-      width: 46px;
-      height: 26px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      transition: 0.25s;
-      flex-shrink: 0;
-    }
-    .switch::after {
-      content: '';
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 20px;
-      height: 20px;
-      background: #fff;
-      border-radius: 50%;
-      transition: 0.25s;
-    }
-    input[type="checkbox"]:checked + .switch {
-      background: var(--correct);
-    }
-    input[type="checkbox"]:checked + .switch::after {
-      transform: translateX(20px);
-    }
-
-    /* 3D Primary Action Buttons */
-    .btn-3d {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 15px 22px;
-      border: none;
-      border-radius: var(--radius-md);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      transition: transform 0.1s, box-shadow 0.1s, filter 0.2s;
-    }
-    .btn-3d:active {
-      transform: translateY(4px);
-    }
-    .btn-start {
-      background: linear-gradient(135deg, #00c985, #00a86b);
-      box-shadow: 0 6px 0 #007348;
-      margin-top: 8px;
-    }
-    .btn-start:active {
-      box-shadow: 0 2px 0 #007348;
-    }
-    .btn-wrong-mode {
-      background: linear-gradient(135deg, #f43f5e, #e11d48);
-      box-shadow: 0 6px 0 #9f1239;
-      margin-top: 12px;
-    }
-    .btn-wrong-mode:active {
-      box-shadow: 0 2px 0 #9f1239;
-    }
-    .btn-wrong-mode:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* Stats Cards */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .stat-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      text-align: center;
-    }
-    .stat-val {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-    .stat-lbl {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       4. QUIZ SCREEN (QUIZIZZ STYLE)
-       ========================================================================== */
-    .quiz-wrapper {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 14px;
-    }
-
-    /* Top Timer Bar */
-    .timer-track {
-      width: 100%;
-      height: 10px;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .timer-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #00c985, #fbbf24, #ff3b5c);
-      background-size: 200% 100%;
-      border-radius: 999px;
-      transition: width 0.1s linear;
-    }
-    .timer-fill.frozen {
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
-    }
-
-    /* HUD Bar */
-    .hud-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-soft);
-    }
-
-    .hud-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .hud-chip {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .streak-chip {
-      background: linear-gradient(135deg, #f97316, #ef4444);
-      transition: transform 0.2s;
-    }
-    .streak-chip.pop {
-      animation: streakPop 0.45s ease;
-    }
-    @keyframes streakPop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.28); }
-      100% { transform: scale(1); }
-    }
-
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid var(--border-soft);
-      color: #fff;
-      padding: 7px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: 0.2s;
-    }
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    /* Power-ups Bar */
-    .powerups-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .powerup-btn {
-      background: rgba(168, 85, 247, 0.2);
-      border: 2px solid #c084fc;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-    .powerup-btn:hover:not(:disabled) {
-      background: rgba(168, 85, 247, 0.4);
-      transform: translateY(-2px);
-    }
-    .powerup-btn.active-pu {
-      background: var(--gold);
-      color: #2c1230;
-      border-color: #fff;
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.6);
-    }
-    .powerup-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    /* Question Card */
-    .question-card {
-      background: rgba(20, 7, 24, 0.72);
-      border: 2px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 26px 24px;
-      text-align: center;
-      min-height: 155px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      animation: fadeSlideIn 0.28s ease;
-    }
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .q-chapter-tag {
-      background: rgba(168, 85, 247, 0.28);
-      color: #e9d5ff;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    .q-text {
-      font-size: clamp(1.1rem, 2.3vw, 1.45rem);
-      font-weight: 700;
-      line-height: 1.5;
-      max-width: 850px;
-    }
-
-    /* 4 Quizizz Answer Tiles */
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      flex: 1;
-    }
-
-    .option-tile {
-      position: relative;
-      border: none;
-      border-radius: var(--radius-lg);
-      padding: 20px 18px;
-      color: #fff;
-      font-size: clamp(0.98rem, 1.6vw, 1.12rem);
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-align: left;
-      min-height: 92px;
-      transition: transform 0.1s, box-shadow 0.1s, opacity 0.25s, filter 0.2s;
-    }
-    .option-tile:hover:not(:disabled) {
-      filter: brightness(1.08);
-    }
-    .option-tile:active:not(:disabled) {
-      transform: translateY(5px);
-    }
-
-    .opt-0 { background: var(--opt-a); box-shadow: 0 7px 0 var(--opt-a-shadow); }
-    .opt-0:active:not(:disabled) { box-shadow: 0 2px 0 var(--opt-a-shadow); }
-
-    .opt-1 { background: var(--opt-b); box-shadow: 0 7px 0 var(--opt-b-shadow); }
-    .opt-1:active:not(:disabled) { box-shadow: 0 2px 0 var(--opt-b-shadow); }
-
-    .opt-2 { background: var(--opt-c); box-shadow: 0 7px 0 var(--opt-c-shadow); }
-    .opt-2:active:not(:disabled) { box-shadow: 0 2px 0 var(--opt-c-shadow); }
-
-    .opt-3 { background: var(--opt-d); box-shadow: 0 7px 0 var(--opt-d-shadow); }
-    .opt-3:active:not(:disabled) { box-shadow: 0 2px 0 var(--opt-d-shadow); }
-
-    .opt-key {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .option-tile.eliminated {
-      opacity: 0.18;
-      pointer-events: none;
-      transform: scale(0.96);
-    }
-    .option-tile.dimmed {
-      opacity: 0.35;
-    }
-    .option-tile.is-correct {
-      background: var(--correct) !important;
-      box-shadow: 0 7px 0 var(--correct-shadow), 0 0 24px rgba(0, 201, 133, 0.6) !important;
-      opacity: 1 !important;
-    }
-    .option-tile.is-wrong {
-      background: var(--wrong) !important;
-      box-shadow: 0 7px 0 var(--wrong-shadow), 0 0 20px rgba(255, 59, 92, 0.5) !important;
-      opacity: 1 !important;
-    }
-
-    /* Feedback Banner & Explanation */
-    .feedback-panel {
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      animation: fadeSlideIn 0.22s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .feedback-panel.correct {
-      background: rgba(0, 201, 133, 0.18);
-      border: 2px solid var(--correct);
-    }
-    .feedback-panel.wrong {
-      background: rgba(255, 59, 92, 0.18);
-      border: 2px solid var(--wrong);
-    }
-    .feedback-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .feedback-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-    .feedback-points {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--gold);
-    }
-    .feedback-explain {
-      background: rgba(0, 0, 0, 0.28);
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      font-size: 0.98rem;
-      line-height: 1.55;
-      color: #f3e8ff;
-    }
-    .feedback-explain strong {
-      color: #fde047;
-    }
-    .next-btn {
-      align-self: flex-end;
-      width: auto;
-      min-width: 180px;
-      padding: 12px 24px;
-      background: linear-gradient(135deg, #a855f7, #ec4899);
-      box-shadow: 0 5px 0 #7e22ce;
-    }
-    .next-btn:active {
-      box-shadow: 0 2px 0 #7e22ce;
-    }
-
-    /* ==========================================================================
-       5. SUMMARY SCREEN
-       ========================================================================== */
-    .summary-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    .summary-header h2 {
-      font-size: 1.9rem;
-      margin-bottom: 6px;
-    }
-    .summary-metrics {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .accuracy-bar-wrap {
-      background: rgba(255, 255, 255, 0.12);
-      height: 22px;
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      margin-bottom: 18px;
-    }
-    .bar-correct {
-      background: var(--correct);
-      height: 100%;
-      transition: width 0.6s ease;
-    }
-    .bar-wrong {
-      background: var(--wrong);
-      height: 100%;
-      transition: width 0.6s ease;
-    }
-    .summary-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .summary-actions .btn-3d {
-      flex: 1;
-      min-width: 180px;
-    }
-
-    .review-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 460px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .review-item {
-      background: rgba(255, 255, 255, 0.06);
-      border-left: 5px solid var(--correct);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-    }
-    .review-item.wrong {
-      border-left-color: var(--wrong);
-    }
-    .review-q {
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .review-meta {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    /* ==========================================================================
-       6. FLASHCARD & KEYWORD REPOSITORY
-       ========================================================================== */
-    .flash-controls {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      align-items: center;
-    }
-    .search-input {
-      flex: 1;
-      min-width: 220px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border-soft);
-      color: #fff;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      font-size: 0.98rem;
-      outline: none;
-    }
-    .search-input:focus {
-      border-color: #c084fc;
-    }
-    .flash-chapter-block {
-      margin-bottom: 22px;
-    }
-    .flash-chapter-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fde047;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .flash-item {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      margin-bottom: 8px;
-      line-height: 1.6;
-    }
-    .kw-blank {
-      display: inline-block;
-      background: rgba(253, 224, 71, 0.2);
-      color: #fde047;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .hide-keywords .kw-blank:not(.revealed) {
-      color: transparent;
-      background: rgba(192, 132, 252, 0.45);
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
-      user-select: none;
-    }
-    .hide-keywords .kw-blank:not(.revealed):hover {
-      background: rgba(192, 132, 252, 0.7);
-    }
-
-    /* ==========================================================================
-       7. RESPONSIVE DESIGN
-       ========================================================================== */
-    @media (max-width: 820px) {
-      .lobby-grid {
-        grid-template-columns: 1fr;
-      }
-      .options-grid {
-        grid-template-columns: 1fr;
-      }
-      .summary-metrics {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .option-tile {
-        min-height: 72px;
-        padding: 15px 14px;
-      }
-      .next-btn {
-        width: 100%;
-      }
-    }
-  </style>
+@media (max-width:860px){.lobby{grid-template-columns:1fr}}
+@media (max-width:420px){.chip{padding:6px 10px;font-size:.84rem}.pu{font-size:.78rem;flex-direction:column;gap:2px}.metrics .stat b{font-size:1.2rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <canvas id="confetti-canvas"></canvas>
-  <div id="toast-box"></div>
+<canvas id="confetti"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
 
-  <div class="app-container">
-    <!-- TOP NAV -->
-    <header class="top-nav" id="main-nav">
-      <div class="brand">
-        <span>⚡ Quizizz</span>
-        <span class="brand-badge">Tư Tưởng HCM</span>
-      </div>
-      <div class="nav-tabs">
-        <button class="nav-btn active" id="tab-lobby" onclick="switchView('lobby')">🎮 Luyện Trắc Nghiệm</button>
-        <button class="nav-btn" id="tab-flash" onclick="switchView('flash')">📚 Kho Keyword & Flashcard</button>
-        <button class="icon-btn" id="nav-sound-btn" onclick="toggleSound()">🔊 Âm thanh: Bật</button>
-      </div>
-    </header>
+<div class="shell">
+  <header class="nav" id="nav">
+    <div class="brand"><span class="logo">HCM</span><div><b>Ôn tập Tư tưởng Hồ Chí Minh</b><small>92 câu keyword</small></div></div>
+    <nav class="tabs">
+      <button class="tab on" id="tab-lobby" onclick="switchView('lobby')">Luyện trắc nghiệm</button>
+      <button class="tab" id="tab-flash" onclick="switchView('flash')">Kho keyword</button>
+    </nav>
+    <button class="icon-btn snd" onclick="toggleSound()" aria-label="Bật hoặc tắt âm thanh"></button>
+  </header>
 
-    <!-- ==================== VIEW 1: LOBBY ==================== -->
-    <main id="view-lobby">
-      <div class="lobby-grid">
-        <!-- Left: Quiz Setup -->
-        <section class="panel">
-          <div class="panel-title">📂 Chọn Chương Ôn Tập (92 câu đầy đủ)</div>
-          <div class="chapter-grid" id="chapter-selector"></div>
-
-          <div class="option-row">
-            <strong>📝 Số lượng câu hỏi:</strong>
-            <div class="pill-group" id="count-selector">
-              <button class="pill-btn" data-count="10">10 câu</button>
-              <button class="pill-btn active" data-count="20">20 câu</button>
-              <button class="pill-btn" data-count="40">40 câu</button>
-              <button class="pill-btn" data-count="all">Toàn bộ</button>
-            </div>
+  <main id="view-lobby" class="view">
+    <div class="lobby">
+      <section class="panel">
+        <div class="ptitle">Chọn chương ôn tập</div>
+        <div class="chgrid" id="chapters"></div>
+        <div class="row"><strong>Số lượng câu hỏi</strong>
+          <div class="seg" id="counts">
+            <button data-c="10">10 câu</button><button data-c="20" class="on">20 câu</button><button data-c="40">40 câu</button><button data-c="all">Toàn bộ</button>
           </div>
-
-          <div class="option-row">
-            <label class="switch-label">
-              <input type="checkbox" id="opt-timer" checked hidden />
-              <span class="switch"></span>
-              <span>⏱️ Chế độ hẹn giờ (20 giây / câu)</span>
-            </label>
-          </div>
-
-          <div class="option-row">
-            <label class="switch-label">
-              <input type="checkbox" id="opt-shuffle" checked hidden />
-              <span class="switch"></span>
-              <span>🔀 Trộn câu hỏi & xáo trộn đáp án A/B/C/D</span>
-            </label>
-          </div>
-
-          <button class="btn-3d btn-start" onclick="startQuiz(false)">🚀 BẮT ĐẦU CHƠI NGAY</button>
-          <button class="btn-3d btn-wrong-mode" id="btn-review-wrong" onclick="startQuiz(true)">
-            🎯 Ôn lại câu làm sai (<span id="wrong-count-btn">0</span> câu)
-          </button>
-        </section>
-
-        <!-- Right: Personal Stats & Tips -->
-        <aside class="panel">
-          <div class="panel-title">🏆 Thống Kê Cá Nhân</div>
-          <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-val" id="stat-highscore">0</div>
-              <div class="stat-lbl">Điểm cao nhất</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val" id="stat-accuracy">0%</div>
-              <div class="stat-lbl">Tỷ lệ chính xác</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val" id="stat-answered">0</div>
-              <div class="stat-lbl">Tổng câu đã làm</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val" id="stat-wrong" style="color: #ff6b81;">0</div>
-              <div class="stat-lbl">Câu cần ôn lại</div>
-            </div>
-          </div>
-
-          <div style="background: rgba(255,255,255,0.06); padding: 14px; border-radius: 14px; font-size: 0.92rem; color: var(--text-muted); line-height: 1.6;">
-            <strong style="color: #fde047;">⌨️ Phím tắt nhanh trên máy tính:</strong><br/>
-            • Bấm phím <strong>1, 2, 3, 4</strong> để chọn nhanh đáp án A, B, C, D.<br/>
-            • Bấm <strong>Enter</strong> hoặc <strong>Space</strong> để sang câu tiếp theo.<br/>
-            • Đạt mỗi <strong>5 câu đúng liên tiếp (Streak 🔥)</strong> sẽ được tặng thêm 1 Power-up ngẫu nhiên!
-          </div>
-
-          <button class="icon-btn" style="margin-top: 14px; width: 100%;" onclick="resetStats()">🗑️ Xóa lịch sử thống kê</button>
-        </aside>
-      </div>
-    </main>
-
-    <!-- ==================== VIEW 2: QUIZ GAMEPLAY ==================== -->
-    <main id="view-quiz" class="quiz-wrapper hidden">
-      <!-- Timer bar -->
-      <div class="timer-track" id="timer-track">
-        <div class="timer-fill" id="timer-fill"></div>
-      </div>
-
-      <!-- HUD -->
-      <div class="hud-bar">
-        <div class="hud-group">
-          <button class="icon-btn" onclick="exitQuiz()">⬅ Thoát</button>
-          <div class="hud-chip" id="hud-progress">Câu 1 / 20</div>
-          <div class="hud-chip" id="hud-timer">⏱️ 20s</div>
         </div>
-        <div class="hud-group">
-          <div class="hud-chip streak-chip" id="hud-streak">🔥 0</div>
-          <div class="hud-chip" style="color: var(--gold);" id="hud-score">⭐ 0</div>
-          <button class="icon-btn" id="quiz-sound-btn" onclick="toggleSound()">🔊</button>
+        <label class="sw"><input type="checkbox" id="opt-timer" checked><i></i><span>Hẹn giờ 20 giây mỗi câu</span></label>
+        <label class="sw"><input type="checkbox" id="opt-shuffle" checked><i></i><span>Trộn câu hỏi và đáp án</span></label>
+        <div class="actions">
+          <button class="btn go" onclick="startQuiz(false)">Bắt đầu</button>
+          <button class="btn re" id="btn-wrong" onclick="startQuiz(true)">Ôn lại câu sai (<span id="wrong-n">0</span>)</button>
         </div>
-      </div>
-
-      <!-- Power-ups -->
-      <div class="powerups-bar">
-        <button class="powerup-btn" id="pu-5050" onclick="usePowerup('5050')">✂️ 50:50 (<span id="pu-5050-cnt">1</span>)</button>
-        <button class="powerup-btn" id="pu-x2" onclick="usePowerup('x2')">⚡ x2 Điểm (<span id="pu-x2-cnt">1</span>)</button>
-        <button class="powerup-btn" id="pu-freeze" onclick="usePowerup('freeze')">❄️ Đóng băng (<span id="pu-freeze-cnt">1</span>)</button>
-      </div>
-
-      <!-- Question Card -->
-      <div class="question-card" id="question-card">
-        <span class="q-chapter-tag" id="q-chapter">CHƯƠNG I</span>
-        <div class="q-text" id="q-text">Đang tải câu hỏi...</div>
-      </div>
-
-      <!-- 4 Options -->
-      <div class="options-grid" id="options-grid"></div>
-
-      <!-- Feedback Banner -->
-      <div class="feedback-panel hidden" id="feedback-panel">
-        <div class="feedback-header">
-          <div class="feedback-title" id="feedback-title">Chính xác!</div>
-          <div class="feedback-points" id="feedback-points">+1000 điểm</div>
+      </section>
+      <aside class="panel">
+        <div class="ptitle">Thống kê cá nhân</div>
+        <div class="stats">
+          <div class="stat"><b id="st-high">0</b><span>Điểm cao nhất</span></div>
+          <div class="stat"><b id="st-acc">0%</b><span>Tỷ lệ đúng</span></div>
+          <div class="stat"><b id="st-ans">0</b><span>Câu đã làm</span></div>
+          <div class="stat"><b id="st-wrong" style="color:var(--bad)">0</b><span>Câu cần ôn</span></div>
         </div>
-        <div class="feedback-explain" id="feedback-explain"></div>
-        <button class="btn-3d next-btn" id="btn-next" onclick="nextQuestion()">Câu tiếp theo ➔</button>
-      </div>
-    </main>
-
-    <!-- ==================== VIEW 3: SUMMARY ==================== -->
-    <main id="view-summary" class="panel hidden">
-      <div class="summary-header">
-        <h2 id="sum-title">🎉 Hoàn Thành Xuất Sắc!</h2>
-        <p style="color: var(--text-muted);" id="sum-subtitle">Bạn đã hoàn thành lượt ôn tập</p>
-      </div>
-
-      <div class="summary-metrics">
-        <div class="stat-box">
-          <div class="stat-val" id="sum-score">0</div>
-          <div class="stat-lbl">Tổng điểm</div>
+        <div class="tips">
+          <p><b>Phím tắt trên máy tính</b></p>
+          <p><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> <span class="kbd">4</span> chọn đáp án A, B, C, D.</p>
+          <p><span class="kbd">Enter</span> hoặc <span class="kbd">Space</span> sang câu tiếp theo.</p>
+          <p>Cứ 5 câu đúng liên tiếp sẽ được tặng thêm 1 quyền trợ giúp ngẫu nhiên.</p>
         </div>
-        <div class="stat-box">
-          <div class="stat-val" id="sum-acc" style="color: var(--correct);">0%</div>
-          <div class="stat-lbl">Độ chính xác</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="sum-correct-ratio">0/0</div>
-          <div class="stat-lbl">Số câu đúng</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="sum-max-streak" style="color: #fb923c;">🔥 0</div>
-          <div class="stat-lbl">Chuỗi dài nhất</div>
-        </div>
+        <button class="icon-btn link-btn" id="btn-reset" onclick="resetStats()">Xóa lịch sử thống kê</button>
+      </aside>
+    </div>
+  </main>
+
+  <main id="view-quiz" class="view quiz hidden">
+    <div class="timer" id="timer"><i id="tfill"></i></div>
+    <div class="hud">
+      <div><button class="icon-btn" onclick="exitQuiz()"><i data-ic="back"></i>Thoát</button><span class="chip" id="hud-prog"></span></div>
+      <div>
+        <span class="chip" id="chip-time"><i data-ic="clock"></i><b id="hud-time">20s</b></span>
+        <span class="chip streak" id="chip-streak"><i data-ic="flame"></i><b id="hud-streak">0</b></span>
+        <span class="chip gold"><i data-ic="star"></i><b id="hud-score">0</b></span>
+        <button class="icon-btn snd" onclick="toggleSound()" aria-label="Bật hoặc tắt âm thanh"></button>
       </div>
-
-      <div class="accuracy-bar-wrap">
-        <div class="bar-correct" id="bar-correct" style="width: 50%;"></div>
-        <div class="bar-wrong" id="bar-wrong" style="width: 50%;"></div>
-      </div>
-
-      <div class="summary-actions">
-        <button class="btn-3d btn-start" onclick="startQuiz(false)">🔄 Chơi lại</button>
-        <button class="btn-3d btn-wrong-mode" id="sum-btn-wrong" onclick="startQuiz(true)">🎯 Ôn ngay câu sai</button>
-        <button class="btn-3d" style="background: #6b21a8; box-shadow: 0 6px 0 #4c1d95;" onclick="switchView('lobby')">🏠 Về trang chủ</button>
-      </div>
-
-      <div class="option-row">
-        <strong style="font-size: 1.05rem;">📋 Xem lại chi tiết câu đã làm:</strong>
-        <div class="pill-group">
-          <button class="pill-btn active" id="filter-all" onclick="renderReviewList('all')">Tất cả</button>
-          <button class="pill-btn" id="filter-wrong" onclick="renderReviewList('wrong')">Chỉ câu sai</button>
-        </div>
-      </div>
-      <div class="review-list" id="review-list"></div>
-    </main>
-
-    <!-- ==================== VIEW 4: FLASHCARD & KEYWORD REPO ==================== -->
-    <main id="view-flash" class="panel hidden">
-      <div class="panel-title">📚 Kho Keyword & Flashcard Tự Kiểm Tra (Toàn bộ 6 ảnh tài liệu)</div>
-      <div class="flash-controls">
-        <input type="text" id="flash-search" class="search-input" placeholder="🔍 Tìm kiếm từ khóa, tác phẩm, câu nói..." oninput="renderFlashcards()" />
-        <button class="nav-btn active" id="btn-toggle-kw" onclick="toggleHideKeywords()">🙈 Ẩn từ khóa in đậm (Bấm vào từ để lật)</button>
-      </div>
-      <div id="flash-container"></div>
-    </main>
-  </div>
-
-  <script>
-    /* ==========================================================================
-       1. COMPLETE QUESTION BANK (92 QUESTIONS - 100% FROM 6 SOURCE IMAGES)
-       ========================================================================== */
-    const QUESTIONS = [
-      // ==================== CHƯƠNG I (9 câu) ====================
-      {
-        id: 1, chapter: 'c1', chapterName: 'CHƯƠNG I',
-        q: 'Cách mạng Tháng Mười Nga năm 1917 có ý nghĩa nào sau đây đối với các dân tộc phương Đông?',
-        options: ['Thức tỉnh các dân tộc châu Á', 'Chấm dứt hoàn toàn chủ nghĩa thực dân cũ', 'Thành lập ngay Mặt trận Việt Minh', 'Giải phóng toàn bộ các nước châu Phi'],
-        answer: 0,
-        explain: 'Cách mạng Tháng Mười Nga 1917 <strong>“thức tỉnh các dân tộc châu Á”</strong>.'
-      },
-      {
-        id: 2, chapter: 'c1', chapterName: 'CHƯƠNG I',
-        q: 'Cuộc cách mạng vô sản ở nước Nga nêu tấm gương sáng về sự giải phóng các dân tộc bị áp bức, “mở ra trước mắt họ [___]”.',
-        options: [
-          'thời đại cách mạng chống đế quốc, thời đại giải phóng dân tộc',
-          'thời đại công nghiệp hóa, hiện đại hóa toàn cầu',
-          'thời đại hòa bình, hợp tác và phát triển',
-          'thời đại đấu tranh nghị trường hòa bình'
-        ],
-        answer: 0,
-        explain: 'Cuộc cách mạng vô sản ở nước Nga mở ra trước mắt họ <strong>“thời đại cách mạng chống đế quốc, thời đại giải phóng dân tộc”</strong>.'
-      },
-      {
-        id: 3, chapter: 'c1', chapterName: 'CHƯƠNG I',
-        q: 'Hồ Chí Minh đã đúc kết chân lý: “Dân ta có một [___]. Đó là một truyền thống quý báu của ta...”',
-        options: ['lòng nồng nàn yêu nước', 'tinh thần đoàn kết sắt son', 'ý chí tự lực tự cường', 'lòng căm thù giặc sâu sắc'],
-        answer: 0,
-        explain: 'HCM đã đúc kết chân lý: “Dân ta có một <strong>lòng nồng nàn yêu nước</strong>. Đó là...”'
-      },
-      {
-        id: 4, chapter: 'c1', chapterName: 'CHƯƠNG I',
-        q: 'Điền từ vào câu nói của Hồ Chí Minh: “Ai cũng có ít hay nhiều [___].”',
-        options: ['lòng ái quốc', 'tinh thần cách mạng', 'ý thức giai cấp', 'lòng tự tôn dân tộc'],
-        answer: 0,
-        explain: '“Ai cũng có ít hay nhiều <strong>lòng ái quốc</strong>.”'
-      },
-      {
-        id: 5, chapter: 'c1', chapterName: 'CHƯƠNG I',
-        q: 'Câu nói: “Chỉ có những người cách mạng chân chính mới thu hái được nhiều điều hiểu biết quý báu của các đời trước để lại.” là của ai?',
-        options: ['V.I. Lênin', 'C. Mác', 'Ph. Ăngghen', 'Hồ Chí Minh'],
-        answer: 0,
-        explain: 'Câu nói về <strong>người cách mạng chân chính</strong> thu hái hiểu biết quý báu của các đời trước là của <strong>V.I. Lênin</strong>.'
-      },
-      {
-        id: 6, chapter: 'c1', chapterName: 'CHƯƠNG I',
-        q: 'Với Chủ nghĩa Tam dân của Tôn Trung Sơn, Hồ Chí Minh đã kế thừa “những điều [___] với [___] của nước ta”.',
-        options: ['thích hợp / điều kiện', 'gần gũi / hoàn cảnh', 'tương đồng / lịch sử', 'tiến bộ / văn hóa'],
-        answer: 0,
-        explain: 'Chủ nghĩa Tam dân của Tôn Trung Sơn: “những điều <strong>thích hợp</strong> với <strong>điều kiện</strong> của nước ta” (Lưu ý mẹo: 1 câu khác điền <strong>“phù hợp thực tiễn”</strong>).'
-      },
-      {
-        id: 7, chapter: 'c1', chapterName: 'CHƯƠNG I',
-        q: 'Trong bài “Con đường dẫn tôi đến chủ nghĩa Lênin”, Hồ Chí Minh viết: “Tôi [___] Lênin vì Lênin là một người yêu nước vĩ đại đã giải phóng [___]...”',
-        options: ['kính yêu / đồng bào mình', 'khâm phục / giai cấp vô sản', 'tin tưởng / nhân dân Nga', 'ngưỡng mộ / các dân tộc'],
-        answer: 0,
-        explain: 'Bài <strong>Con đường dẫn tôi đến chủ nghĩa Lênin</strong>: “Tôi <strong>kính yêu</strong> Lênin vì Lênin là một người yêu nước vĩ đại đã giải phóng <strong>đồng bào mình</strong>...”'
-      },
-      {
-        id: 8, chapter: 'c1', chapterName: 'CHƯƠNG I',
-        q: 'Trong bài “Con đường dẫn tôi đến chủ nghĩa Lênin”, lý do Hồ Chí Minh tham gia Đảng Xã hội Pháp là vì các “ông bà” ấy đã tỏ [___] với tôi, với cuộc đấu tranh của...',
-        options: ['đồng tình', 'ủng hộ', 'thiện chí', 'hợp tác'],
-        answer: 0,
-        explain: '“Tôi tham gia Đảng Xã hội Pháp chẳng qua là vì các ‘ông bà’ ấy đã tỏ <strong>đồng tình</strong> với tôi, với cuộc đấu tranh của...”'
-      },
-      {
-        id: 9, chapter: 'c1', chapterName: 'CHƯƠNG I',
-        q: 'Điền từ vào câu nói của Hồ Chí Minh: “Lúc đầu, chính là [___], chứ chưa phải chủ nghĩa cộng sản đã đưa tôi tin theo Lênin, tin theo Quốc tế thứ ba.”',
-        options: ['chủ nghĩa yêu nước', 'tinh thần quốc tế vô sản', 'khát vọng tự do', 'ý thức giai cấp công nhân'],
-        answer: 0,
-        explain: '“Lúc đầu, chính là <strong>chủ nghĩa yêu nước</strong>, chứ chưa phải chủ nghĩa cộng sản đã đưa tôi tin theo Lênin, tin theo Quốc tế thứ ba.”'
-      },
-
-      // ==================== CHƯƠNG II (33 câu) ====================
-      {
-        id: 10, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Ai đã nói: “Tự do cho đồng bào tôi, độc lập cho Tổ quốc tôi, đấy là tất cả những điều tôi muốn; đấy là tất cả những điều tôi hiểu.”?',
-        options: ['Hồ Chí Minh', 'Phan Bội Châu', 'Phan Châu Trinh', 'Trần Phú'],
-        answer: 0,
-        explain: '<strong>Hồ Chí Minh</strong> nói: “Tự do cho đồng bào tôi, độc lập cho Tổ quốc tôi, đấy là tất cả những điều tôi muốn; đấy là tất cả những điều tôi hiểu.”'
-      },
-      {
-        id: 11, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Tháng 5/1941, Hội nghị lần thứ tám Ban chấp hành Trung ương Đảng, viết thư Kính cáo đồng bào, chỉ rõ: “trong lúc này quyền lợi [___] cao hơn hết thảy”.',
-        options: ['dân tộc giải phóng', 'giai cấp công nhân', 'ruộng đất nông dân', 'nhân dân lao động'],
-        answer: 0,
-        explain: '5/1941, <strong>Hội nghị lần thứ tám Ban chấp hành Trung ương Đảng</strong>, thư <strong>Kính cáo đồng bào</strong>: “trong lúc này quyền lợi <strong>dân tộc giải phóng</strong> cao hơn hết thảy”.'
-      },
-      {
-        id: 12, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền từ vào Tuyên ngôn Độc lập: “... Toàn thể dân Việt Nam quyết đem tất cả [___] để giữ vững quyền tự do và độc lập ấy.”',
-        options: [
-          'tinh thần và lực lượng, tính mạng và của cải',
-          'trí tuệ và sức lực, xương máu và tài sản',
-          'ý chí và nghị lực, tâm huyết và của cải',
-          'tinh thần và vật chất, sinh mạng và tài lực'
-        ],
-        answer: 0,
-        explain: '“... Toàn thể dân Việt Nam quyết đem tất cả <strong>tinh thần và lực lượng, tính mạng và của cải</strong> để giữ vững quyền tự do và độc lập ấy.”'
-      },
-      {
-        id: 13, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền từ vào câu nói của Hồ Chí Minh: “... [___] cho Tổ quốc và [___] cho đất nước.”',
-        options: ['Toàn vẹn lãnh thổ / độc lập', 'Thống nhất non sông / tự do', 'Hòa bình vĩnh viễn / phồn vinh', 'Độc lập hoàn toàn / hạnh phúc'],
-        answer: 0,
-        explain: 'HCM: “... <strong>Toàn vẹn lãnh thổ</strong> cho Tổ quốc và <strong>độc lập</strong> cho đất nước.”'
-      },
-      {
-        id: 14, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Lời kêu gọi toàn quốc kháng chiến của Hồ Chí Minh khẳng định quyết tâm nào?',
-        options: [
-          '“Không! Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ”',
-          '“Dù phải đốt cháy cả dãy Trường Sơn cũng phải kiên quyết giành cho được độc lập”',
-          '“Nước Việt Nam là một, dân tộc Việt Nam là một, sông có thể cạn, núi có thể mòn”',
-          '“Hễ là người Việt Nam thì phải đứng lên đánh thực dân Pháp để cứu Tổ quốc”'
-        ],
-        answer: 0,
-        explain: 'HCM ra lời kêu gọi: <strong>“Không! Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ”</strong>.'
-      },
-      {
-        id: 15, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Chân lý lớn nhất của thời đại theo tư tưởng Hồ Chí Minh là gì?',
-        options: [
-          '“Không có gì quý hơn độc lập tự do”',
-          '“Đoàn kết, đoàn kết, đại đoàn kết”',
-          '“Dân làm gốc, nước lấy dân làm nền”',
-          '“Cách mạng là sự nghiệp của quần chúng”'
-        ],
-        answer: 0,
-        explain: 'Chân lý lớn nhất của thời đại: <strong>“Không có gì quý hơn độc lập tự do”</strong>.'
-      },
-      {
-        id: 16, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Năm 1987, UNESCO tôn vinh Hồ Chí Minh không chỉ là Anh hùng giải phóng [___] mà còn là Nhà văn hóa kiệt xuất. (Chú ý mẹo điền từ)',
-        options: ['dân tộc', 'dân tộc Việt Nam', 'nhân loại', 'các nước thuộc địa'],
-        answer: 0,
-        explain: 'HCM không chỉ là Anh hùng giải phóng <strong>dân tộc</strong> (Mẹo thi 1987: <strong>không điền Việt Nam</strong>).'
-      },
-      {
-        id: 17, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Theo HCM: “Chính do [___] mà quân đội và nhân dân ta... xây dựng một nước Việt Nam độc lập, thống nhất, dân chủ, tự do, [___], một nước Việt Nam dân chủ mới”.',
-        options: ['tinh thần yêu nước / phú cường', 'lòng căm thù giặc / giàu mạnh', 'sức mạnh đoàn kết / văn minh', 'chủ nghĩa anh hùng / thịnh vượng'],
-        answer: 0,
-        explain: '“Chính do <strong>tinh thần yêu nước</strong> mà quân đội và nhân dân ta... xây dựng một nước Việt Nam độc lập, thống nhất, dân chủ, tự do, <strong>phú cường</strong>, một nước Việt Nam dân chủ mới”.'
-      },
-      {
-        id: 18, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền tiếp câu nói của Hồ Chí Minh: “Nước độc lập mà dân không hưởng hạnh phúc tự do, thì...”',
-        options: [
-          'độc lập cũng chẳng có nghĩa lý gì',
-          'nước đó chưa thể gọi là cường quốc',
-          'cách mạng vẫn chưa thực sự thành công',
-          'nhân dân sẽ không còn tin tưởng chính quyền'
-        ],
-        answer: 0,
-        explain: 'HCM: <strong>“Nước độc lập mà dân không hưởng hạnh phúc tự do, thì độc lập cũng chẳng có nghĩa lý gì”</strong>.'
-      },
-      {
-        id: 19, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Mục tiêu thiết thực hàng đầu về đời sống nhân dân mà Hồ Chí Minh nhấn mạnh là gì?',
-        options: ['“ăn no mặc đủ”', '“nhà cao cửa rộng”', '“phú quý vinh hoa”', '“công nghiệp hiện đại”'],
-        answer: 0,
-        explain: 'Mục tiêu thiết thực hàng đầu HCM nhấn mạnh cho nhân dân là <strong>“ăn no mặc đủ”</strong>.'
-      },
-      {
-        id: 20, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền từ: “Yêu Tổ quốc, yêu nhân dân phải gắn liền với yêu chủ nghĩa xã hội, vì có tiến lên [___] thì nhân dân ta...”',
-        options: ['chủ nghĩa xã hội', 'nền kinh tế thị trường', 'chế độ dân chủ tư sản', 'hội nhập quốc tế'],
-        answer: 0,
-        explain: '“Yêu Tổ quốc, yêu nhân dân phải gắn liền với yêu chủ nghĩa xã hội, vì có tiến lên <strong>chủ nghĩa xã hội</strong> thì nhân dân ta...”'
-      },
-      {
-        id: 21, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Thời điểm nào Người cùng Trung ương Đảng khẳng định: “Trong lúc này... không giải quyết được vấn đề dân tộc giải phóng, không đòi được độc lập, tự do...”?',
-        options: ['5/1941', '2/1930', '8/1945', '12/1946'],
-        answer: 0,
-        explain: '<strong>5/1941</strong>, Người cùng <strong>Trung ương Đảng</strong> khẳng định: “Trong lúc này... không giải quyết được <strong>vấn đề dân tộc giải phóng</strong>, không đòi được độc lập, tự do...”'
-      },
-      {
-        id: 22, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'HCM nhận xét: “Cách mệnh Pháp cũng như cách mệnh Mỹ, nghĩa là [___], tiếng là cộng hòa và dân chủ, kỳ thực trong thì nó [___], ngoài thì nó [___].”',
-        options: [
-          'cách mệnh tư bản, cách mệnh không đến nơi / tước lục công nông / áp bức thuộc địa',
-          'cách mệnh nửa vời, cách mệnh chưa triệt để / bóc lột nông dân / xâm lược láng giềng',
-          'cách mệnh dân chủ, cách mệnh tư sản / đàn áp nhân dân / nô dịch phương Đông',
-          'cách mệnh giai cấp, cách mệnh không hoàn chỉnh / bóc lột thợ thuyền / cai trị thuộc địa'
-        ],
-        answer: 0,
-        explain: 'Keyword: <strong>cách mệnh tư bản, cách mệnh không đến nơi</strong>; trong thì <strong>tước lục công nông</strong>, ngoài thì <strong>áp bức thuộc địa</strong>.'
-      },
-      {
-        id: 23, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Trong tác phẩm nào Hồ Chí Minh viết: “Chỉ có giải phóng giai cấp vô sản thì mới giải phóng được dân tộc...”?',
-        options: ['Cuộc kháng chiến', 'Đường cách mệnh', 'Bản án chế độ thực dân Pháp', 'Nhật ký trong tù'],
-        answer: 0,
-        explain: 'Trong <strong>Cuộc kháng chiến</strong>, HCM viết: “Chỉ có <strong>giải phóng giai cấp vô sản</strong> thì mới <strong>giải phóng được dân tộc</strong>...”'
-      },
-      {
-        id: 24, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền từ vào câu nói của HCM (tài liệu Chương II mục 15 ghi chú: Nói về vai trò đoàn kết): “Muốn cứu nước và giải phóng dân tộc không còn con đường nào khác [___]”.',
-        options: [
-          'con đường cách mạng vô sản',
-          'con đường cách mạng tư sản dân quyền',
-          'con đường cải cách ôn hòa',
-          'con đường đấu tranh bất bạo động'
-        ],
-        answer: 0,
-        explain: '<strong>Nói về vai trò đoàn kết</strong> (mục 15 Chương II): “Muốn cứu nước và giải phóng dân tộc không còn con đường nào khác <strong>con đường cách mạng vô sản</strong>”.'
-      },
-      {
-        id: 25, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền từ: “Sửa cái xã hội cũ đã... Nhưng biết cách làm, biết [___] mà làm thì chắc làm được, thế thì không khó...”',
-        options: ['đồng tâm hiệp lực', 'tự lực cánh sinh', 'dựa vào quần chúng', 'đoàn kết nhất trí'],
-        answer: 0,
-        explain: '“Sửa cái xã hội cũ đã... Nhưng biết cách làm, biết <strong>đồng tâm hiệp lực</strong> mà làm thì chắc làm được, thế thì không khó...”'
-      },
-      {
-        id: 26, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Theo Hồ Chí Minh: “... trở về nước, đi vào quần chúng, [___], đưa họ ra đấu tranh giành tự do độc lập”.',
-        options: [
-          'thức tỉnh họ, tổ chức họ, đoàn kết họ, huấn luyện họ',
-          'tuyên truyền họ, giác ngộ họ, lãnh đạo họ, vũ trang họ',
-          'vận động họ, tập hợp họ, giáo dục họ, dẫn dắt họ',
-          'khơi dậy họ, liên kết họ, bồi dưỡng họ, chỉ huy họ'
-        ],
-        answer: 0,
-        explain: 'HCM: “... trở về nước, đi vào quần chúng, <strong>thức tỉnh họ, tổ chức họ, đoàn kết họ, huấn luyện họ</strong>, đưa họ ra đấu tranh giành tự do độc lập”.'
-      },
-      {
-        id: 27, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền từ vào câu nói: “[___] thì quân lính nào, súng ống nào cũng không chống lại nổi...”',
-        options: ['Dân khí mạnh', 'Lòng dân vững', 'Sức dân lớn', 'Quân đội mạnh'],
-        answer: 0,
-        explain: '“<strong>Dân khí mạnh</strong> thì quân lính nào, súng ống nào cũng không chống lại nổi...”'
-      },
-      {
-        id: 28, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền từ: “... [___] thì chưa phân giai cấp, nghĩa là sĩ, nông, công, thương đều nhất trí chống lại cường quyền”.',
-        options: ['dân tộc cách mệnh', 'giai cấp cách mệnh', 'xã hội cách mệnh', 'thế giới cách mệnh'],
-        answer: 0,
-        explain: '“... <strong>dân tộc cách mệnh</strong> thì chưa phân giai cấp, nghĩa là sĩ, nông, công, thương đều nhất trí chống lại cường quyền”.'
-      },
-      {
-        id: 29, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền từ vào nhận định của Hồ Chí Minh: “... [___] là tay không chân không rồi...”',
-        options: ['công nông', 'nông dân', 'vô sản', 'dân nghèo'],
-        answer: 0,
-        explain: '“... <strong>công nông</strong> là tay không chân không rồi...”'
-      },
-      {
-        id: 30, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Theo Hồ Chí Minh, ai là gốc của cách mệnh?',
-        options: ['Công nông', 'Tư sản dân tộc', 'Học trò, nhà buôn nhỏ, điền chủ nhỏ', 'Trí thức yêu nước'],
-        answer: 0,
-        explain: 'Ai là <strong>gốc</strong> cách mệnh? => <strong>Công nông</strong>.'
-      },
-      {
-        id: 31, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Theo Hồ Chí Minh, ai là bầu bạn cách mệnh của công nông?',
-        options: ['Học trò, nhà buôn nhỏ, điền chủ nhỏ', 'Tư sản dân tộc', 'Công nhân và nông dân', 'Địa chủ phong kiến'],
-        answer: 0,
-        explain: 'Ai là <strong>bầu bạn</strong> cách mệnh? => <strong>Học trò, nhà buôn nhỏ, điền chủ nhỏ</strong>.'
-      },
-      {
-        id: 32, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Theo Hồ Chí Minh, ai là đồng minh cách mệnh?',
-        options: ['Tư sản dân tộc', 'Công nông', 'Học trò, nhà buôn nhỏ', 'Tư sản mại bản'],
-        answer: 0,
-        explain: 'Ai là <strong>đồng minh</strong> cách mệnh? => <strong>Tư sản dân tộc</strong>.'
-      },
-      {
-        id: 33, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: '“... học trò, nhà buôn nhỏ, điền chủ nhỏ cũng bị tư sản áp bức, song không cực khổ bằng công nông; 3 hạng ấy chỉ là [___] thôi”.',
-        options: ['bầu bạn cách mệnh của công nông', 'đồng minh cách mệnh của công nông', 'gốc rễ cách mệnh của dân tộc', 'lực lượng dự bị của cách mệnh'],
-        answer: 0,
-        explain: '3 hạng ấy (<strong>học trò, nhà buôn nhỏ, điền chủ nhỏ</strong>) chỉ là <strong>bầu bạn cách mệnh của công nông</strong> thôi.'
-      },
-      {
-        id: 34, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền từ: “Tất cả sinh lực của [___] đều lấy ở các xứ thuộc địa...”',
-        options: ['chủ nghĩa tư bản quốc tế', 'chủ nghĩa đế quốc phương Tây', 'giai cấp tư sản cầm quyền', 'chế độ thực dân phong kiến'],
-        answer: 0,
-        explain: '“Tất cả sinh lực của <strong>chủ nghĩa tư bản quốc tế</strong> đều lấy ở các xứ thuộc địa...”'
-      },
-      {
-        id: 35, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền từ vào hình ảnh ví von của Hồ Chí Minh: “... [___] đang tập trung ở các thuộc địa”.',
-        options: [
-          'nọc độc và sức sống của con rắn độc tư bản chủ nghĩa',
-          'sức mạnh và nguồn lợi của con đỉa hai vòi đế quốc',
-          'tài nguyên và nhân lực của chế độ thực dân cũ',
-          'bản chất và quyền lực của chủ nghĩa đế quốc'
-        ],
-        answer: 0,
-        explain: '“... <strong>nọc độc và sức sống của con rắn độc tư bản chủ nghĩa</strong> đang tập trung ở các thuộc địa”.'
-      },
-      {
-        id: 36, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Điền từ: “... Liên minh phương Đông tương lai, khối liên minh này sẽ là [___]”.',
-        options: [
-          'một trong những cái cánh của cách mạng vô sản',
-          'lực lượng nòng cốt của phong trào giải phóng dân tộc',
-          'ngọn cờ đầu của cách mạng thế giới',
-          'chỗ dựa vững chắc của Quốc tế Cộng sản'
-        ],
-        answer: 0,
-        explain: '“... Liên minh phương Đông tương lai, khối liên minh này sẽ là <strong>một trong những cái cánh của cách mạng vô sản</strong>”.'
-      },
-      {
-        id: 37, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Ai nói: “Sự giải phóng của giai cấp công nhân phải là sự nghiệp của bản thân giai cấp công nhân”?',
-        options: ['C. Mác', 'V.I. Lênin', 'Ph. Ăngghen', 'Hồ Chí Minh'],
-        answer: 0,
-        explain: 'Câu nói “Sự giải phóng của giai cấp công nhân phải là sự nghiệp của bản thân giai cấp công nhân” là của <strong>C. Mác</strong>.'
-      },
-      {
-        id: 38, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Hồ Chí Minh kêu gọi: “Toàn quốc đồng bào hãy đứng dậy [___]”.',
-        options: [
-          'đem sức ta mà tự giải phóng cho ta',
-          'đoàn kết một lòng đánh đuổi giặc ngoại xâm',
-          'hy sinh tất cả vì nền độc lập tự do',
-          'cùng nhau tiến bước dưới cờ Mặt trận Việt Minh'
-        ],
-        answer: 0,
-        explain: 'HCM kêu gọi: <strong>“Toàn quốc đồng bào hãy đứng dậy đem sức ta mà tự giải phóng cho ta”</strong>.'
-      },
-      {
-        id: 39, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: '“Kháng chiến trường kỳ gian khổ đồng thời lại phải [___]. Cố nhiên sự giúp đỡ của các nước bạn là [___], nhưng không được ỷ lại... Một dân tộc không tự lực cánh sinh mà cứ [___] thì không xứng đáng được độc lập”.',
-        options: [
-          'tự lực cánh sinh / quan trọng / ngồi chờ dân tộc khác giúp đỡ',
-          'tự cường tự lập / cần thiết / dựa dẫm vào nước ngoài',
-          'độc lập tự chủ / quý báu / trông chờ vào viện trợ quốc tế',
-          'tự lực tự cường / to lớn / ỷ lại vào phong trào thế giới'
-        ],
-        answer: 0,
-        explain: 'Keyword: <strong>tự lực cánh sinh</strong>, sự giúp đỡ của các nước bạn là <strong>quan trọng</strong>, không được <strong>ngồi chờ dân tộc khác giúp đỡ</strong>.'
-      },
-      {
-        id: 40, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Hồ Chí Minh khẳng định quan điểm nào về bạo lực cách mạng?',
-        options: [
-          '“cần dùng bạo lực cách mạng chống lại bạo lực phản cách mạng”',
-          '“chỉ dùng đấu tranh vũ trang để giải quyết mọi mâu thuẫn”',
-          '“tuyệt đối không sử dụng bạo lực trong đấu tranh giành chính quyền”',
-          '“chờ thời cơ hòa bình để tiếp quản chính quyền từ thực dân”'
-        ],
-        answer: 0,
-        explain: 'Hồ Chí Minh: <strong>“cần dùng bạo lực cách mạng chống lại bạo lực phản cách mạng”</strong>.'
-      },
-      {
-        id: 41, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Ai là người nói câu “bạo lực là bà đỡ”?',
-        options: ['C. Mác', 'V.I. Lênin', 'Hồ Chí Minh', 'Ph. Ăngghen'],
-        answer: 0,
-        explain: '<strong>C. Mác</strong>: <strong>“bạo lực là bà đỡ”</strong>.'
-      },
-      {
-        id: 42, chapter: 'c2', chapterName: 'CHƯƠNG II',
-        q: 'Hình thức của bạo lực cách mạng theo tư tưởng Hồ Chí Minh bao gồm những gì?',
-        options: [
-          'Đấu tranh chính trị và đấu tranh vũ trang',
-          'Đấu tranh ngoại giao và đấu tranh kinh tế',
-          'Đấu tranh nghị trường và tổng bãi công',
-          'Đấu tranh tư tưởng và đấu tranh văn hóa'
-        ],
-        answer: 0,
-        explain: 'Hình thức của bạo lực cách mạng bao gồm cả <strong>đấu tranh chính trị</strong> và <strong>đấu tranh vũ trang</strong>.'
-      },
-
-      // ==================== CHƯƠNG III (2 câu) ====================
-      {
-        id: 43, chapter: 'c34', chapterName: 'CHƯƠNG III',
-        q: 'Hồ Chí Minh định nghĩa ngắn gọn: “Chủ nghĩa xã hội là lấy [___] làm của chung...”',
-        options: ['nhà máy, xe lửa, ngân hàng...', 'ruộng đất, hầm mỏ, đồn điền...', 'trường học, bệnh viện, công sở...', 'công cụ, tư liệu, tài nguyên...'],
-        answer: 0,
-        explain: 'HCM: <strong>“Chủ nghĩa xã hội là lấy nhà máy, xe lửa, ngân hàng... làm của chung...”</strong>'
-      },
-      {
-        id: 44, chapter: 'c34', chapterName: 'CHƯƠNG III',
-        q: 'Theo Hồ Chí Minh: “[___] là một điều kiện của CNXH...”',
-        options: ['Chế độ làm khoán', 'Chế độ bao cấp', 'Chế độ công hữu tuyệt đối', 'Chế độ hợp tác hóa'],
-        answer: 0,
-        explain: '<strong>Hồ Chí Minh</strong>: “<strong>Chế độ làm khoán</strong> là một điều kiện của CNXH...”'
-      },
-
-      // ==================== CHƯƠNG IV (6 câu) ====================
-      {
-        id: 45, chapter: 'c34', chapterName: 'CHƯƠNG IV',
-        q: 'Điền từ: “[___], khi quần chúng rộng rãi thừa nhận chính sách...”',
-        options: [
-          'Chỉ trong đấu tranh và công tác hằng ngày',
-          'Chỉ trong học tập và rèn luyện lý luận',
-          'Chỉ trong hội nghị và sinh hoạt Đảng',
-          'Chỉ trong kháng chiến và kiến quốc'
-        ],
-        answer: 0,
-        explain: '“<strong>Chỉ trong đấu tranh và công tác hằng ngày</strong>, khi quần chúng rộng rãi thừa nhận chính sách...”'
-      },
-      {
-        id: 46, chapter: 'c34', chapterName: 'CHƯƠNG IV',
-        q: 'Điền từ: “Đảng vừa lo tính công việc... đến những việc nhỏ như [___] cần thiết cho đời sống hằng ngày của nhân dân”.',
-        options: ['tương cà mắm muối', 'cơm áo gạo tiền', 'củi lửa gạo dầu', 'ăn ở đi lại'],
-        answer: 0,
-        explain: '“Đảng vừa lo tính công việc... đến những việc nhỏ như <strong>tương cà mắm muối</strong> cần thiết cho đời sống hằng ngày của nhân dân”.'
-      },
-      {
-        id: 47, chapter: 'c34', chapterName: 'CHƯƠNG IV',
-        q: 'Điền từ: “Sự lãnh đạo trong mọi công tác thiết thực của Đảng, ắt phải [___]”.',
-        options: [
-          'từ trong quần chúng ra, trở lại nơi quần chúng',
-          'từ trên xuống dưới, tập trung thống nhất',
-          'từ thực tiễn cách mạng, kiểm nghiệm qua lý luận',
-          'từ chi bộ cơ sở, báo cáo lên Trung ương'
-        ],
-        answer: 0,
-        explain: '“Sự lãnh đạo trong mọi công tác thiết thực của <strong>Đảng, ắt phải từ trong quần chúng ra, trở lại nơi quần chúng</strong>”.'
-      },
-      {
-        id: 48, chapter: 'c34', chapterName: 'CHƯƠNG IV',
-        q: '“Đối với mọi vấn đề, mọi người [___] của mình... quyền tự do tư tưởng hóa ra [___]”.',
-        options: [
-          'tự do bày tỏ ý kiến / quyền tự do phục tùng chân lý',
-          'thẳng thắn phê bình / quyền tự do ngôn luận',
-          'dân chủ thảo luận / quyền tự do hành động',
-          'tích cực đóng góp / quyền tự do sáng tạo'
-        ],
-        answer: 0,
-        explain: '“Đối với mọi vấn đề, mọi người <strong>tự do bày tỏ ý kiến</strong> của mình... <strong>quyền tự do tư tưởng hóa ra quyền tự do phục tùng chân lý</strong>”.'
-      },
-      {
-        id: 49, chapter: 'c34', chapterName: 'CHƯƠNG IV',
-        q: 'HCM: “... Nếu không có [___] thì sẽ sinh cái tệ người này ủy cho người kia, người kia ủy cho người nọ, kết quả là không ai thi hành...”',
-        options: ['cá nhân phụ trách', 'tập thể lãnh đạo', 'kỷ luật nghiêm minh', 'kiểm tra giám sát'],
-        answer: 0,
-        explain: '“... <strong>Nếu không có cá nhân phụ trách thì sẽ sinh cái tệ người này ủy cho người kia, người kia ủy cho người nọ, kết quả là không ai thi hành</strong>...”'
-      },
-      {
-        id: 50, chapter: 'c34', chapterName: 'CHƯƠNG IV',
-        q: 'Về đoàn kết thống nhất trong Đảng, Hồ Chí Minh căn dặn cán bộ, đảng viên phải như thế nào?',
-        options: ['“sống với nhau có tình, có nghĩa”', '“phê bình nghiêm khắc, không nể nang”', '“tuyệt đối phục tùng cấp trên”', '“hòa thuận, tránh mọi tranh luận”'],
-        answer: 0,
-        explain: 'Đoàn kết thống nhất trong Đảng: <strong>“sống với nhau có tình, có nghĩa”</strong>.'
-      },
-
-      // ==================== CHƯƠNG V (11 câu) ====================
-      {
-        id: 51, chapter: 'c56', chapterName: 'CHƯƠNG V',
-        q: 'Trong Chương V, Hồ Chí Minh khẳng định: “ai cũng có ít hay nhiều [___]”.',
-        options: ['tấm lòng yêu nước', 'tinh thần cộng đồng', 'ý thức dân tộc', 'lòng tự hào dân tộc'],
-        answer: 0,
-        explain: 'HCM: <strong>“ai cũng có ít hay nhiều tấm lòng yêu nước”</strong>.'
-      },
-      {
-        id: 52, chapter: 'c56', chapterName: 'CHƯƠNG V',
-        q: 'Trong tác phẩm Thường thức chính trị, HCM viết: “[___] là kiên quyết giữ gìn quyền độc lập, tự do và đất đai toàn vẹn của nước mình...”',
-        options: ['Tinh thần yêu nước', 'Chủ nghĩa dân tộc', 'Nghĩa vụ công dân', 'Lòng tự tôn dân tộc'],
-        answer: 0,
-        explain: 'Trong Thường thức chính trị, HCM: “<strong>Tinh thần yêu nước</strong> là kiên quyết giữ gìn quyền độc lập, tự do và đất đai toàn vẹn của nước mình...”'
-      },
-      {
-        id: 53, chapter: 'c56', chapterName: 'CHƯƠNG V',
-        q: 'Ai nói câu: “Con người là chủ thể sáng tạo ra lịch sử” và “Vô sản các nước trên thế giới liên hiệp lại”?',
-        options: ['C. Mác', 'V.I. Lênin', 'Hồ Chí Minh', 'Ph. Ăngghen'],
-        answer: 0,
-        explain: '<strong>C. Mác</strong>: “Con người là chủ thể sáng tạo ra lịch sử”, “Vô sản <strong>các nước</strong> trên thế giới liên hiệp lại”.'
-      },
-      {
-        id: 54, chapter: 'c56', chapterName: 'CHƯƠNG V',
-        q: 'Ai nói câu: “Vô sản các dân tộc bị áp bức trên thế giới đoàn kết lại”?',
-        options: ['V.I. Lênin', 'C. Mác', 'Hồ Chí Minh', 'Ph. Ăngghen'],
-        answer: 0,
-        explain: '<strong>Lênin</strong>: “Vô sản <strong>các dân tộc bị áp bức</strong> trên thế giới đoàn kết lại” (Phân biệt với C.Mác: các nước).'
-      },
-      {
-        id: 55, chapter: 'c56', chapterName: 'CHƯƠNG V',
-        q: 'Câu nói nổi tiếng “Lấy dân làm gốc” là của ai?',
-        options: ['Nguyễn Trãi', 'Trần Quốc Tuấn', 'Lý Thường Kiệt', 'Hồ Chí Minh'],
-        answer: 0,
-        explain: '<strong>Nguyễn Trãi</strong>: “Lấy dân <strong>làm gốc</strong>”.'
-      },
-      {
-        id: 56, chapter: 'c56', chapterName: 'CHƯƠNG V',
-        q: 'Câu nói nổi tiếng “Khoan thư sức dân” là của ai?',
-        options: ['Hưng Đạo Vương Trần Quốc Tuấn', 'Nguyễn Trãi', 'Lê Lợi', 'Quang Trung'],
-        answer: 0,
-        explain: '<strong>Hưng Đạo Vương Trần Quốc Tuấn</strong>: “Khoan thư sức dân”.'
-      },
-      {
-        id: 57, chapter: 'c56', chapterName: 'CHƯƠNG V',
-        q: 'Câu “Dễ trăm lần không dân cũng chịu, khó vạn lần dân liệu cũng xong” là của ai?',
-        options: ['Nhà thơ Thanh Tịnh', 'Hồ Chí Minh', 'Tố Hữu', 'Nguyễn Trãi'],
-        answer: 0,
-        explain: 'Nhà thơ <strong>Thanh Tịnh</strong>: “Dễ trăm lần không dân cũng chịu, khó vạn lần dân liệu cũng xong”.'
-      },
-      {
-        id: 58, chapter: 'c56', chapterName: 'CHƯƠNG V',
-        q: 'Theo mẹo ôn thi Chương V trong tài liệu, ngoại trừ các câu đặc trưng của Mác, Lênin, Nguyễn Trãi, Trần Quốc Tuấn, Thanh Tịnh thì các câu trích dẫn còn lại thường là của ai?',
-        options: ['Hồ Chí Minh', 'Ph. Ăngghen', 'Trường Chinh', 'Tôn Trung Sơn'],
-        answer: 0,
-        explain: 'Mẹo Chương V: Sau khi loại trừ Mác, Lênin, Nguyễn Trãi, Trần Quốc Tuấn, Thanh Tịnh => Còn lại của <strong>Hồ Chí Minh</strong>.'
-      },
-      {
-        id: 59, chapter: 'c56', chapterName: 'CHƯƠNG V',
-        q: 'Cơ sở thực tiễn của tư tưởng đại đoàn kết: Công xã Pari (cách mạng vô sản đầu tiên) và “Sự thất bại của các phong trào cách mạng Việt Nam là do [___]”.',
-        options: ['sự đơn độc', 'thiếu vũ khí', 'thiếu tài chính', 'sự chia rẽ địa phương'],
-        answer: 0,
-        explain: 'Cơ sở thực tiễn: Công xã Pari – cách mạng vô sản đầu tiên, “Sự thất bại của các phong trào cách mạng Việt Nam là do <strong>sự đơn độc</strong>”.'
-      },
-      {
-        id: 60, chapter: 'c56', chapterName: 'CHƯƠNG V',
-        q: 'Trong tư tưởng đại đoàn kết, Chiến lược có đặc điểm gì để phân biệt với thủ đoạn chính trị (giành chính quyền)?',
-        options: ['Cơ bản, nhất quán, xuyên suốt', 'Linh hoạt, tạm thời, ngắn hạn', 'Tình thế, cục bộ, tức thời', 'Bí mật, khéo léo, mềm dẻo'],
-        answer: 0,
-        explain: '<strong>Chiến lược: cơ bản, nhất quán, xuyên suốt</strong> phân biệt với <strong>thủ đoạn</strong> chính trị: <strong>giành chính quyền</strong>.'
-      },
-      {
-        id: 61, chapter: 'c56', chapterName: 'CHƯƠNG V',
-        q: 'Mẹo cực quan trọng: Trong Chương Đại đoàn kết, cơ sở nào là quan trọng nhất? Còn ở các chương còn lại, cơ sở nào là quan trọng nhất?',
-        options: [
-          'Đại đoàn kết: truyền thống dân tộc cố kết cộng đồng; Các chương còn lại: chủ nghĩa Mác - Lênin',
-          'Đại đoàn kết: chủ nghĩa Mác - Lênin; Các chương còn lại: truyền thống dân tộc',
-          'Tất cả các chương đều lấy văn hóa phương Đông làm quan trọng nhất',
-          'Đại đoàn kết: tinh hoa văn hóa nhân loại; Các chương còn lại: thực tiễn Việt Nam'
-        ],
-        answer: 0,
-        explain: 'Chương <strong>Đại đoàn kết</strong>: truyền thống <strong>dân tộc cố kết cộng đồng</strong> là quan trọng nhất; các chương <strong>còn lại: chủ nghĩa Mác - Lênin</strong> quan trọng nhất.'
-      },
-
-      // ==================== CHƯƠNG VI (1 câu) ====================
-      {
-        id: 62, chapter: 'c56', chapterName: 'CHƯƠNG VI',
-        q: 'Trong tác phẩm Thường thức chính trị (1953), HCM viết: “... do [___]... Nhân dân [___] nắm chính quyền... Thế là [___].”',
-        options: [
-          'nhân dân làm chủ / là ông chủ / dân chủ',
-          'Đảng lãnh đạo / là lực lượng / tự do',
-          'nhà nước quản lý / là người bầu / công bằng',
-          'quần chúng quyết định / là chủ thể / bình đẳng'
-        ],
-        answer: 0,
-        explain: 'Trong <strong>Thường thức chính trị (1953)</strong>, HCM: “... do <strong>nhân dân làm chủ</strong>... Nhân dân <strong>là ông chủ</strong> nắm chính quyền... Thế là <strong>dân chủ</strong>.”'
-      },
-
-      // ==================== CHƯƠNG VII (25 câu) ====================
-      {
-        id: 63, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Những câu trích dẫn liên quan đến định nghĩa văn hóa của Hồ Chí Minh thường được trích từ tác phẩm nào?',
-        options: ['Nhật ký trong tù', 'Đường cách mệnh', 'Sửa đổi lối làm việc', 'Đạo đức cách mạng'],
-        answer: 0,
-        explain: 'Liên quan đến văn hóa trích trong <strong>“Nhật ký trong tù”</strong>.'
-      },
-      {
-        id: 64, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Điền từ vào định nghĩa văn hóa: “[___] cũng như mục đích của cuộc sống... Văn hóa là sự tổng hợp của mọi phương thức sinh hoạt cùng với biểu hiện của nó mà loài người đã sản sinh ra nhằm [___] những nhu cầu đời sống và đòi hỏi của sự sinh tồn.”',
-        options: ['Vì lẽ sinh tồn / thích ứng', 'Vì sự phát triển / đáp ứng', 'Vì mục tiêu sống / thỏa mãn', 'Vì lẽ tự nhiên / phù hợp'],
-        answer: 0,
-        explain: '“<strong>Vì lẽ sinh tồn</strong> cũng như mục đích của cuộc sống... nhằm <strong>thích ứng</strong> những nhu cầu đời sống và đòi hỏi của sự sinh tồn.”'
-      },
-      {
-        id: 65, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Thứ tự 5 điểm lớn định hướng xây dựng nền văn hóa dân tộc của Hồ Chí Minh là gì?',
-        options: [
-          '1. Tâm lý -> 2. Luân lý -> 3. Xã hội -> 4. Chính trị -> 5. Kinh tế',
-          '1. Kinh tế -> 2. Chính trị -> 3. Xã hội -> 4. Luân lý -> 5. Tâm lý',
-          '1. Chính trị -> 2. Tâm lý -> 3. Luân lý -> 4. Kinh tế -> 5. Xã hội',
-          '1. Luân lý -> 2. Tâm lý -> 3. Chính trị -> 4. Xã hội -> 5. Kinh tế'
-        ],
-        answer: 0,
-        explain: 'Thứ tự 5 điểm lớn: 1. Xây dựng <strong>tâm lý</strong> -> 2. <strong>luân lý</strong> -> 3. <strong>xã hội</strong> -> 4. <strong>chính trị</strong> -> 5. <strong>kinh tế</strong>.'
-      },
-      {
-        id: 66, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Trong 5 điểm lớn xây dựng văn hóa dân tộc, Xây dựng tâm lý và Xây dựng luân lý lần lượt là gì?',
-        options: [
-          'Tâm lý: tinh thần độc lập tự cường; Luân lý: biết hy sinh mình, làm lợi cho quần chúng',
-          'Tâm lý: dân quyền; Luân lý: phúc lợi của nhân dân',
-          'Tâm lý: biết hy sinh mình; Luân lý: tinh thần độc lập tự cường',
-          'Tâm lý: nâng cao dân trí; Luân lý: phát triển kinh tế'
-        ],
-        answer: 0,
-        explain: '1. Xây dựng <strong>tâm lý</strong>: tinh thần độc lập tự cường. 2. Xây dựng <strong>luân lý</strong>: biết hy sinh mình, làm lợi cho quần chúng.'
-      },
-      {
-        id: 67, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Trong 5 điểm lớn xây dựng văn hóa dân tộc, Xây dựng xã hội và Xây dựng chính trị lần lượt là gì?',
-        options: [
-          'Xã hội: mọi sự nghiệp liên quan đến phúc lợi của nhân dân; Chính trị: dân quyền',
-          'Xã hội: dân quyền; Chính trị: tinh thần độc lập tự cường',
-          'Xã hội: biết hy sinh mình; Chính trị: xây dựng kinh tế',
-          'Xã hội: xóa mù chữ; Chính trị: xây dựng Đảng'
-        ],
-        answer: 0,
-        explain: '3. Xây dựng <strong>xã hội</strong>: mọi sự nghiệp có liên quan đến phúc lợi của nhân dân trong xã hội. 4. Xây dựng <strong>chính trị</strong>: dân quyền.'
-      },
-      {
-        id: 68, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Điền tiếp câu nói của Hồ Chí Minh về văn nghệ: “Xã hội thế nào, [___]”.',
-        options: ['văn nghệ thế ấy...', 'con người thế ấy...', 'đạo đức thế ấy...', 'chính trị thế ấy...'],
-        answer: 0,
-        explain: '“<strong>Xã hội thế nào, văn nghệ thế ấy...</strong>”'
-      },
-      {
-        id: 69, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Điền từ: “[___] của nhân dân nâng cao... Nâng cao [___] của nhân dân cũng là một việc...”',
-        options: ['Trình độ văn hóa', 'Đời sống vật chất', 'Ý thức chính trị', 'Năng lực sản xuất'],
-        answer: 0,
-        explain: '“<strong>Trình độ văn hóa</strong> của nhân dân nâng cao... Nâng cao <strong>trình độ văn hóa</strong> của nhân dân cũng là một việc...”'
-      },
-      {
-        id: 70, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Điền từ: “nếu [___] mà phát triển đến cực điểm thì tức là đến chỗ [___] nó...”',
-        options: ['dân tộc hóa / thế giới hóa', 'hiện đại hóa / toàn cầu hóa', 'khoa học hóa / đại chúng hóa', 'truyền thống hóa / quốc tế hóa'],
-        answer: 0,
-        explain: '“nếu <strong>dân tộc hóa</strong> mà phát triển đến cực điểm thì tức là đến chỗ <strong>thế giới hóa</strong> nó...”'
-      },
-      {
-        id: 71, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: '“Văn hóa phục vụ ai? Cố nhiên, chúng ta phải nói là [___]...; [___] là những người sáng tạo, công nông là những người sáng tạo...”',
-        options: ['phục vụ công nông binh / Quần chúng', 'phục vụ nhân dân / Trí thức', 'phục vụ cách mạng / Văn nghệ sĩ', 'phục vụ Tổ quốc / Thanh niên'],
-        answer: 0,
-        explain: '“Văn hóa phục vụ ai? Cố nhiên, chúng ta phải nói là <strong>phục vụ công nông binh</strong>...”; “<strong>Quần chúng</strong> là những người sáng tạo, công nông là những người sáng tạo...”'
-      },
-      {
-        id: 72, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Mẹo nhận diện keyword Chương VII: Khi nói đến Đảng trong câu trích dẫn của Bác, cụm từ chính xác phải là gì?',
-        options: ['Đảng cách mệnh', 'Đảng cộng sản', 'Đảng cầm quyền', 'Đảng lao động'],
-        answer: 0,
-        explain: 'Mẹo Chương VII: Khi nói đến Đảng phải là <strong>Đảng cách mệnh</strong>.'
-      },
-      {
-        id: 73, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Tác phẩm nào của Hồ Chí Minh được tài liệu lưu ý là có tới 4 câu thi?',
-        options: ['“Đạo đức cách mạng”', '“Nhật ký trong tù”', '“Sửa đổi lối làm việc”', '“Thường thức chính trị”'],
-        answer: 0,
-        explain: 'Tác phẩm <strong>“Đạo đức cách mạng”</strong> có 4 câu thi.'
-      },
-      {
-        id: 74, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Điền từ: “[___] mới gánh được nặng và đi được xa. Người cách mạng phải có [___] làm nền tảng...”',
-        options: ['Sức có mạnh / đạo đức cách mạng', 'Chí có bền / lý luận cách mạng', 'Tâm có sáng / bản lĩnh chính trị', 'Lực có vững / tinh thần yêu nước'],
-        answer: 0,
-        explain: '“<strong>Sức có mạnh</strong> mới gánh được nặng và đi được xa. <strong>Người cách mạng phải có đạo đức cách mạng</strong> làm nền tảng...”'
-      },
-      {
-        id: 75, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: '“Vì muốn giải phóng cho dân tộc, [___] là một công việc to tát, mà tự mình không có [___], không có căn bản...”',
-        options: ['giải phóng cho loài người / đạo đức', 'giải phóng cho giai cấp / lý tưởng', 'xây dựng chủ nghĩa xã hội / tri thức', 'bảo vệ nền độc lập / bản lĩnh'],
-        answer: 0,
-        explain: '“Vì muốn giải phóng cho dân tộc, <strong>giải phóng cho loài người</strong> là một công việc to tát, mà tự mình không có <strong>đạo đức</strong>, không có căn bản...”'
-      },
-      {
-        id: 76, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Điền từ: “Mỗi đảng viên và cán bộ phải thật sự thấm nhuần [___]...”',
-        options: ['đạo đức cách mạng', 'chủ nghĩa Mác - Lênin', 'đường lối của Đảng', 'tinh thần quốc tế'],
-        answer: 0,
-        explain: '“Mỗi đảng viên và cán bộ phải thật sự thấm nhuần <strong>đạo đức cách mạng</strong>...”'
-      },
-      {
-        id: 77, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Trong các chuẩn mực đạo đức cách mạng, nội dung nào là quan trọng nhất, phát triển từ truyền thống dân tộc?',
-        options: ['Trung với nước, hiếu với dân', 'Cần, kiệm, liêm, chính, chí công vô tư', 'Thương yêu con người, sống có tình nghĩa', 'Tinh thần quốc tế trong sáng'],
-        answer: 0,
-        explain: '<strong>Trung với nước, hiếu với dân</strong> là nội dung <strong>quan trọng nhất</strong>, phát triển từ truyền thống dân tộc.'
-      },
-      {
-        id: 78, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Nguyên tắc xây dựng đạo đức nào là quan trọng bậc nhất (nêu trong tác phẩm “Đường cách mệnh”)?',
-        options: ['Nói đi đôi với làm', 'Xây đi đôi với chống', 'Tu dưỡng đạo đức suốt đời', 'Tự phê bình và phê bình'],
-        answer: 0,
-        explain: '<strong>Nói đi đôi với làm</strong> là nguyên tắc quan trọng bậc nhất (tác phẩm <strong>“Đường cách mệnh”</strong>).'
-      },
-      {
-        id: 79, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Nguyên tắc đạo đức nào được coi là một nét đẹp truyền thống văn hóa phương Đông?',
-        options: ['Nêu gương về đạo đức', 'Xây đi đôi với chống', 'Tu dưỡng đạo đức suốt đời', 'Nói đi đôi với làm'],
-        answer: 0,
-        explain: '<strong>Nêu gương về đạo đức</strong> là một nét đẹp truyền thống văn hóa phương Đông.'
-      },
-      {
-        id: 80, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Ngoài “Nói đi đôi với làm, nêu gương về đạo đức”, hai nguyên tắc xây dựng đạo đức cách mạng còn lại trong tài liệu là gì?',
-        options: [
-          '“Xây đi đôi với chống” và “Phải tu dưỡng đạo đức suốt đời”',
-          '“Học đi đôi với hành” và “Lý luận gắn với thực tiễn”',
-          '“Đoàn kết nội bộ” và “Kỷ luật nghiêm minh”',
-          '“Cần kiệm liêm chính” và “Chí công vô tư”'
-        ],
-        answer: 0,
-        explain: 'Hai nguyên tắc còn lại: <strong>Xây đi đôi với chống</strong> và <strong>Phải tu dưỡng đạo đức suốt đời</strong>.'
-      },
-      {
-        id: 81, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Theo Hồ Chí Minh, trau dồi đạo đức cách mạng là một việc như thế nào?',
-        options: ['“sung sướng vẻ vang nhất trên đời”', '“khó khăn gian khổ nhất trên đời”', '“bắt buộc đối với mọi công dân”', '“chỉ dành cho cán bộ lãnh đạo”'],
-        answer: 0,
-        explain: 'Trau dồi <strong>đạo đức cách mạng</strong> là một việc <strong>“sung sướng vẻ vang nhất trên đời”</strong>.'
-      },
-      {
-        id: 82, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Điền từ: “[___] không phải trên trời sa xuống...”',
-        options: ['Đạo đức cách mạng', 'Văn hóa dân tộc', 'Tư tưởng tiến bộ', 'Tinh thần yêu nước'],
-        answer: 0,
-        explain: '“<strong>Đạo đức cách mạng</strong> không phải trên trời sa xuống...”'
-      },
-      {
-        id: 83, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'C. Mác định nghĩa: “Trong [___] của nó, bản chất con người là [___] của các mối quan hệ xã hội”.',
-        options: ['tính hiện thực / tổng hòa', 'tính lịch sử / tổng hợp', 'tính khách quan / kết quả', 'tính tự nhiên / sự phản ánh'],
-        answer: 0,
-        explain: 'C. Mác: “Trong <strong>tính hiện thực</strong> của nó, bản chất con người là <strong>tổng hòa</strong> của các mối quan hệ xã hội”.'
-      },
-      {
-        id: 84, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'HCM: “trong bầu trời không gì quý bằng [___], trong thế giới không gì mạnh bằng [___]”.',
-        options: [
-          'nhân dân / lực lượng đoàn kết của nhân dân',
-          'độc lập / sức mạnh vũ trang của quân đội',
-          'tự do / ý chí chiến đấu của dân tộc',
-          'con người / trí tuệ sáng tạo của quần chúng'
-        ],
-        answer: 0,
-        explain: 'HCM: “<strong>trong bầu trời không gì quý bằng nhân dân</strong>, trong thế giới không gì mạnh bằng <strong>lực lượng đoàn kết của nhân dân</strong>”.'
-      },
-      {
-        id: 85, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: '“Vô luận việc gì, đều do [___] làm ra, và từ nhỏ đến to, từ gần đến xa, đều thế cả”. (Mẹo: câu duy nhất điền từ này)',
-        options: ['người', 'nhân dân', 'con người', 'quần chúng'],
-        answer: 0,
-        explain: '“vô luận việc gì, đều do <strong>người</strong> làm ra, và từ nhỏ đến to, từ gần đến xa, đều thế cả” (Mẹo thi: <strong>câu duy nhất điền từ người</strong>).'
-      },
-      {
-        id: 86, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: '“Muốn xây dựng chủ nghĩa xã hội, trước hết phải có [___]”.',
-        options: ['con người xã hội chủ nghĩa', 'nền công nghiệp hiện đại', 'cơ sở vật chất kỹ thuật lớn', 'hệ thống pháp luật hoàn chỉnh'],
-        answer: 0,
-        explain: '“Muốn <strong>xây dựng chủ nghĩa xã hội</strong>, trước hết phải có <strong>con người xã hội chủ nghĩa</strong>”.'
-      },
-      {
-        id: 87, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Theo C. Mác, nhà nước là sản phẩm của những mâu thuẫn giai cấp không thể điều hòa; 2 dấu hiệu của nhà nước là gì?',
-        options: ['Lãnh thổ và quyền lực công', 'Quân đội và cảnh sát', 'Pháp luật và thuế khóa', 'Chính phủ và quốc hội'],
-        answer: 0,
-        explain: '<strong>C. Mác</strong>: nhà nước là sản phẩm của những mâu thuẫn giai cấp không thể điều hòa, 2 dấu hiệu nhà nước: <strong>lãnh thổ và quyền lực công</strong>.'
-      },
-      {
-        id: 88, chapter: 'c7', chapterName: 'CHƯƠNG VII',
-        q: 'Theo Lênin, chuyên chính vô sản là gì?',
-        options: [
-          'Nhà nước 1/2 nhà nước, nhà nước công nông binh (thống trị giai cấp, quản lý xã hội)',
-          'Nhà nước toàn dân, không còn chức năng trấn áp giai cấp',
-          'Nhà nước pháp quyền tư sản kiểu mới',
-          'Tổ chức xã hội tự quản hoàn toàn không cần bộ máy nhà nước'
-        ],
-        answer: 0,
-        explain: '<strong>Lênin</strong>: chuyên chính vô sản là <strong>nhà nước 1/2 nhà nước, nhà nước công nông binh (thống trị giai cấp, quản lý xã hội)</strong>.'
-      },
-
-      // ==================== PHẦN CHÚ Ý - THỜI GIAN & TÁC PHẨM LẠ (4 câu) ====================
-      {
-        id: 89, chapter: 'note', chapterName: 'PHẦN CHÚ Ý',
-        q: 'Câu nói “dù phải đốt cháy dãy Trường Sơn” gắn với mốc thời gian nào trong bảng chú ý?',
-        options: ['Trước cách mạng Tháng 8', 'Tuyên ngôn Độc lập (2/9/1945)', 'Lời kêu gọi toàn quốc kháng chiến (19/12/1946)', 'Chiến dịch Điện Biên Phủ (1954)'],
-        answer: 0,
-        explain: 'Bảng Thời gian: <strong>Trước cách mạng T8</strong> => “dù phải đốt cháy dãy Trường Sơn”.'
-      },
-      {
-        id: 90, chapter: 'note', chapterName: 'PHẦN CHÚ Ý',
-        q: 'Câu nói “toàn thể dân tộc Việt Nam quyết đem tinh thần, lực lượng...” trích từ văn kiện nào trong bảng chú ý?',
-        options: ['Tuyên ngôn Độc lập (Tuyên ngôn ĐCS theo ghi chú bảng)', 'Trước cách mạng Tháng 8', 'Lời kêu gọi toàn quốc kháng chiến', 'Thư Kính cáo đồng bào'],
-        answer: 0,
-        explain: 'Bảng Thời gian: <strong>Tuyên ngôn ĐCS (Tuyên ngôn Độc lập)</strong> => “toàn thể dân tộc Việt Nam quyết đem tinh thần, lực lượng...”'
-      },
-      {
-        id: 91, chapter: 'note', chapterName: 'PHẦN CHÚ Ý',
-        q: 'Câu nói “Không! Chúng ta thà hy sinh tất cả,...” trích từ văn kiện nào trong bảng chú ý?',
-        options: ['Lời kêu gọi toàn quốc kháng chiến', 'Tuyên ngôn Độc lập', 'Trước cách mạng Tháng 8', 'Cương lĩnh chính trị'],
-        answer: 0,
-        explain: 'Bảng Thời gian: <strong>Lời kêu gọi toàn quốc kháng chiến</strong> => “Không! Chúng ta thà hy sinh tất cả,...”'
-      },
-      {
-        id: 92, chapter: 'note', chapterName: 'PHẦN CHÚ Ý',
-        q: 'Trong phần Chú ý, đâu KHÔNG nằm trong danh sách 7 “tác phẩm lạ” cần ghi nhớ?',
-        options: ['Bản án chế độ thực dân Pháp', 'Kháng chiến hóa', 'Thường thức chính trị', 'Kháng chiến báo cáo Bắc kỳ, Trung kỳ, Nam kỳ'],
-        answer: 0,
-        explain: '7 tác phẩm lạ cần nhớ: 1. <strong>Thường thức chính trị</strong>; 2. <strong>Kháng chiến hóa</strong>; 3. <strong>Con đường dẫn tôi – Lênin</strong>; 4. <strong>Kính cáo đồng bào</strong>; 5. <strong>Hội nghị Trung Ương 8/1941</strong>; 6. <strong>Cương lĩnh chính trị</strong>; 7. <strong>Kháng chiến báo cáo Bắc kỳ, Trung kỳ, Nam kỳ</strong>.'
-      }
-    ];
-
-    /* ==========================================================================
-       2. CHAPTER DEFINITIONS & STATE
-       ========================================================================== */
-    const CHAPTERS = [
-      { id: 'all', name: '🌟 Tất cả các chương', filter: () => true },
-      { id: 'c1', name: '📘 Chương I', filter: q => q.chapter === 'c1' },
-      { id: 'c2', name: '📕 Chương II', filter: q => q.chapter === 'c2' },
-      { id: 'c34', name: '📗 Chương III & IV', filter: q => q.chapter === 'c34' },
-      { id: 'c56', name: '📙 Chương V & VI', filter: q => q.chapter === 'c56' },
-      { id: 'c7', name: '📓 Chương VII', filter: q => q.chapter === 'c7' },
-      { id: 'note', name: '📌 Phần Chú Ý', filter: q => q.chapter === 'note' }
-    ];
-
-    const STORAGE_KEY = 'quizizz_tthcm_stats_v1';
-    let stats = loadStats();
-
-    let selectedChapter = 'all';
-    let selectedCount = '20';
-    let soundEnabled = true;
-
-    // Active Game State
-    let gameQuestions = [];
-    let currentIndex = 0;
-    let score = 0;
-    let streak = 0;
-    let maxStreak = 0;
-    let correctCount = 0;
-    let sessionHistory = [];
-    let isAnswered = false;
-    let isWrongMode = false;
-
-    // Timer State
-    const QUESTION_TIME = 20;
-    let timerEnabled = true;
-    let timeLeft = QUESTION_TIME;
-    let timerInterval = null;
-    let isFrozen = false;
-
-    // Power-ups State
-    let powerups = { '5050': 1, 'x2': 1, 'freeze': 1 };
-    let doublePointsActive = false;
-
-    // Flashcard State
-    let hideKeywordsMode = false;
-
-    /* ==========================================================================
-       3. WEB AUDIO API SYNTHESIZER (NO EXTERNAL AUDIO)
-       ========================================================================== */
-    let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      return audioCtx;
-    }
-
-    function playCorrectSound(currentStreak) {
-      if (!soundEnabled) return;
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        const baseFreq = Math.min(523.25 + (currentStreak - 1) * 45, 1046.5);
-
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(baseFreq, now);
-        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.14);
-
-        gain.gain.setValueAtTime(0.22, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.33);
-      } catch (e) {}
-    }
-
-    function playWrongSound() {
-      if (!soundEnabled) return;
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(210, now);
-        osc.frequency.linearRampToValueAtTime(140, now + 0.25);
-
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.3);
-      } catch (e) {}
-    }
-
-    function playVictorySound() {
-      if (!soundEnabled) return;
-      try {
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, i) => {
-          const now = ctx.currentTime + i * 0.11;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.2, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.36);
-        });
-      } catch (e) {}
-    }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById('nav-sound-btn').textContent = soundEnabled ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
-      document.getElementById('quiz-sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
-    }
-
-    /* ==========================================================================
-       4. LOCALSTORAGE & TOAST
-       ========================================================================== */
-    function loadStats() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            highScore: parsed.highScore || 0,
-            totalAnswered: parsed.totalAnswered || 0,
-            totalCorrect: parsed.totalCorrect || 0,
-            wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : []
-          };
-        }
-      } catch (e) {}
-      return { highScore: 0, totalAnswered: 0, totalCorrect: 0, wrongIds: [] };
-    }
-
-    function saveStats() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
-      } catch (e) {}
-      updateLobbyStats();
-    }
-
-    function resetStats() {
-      stats = { highScore: 0, totalAnswered: 0, totalCorrect: 0, wrongIds: [] };
-      saveStats();
-      showToast('🗑️ Đã xóa toàn bộ lịch sử thống kê!');
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const box = document.getElementById('toast-box');
-      box.textContent = msg;
-      box.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.remove('show'), 2600);
-    }
-
-    /* ==========================================================================
-       5. NAVIGATION & LOBBY INITIALIZATION
-       ========================================================================== */
-    function switchView(view) {
-      clearInterval(timerInterval);
-      document.getElementById('view-lobby').classList.add('hidden');
-      document.getElementById('view-quiz').classList.add('hidden');
-      document.getElementById('view-summary').classList.add('hidden');
-      document.getElementById('view-flash').classList.add('hidden');
-      document.getElementById('main-nav').classList.toggle('hidden', view === 'quiz');
-
-      document.getElementById('tab-lobby').classList.toggle('active', view === 'lobby');
-      document.getElementById('tab-flash').classList.toggle('active', view === 'flash');
-
-      if (view === 'lobby') {
-        document.getElementById('view-lobby').classList.remove('hidden');
-        updateLobbyStats();
-      } else if (view === 'quiz') {
-        document.getElementById('view-quiz').classList.remove('hidden');
-      } else if (view === 'summary') {
-        document.getElementById('view-summary').classList.remove('hidden');
-      } else if (view === 'flash') {
-        document.getElementById('view-flash').classList.remove('hidden');
-        renderFlashcards();
-      }
-    }
-
-    function initLobby() {
-      const chGrid = document.getElementById('chapter-selector');
-      chGrid.innerHTML = '';
-      CHAPTERS.forEach(ch => {
-        const cnt = QUESTIONS.filter(ch.filter).length;
-        const btn = document.createElement('button');
-        btn.className = 'chapter-card' + (ch.id === selectedChapter ? ' selected' : '');
-        btn.innerHTML = `<span class="ch-name">${ch.name}</span><span class="ch-count">${cnt} câu hỏi</span>`;
-        btn.onclick = () => {
-          selectedChapter = ch.id;
-          document.querySelectorAll('.chapter-card').forEach(el => el.classList.remove('selected'));
-          btn.classList.add('selected');
-        };
-        chGrid.appendChild(btn);
-      });
-
-      document.querySelectorAll('#count-selector .pill-btn').forEach(btn => {
-        btn.onclick = () => {
-          selectedCount = btn.dataset.count;
-          document.querySelectorAll('#count-selector .pill-btn').forEach(el => el.classList.remove('active'));
-          btn.classList.add('active');
-        };
-      });
-
-      updateLobbyStats();
-    }
-
-    function updateLobbyStats() {
-      document.getElementById('stat-highscore').textContent = stats.highScore.toLocaleString('vi-VN');
-      const acc = stats.totalAnswered > 0 ? Math.round((stats.totalCorrect / stats.totalAnswered) * 100) : 0;
-      document.getElementById('stat-accuracy').textContent = acc + '%';
-      document.getElementById('stat-answered').textContent = stats.totalAnswered;
-      document.getElementById('stat-wrong').textContent = stats.wrongIds.length;
-      document.getElementById('wrong-count-btn').textContent = stats.wrongIds.length;
-      document.getElementById('btn-review-wrong').disabled = stats.wrongIds.length === 0;
-    }
-
-    /* ==========================================================================
-       6. QUIZ ENGINE
-       ========================================================================== */
-    function shuffleArray(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    function startQuiz(wrongOnly) {
-      isWrongMode = wrongOnly;
-      timerEnabled = document.getElementById('opt-timer').checked;
-      const shouldShuffle = document.getElementById('opt-shuffle').checked;
-
-      let pool = [];
-      if (wrongOnly) {
-        pool = QUESTIONS.filter(q => stats.wrongIds.includes(q.id));
-        if (pool.length === 0) {
-          showToast('🎉 Bạn không có câu nào làm sai!');
-          return;
-        }
-      } else {
-        const chObj = CHAPTERS.find(c => c.id === selectedChapter) || CHAPTERS[0];
-        pool = QUESTIONS.filter(chObj.filter);
-      }
-
-      if (shouldShuffle) pool = shuffleArray(pool);
-
-      if (!wrongOnly && selectedCount !== 'all') {
-        const limit = parseInt(selectedCount, 10);
-        pool = pool.slice(0, Math.min(limit, pool.length));
-      }
-
-      // Prepare each question with shuffled options
-      gameQuestions = pool.map(q => {
-        const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
-        const finalOpts = shouldShuffle ? shuffleArray(indexed) : indexed;
-        return {
-          ...q,
-          shuffledOptions: finalOpts,
-          correctIdx: finalOpts.findIndex(o => o.isCorrect)
-        };
-      });
-
-      currentIndex = 0;
-      score = 0;
-      streak = 0;
-      maxStreak = 0;
-      correctCount = 0;
-      sessionHistory = [];
-      powerups = { '5050': 1, 'x2': 1, 'freeze': 1 };
-
-      switchView('quiz');
-      renderQuestion();
-    }
-
-    function exitQuiz() {
-      clearInterval(timerInterval);
-      switchView('lobby');
-    }
-
-    function updateHUD() {
-      document.getElementById('hud-progress').textContent = `Câu ${currentIndex + 1} / ${gameQuestions.length}`;
-      document.getElementById('hud-score').textContent = `⭐ ${score.toLocaleString('vi-VN')}`;
-      document.getElementById('hud-streak').textContent = `🔥 ${streak}`;
-
-      document.getElementById('pu-5050-cnt').textContent = powerups['5050'];
-      document.getElementById('pu-x2-cnt').textContent = powerups['x2'];
-      document.getElementById('pu-freeze-cnt').textContent = powerups['freeze'];
-
-      document.getElementById('pu-5050').disabled = powerups['5050'] <= 0 || isAnswered;
-      document.getElementById('pu-x2').disabled = powerups['x2'] <= 0 || isAnswered || doublePointsActive;
-      document.getElementById('pu-freeze').disabled = powerups['freeze'] <= 0 || isAnswered || !timerEnabled || isFrozen;
-
-      document.getElementById('pu-x2').classList.toggle('active-pu', doublePointsActive);
-      document.getElementById('pu-freeze').classList.toggle('active-pu', isFrozen);
-    }
-
-    function renderQuestion() {
-      clearInterval(timerInterval);
-      isAnswered = false;
-      isFrozen = false;
-      doublePointsActive = false;
-
-      const q = gameQuestions[currentIndex];
-      document.getElementById('q-chapter').textContent = `${q.chapterName} • Câu #${q.id}`;
-      document.getElementById('q-text').textContent = q.q;
-      document.getElementById('feedback-panel').classList.add('hidden');
-
-      const grid = document.getElementById('options-grid');
-      grid.innerHTML = '';
-      const keys = ['A', 'B', 'C', 'D'];
-
-      q.shuffledOptions.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.className = `option-tile opt-${idx}`;
-        btn.dataset.idx = idx;
-        btn.innerHTML = `<span class="opt-key">${keys[idx]}</span><span>${opt.text}</span>`;
-        btn.onclick = () => selectAnswer(idx);
-        grid.appendChild(btn);
-      });
-
-      // Timer setup
-      const timerTrack = document.getElementById('timer-track');
-      const timerFill = document.getElementById('timer-fill');
-      const hudTimer = document.getElementById('hud-timer');
-      timerFill.classList.remove('frozen');
-
-      if (timerEnabled) {
-        timerTrack.classList.remove('hidden');
-        hudTimer.classList.remove('hidden');
-        timeLeft = QUESTION_TIME;
-        timerFill.style.width = '100%';
-        hudTimer.textContent = `⏱️ ${timeLeft}s`;
-
-        timerInterval = setInterval(() => {
-          if (isFrozen || isAnswered) return;
-          timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
-          timerFill.style.width = `${(timeLeft / QUESTION_TIME) * 100}%`;
-          hudTimer.textContent = `⏱️ ${Math.ceil(timeLeft)}s`;
-          if (timeLeft <= 0) {
-            clearInterval(timerInterval);
-            selectAnswer(-1); // Timeout
-          }
-        }, 100);
-      } else {
-        timerTrack.classList.add('hidden');
-        hudTimer.classList.add('hidden');
-      }
-
-      updateHUD();
-    }
-
-    function usePowerup(type) {
-      if (isAnswered || powerups[type] <= 0) return;
-      const q = gameQuestions[currentIndex];
-
-      if (type === '5050') {
-        const wrongIndices = [0, 1, 2, 3].filter(i => i !== q.correctIdx);
-        const toHide = shuffleArray(wrongIndices).slice(0, 2);
-        toHide.forEach(i => {
-          const tile = document.querySelector(`.option-tile[data-idx="${i}"]`);
-          if (tile) tile.classList.add('eliminated');
-        });
-        powerups['5050']--;
-        showToast('✂️ Đã loại bỏ 2 đáp án sai!');
-      } else if (type === 'x2') {
-        doublePointsActive = true;
-        powerups['x2']--;
-        showToast('⚡ Kích hoạt x2 Điểm cho câu này!');
-      } else if (type === 'freeze') {
-        if (!timerEnabled) return;
-        isFrozen = true;
-        powerups['freeze']--;
-        document.getElementById('timer-fill').classList.add('frozen');
-        showToast('❄️ Đã đóng băng đồng hồ!');
-      }
-      updateHUD();
-    }
-
-    function selectAnswer(chosenIdx) {
-      if (isAnswered) return;
-      isAnswered = true;
-      clearInterval(timerInterval);
-
-      const q = gameQuestions[currentIndex];
-      const isCorrect = chosenIdx === q.correctIdx;
-
-      // Style tiles
-      document.querySelectorAll('.option-tile').forEach((tile, idx) => {
-        tile.disabled = true;
-        if (idx === q.correctIdx) {
-          tile.classList.add('is-correct');
-        } else if (idx === chosenIdx) {
-          tile.classList.add('is-wrong');
-        } else {
-          tile.classList.add('dimmed');
-        }
-      });
-
-      // Score & Streak calculation
-      let earned = 0;
-      if (isCorrect) {
-        correctCount++;
-        streak++;
-        if (streak > maxStreak) maxStreak = streak;
-
-        const speedBonus = timerEnabled ? Math.round((timeLeft / QUESTION_TIME) * 400) : 250;
-        const streakBonus = Math.min(streak * 60, 500);
-        earned = 600 + speedBonus + streakBonus;
-        if (doublePointsActive) earned *= 2;
-        score += earned;
-
-        playCorrectSound(streak);
-
-        // Animate streak
-        const streakEl = document.getElementById('hud-streak');
-        streakEl.classList.remove('pop');
-        void streakEl.offsetWidth;
-        streakEl.classList.add('pop');
-
-        // Reward random power-up every 5 streak
-        if (streak > 0 && streak % 5 === 0) {
-          const types = ['5050', 'x2', 'freeze'];
-          const pick = types[Math.floor(Math.random() * types.length)];
-          powerups[pick]++;
-          const names = { '5050': '50:50', 'x2': 'x2 Điểm', 'freeze': 'Đóng băng ❄️' };
-          showToast(`🔥 Chuỗi ${streak} đúng! Tặng thêm +1 ${names[pick]}`);
-        }
-
-        // Remove from wrongIds if answered correctly
-        stats.wrongIds = stats.wrongIds.filter(id => id !== q.id);
-      } else {
-        streak = 0;
-        playWrongSound();
-        if (!stats.wrongIds.includes(q.id)) {
-          stats.wrongIds.push(q.id);
-        }
-      }
-
-      // Update global stats
-      stats.totalAnswered++;
-      if (isCorrect) stats.totalCorrect++;
-      if (score > stats.highScore) stats.highScore = score;
-      saveStats();
-
-      // Save to session history
-      sessionHistory.push({
-        q: q.q,
-        chapterName: q.chapterName,
-        chosenText: chosenIdx >= 0 ? q.shuffledOptions[chosenIdx].text : '(Hết thời gian)',
-        correctText: q.shuffledOptions[q.correctIdx].text,
-        isCorrect,
-        explain: q.explain
-      });
-
-      // Show Feedback Panel
-      const fb = document.getElementById('feedback-panel');
-      fb.className = 'feedback-panel ' + (isCorrect ? 'correct' : 'wrong');
-      document.getElementById('feedback-title').textContent = isCorrect
-        ? (doublePointsActive ? '⚡ Chính xác (x2 Điểm)!' : '✅ Chính xác!')
-        : (chosenIdx === -1 ? '⏰ Hết thời gian!' : '❌ Chưa chính xác!');
-      document.getElementById('feedback-points').textContent = isCorrect ? `+${earned} điểm` : '+0 điểm';
-      document.getElementById('feedback-explain').innerHTML = `<strong>💡 Giải thích & Keyword:</strong> ${q.explain}`;
-      document.getElementById('btn-next').textContent = currentIndex === gameQuestions.length - 1 ? '🏁 Xem Tổng Kết' : 'Câu tiếp theo ➔';
-
-      updateHUD();
-    }
-
-    function nextQuestion() {
-      if (currentIndex < gameQuestions.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      } else {
-        showSummary();
-      }
-    }
-
-    /* ==========================================================================
-       7. SUMMARY SCREEN & CONFETTI
-       ========================================================================== */
-    function showSummary() {
-      switchView('summary');
-      const total = gameQuestions.length;
-      const acc = total > 0 ? Math.round((correctCount / total) * 100) : 0;
-
-      document.getElementById('sum-title').textContent = acc >= 80
-        ? '🎉 Tuyệt Vời! Bạn Nắm Rất Chắc Keyword!'
-        : acc >= 50 ? '👍 Khá Tốt! Tiếp Tục Phát Huy Nhé!' : '💪 Cố Gắng Lên! Ôn Lại Câu Sai Nào!';
-      document.getElementById('sum-subtitle').textContent = isWrongMode
-        ? 'Hoàn thành phiên ôn tập câu làm sai'
-        : `Hoàn thành ${total} câu hỏi Tư tưởng Hồ Chí Minh`;
-
-      document.getElementById('sum-score').textContent = score.toLocaleString('vi-VN');
-      document.getElementById('sum-acc').textContent = acc + '%';
-      document.getElementById('sum-correct-ratio').textContent = `${correctCount} / ${total}`;
-      document.getElementById('sum-max-streak').textContent = `🔥 ${maxStreak}`;
-
-      document.getElementById('bar-correct').style.width = `${acc}%`;
-      document.getElementById('bar-wrong').style.width = `${100 - acc}%`;
-      document.getElementById('sum-btn-wrong').disabled = stats.wrongIds.length === 0;
-
-      renderReviewList('all');
-
-      if (acc >= 80) {
-        playVictorySound();
-        launchConfetti();
-      }
-    }
-
-    function renderReviewList(filter) {
-      document.getElementById('filter-all').classList.toggle('active', filter === 'all');
-      document.getElementById('filter-wrong').classList.toggle('active', filter === 'wrong');
-
-      const list = document.getElementById('review-list');
-      const items = filter === 'wrong' ? sessionHistory.filter(h => !h.isCorrect) : sessionHistory;
-
-      if (items.length === 0) {
-        list.innerHTML = `<div style="text-align:center; padding: 20px; color: var(--text-muted);">Không có câu hỏi nào trong mục này 🎉</div>`;
-        return;
-      }
-
-      list.innerHTML = items.map((h, i) => `
-        <div class="review-item ${h.isCorrect ? '' : 'wrong'}">
-          <div class="review-q">${i + 1}. [${h.chapterName}] ${h.q}</div>
-          <div class="review-meta">Bạn chọn: <strong style="color:${h.isCorrect ? '#00c985' : '#ff6b81'}">${h.chosenText}</strong></div>
-          ${!h.isCorrect ? `<div class="review-meta">Đáp án đúng: <strong style="color:#00c985">${h.correctText}</strong></div>` : ''}
-          <div class="review-meta" style="color:#f3e8ff; margin-top:4px;">💡 ${h.explain}</div>
-        </div>
-      `).join('');
-    }
-
-    function launchConfetti() {
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const colors = ['#00c985', '#efa929', '#d5546d', '#2d70ae', '#c084fc', '#fde047'];
-      const particles = Array.from({ length: 120 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * -canvas.height * 0.5,
-        w: Math.random() * 10 + 5,
-        h: Math.random() * 6 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vy: Math.random() * 4 + 2.5,
-        vx: (Math.random() - 0.5) * 3,
-        rot: Math.random() * 360,
-        vrot: (Math.random() - 0.5) * 10
-      }));
-
-      let frames = 0;
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vrot;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        });
-        frames++;
-        if (frames < 150) requestAnimationFrame(draw);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-      draw();
-    }
-
-    /* ==========================================================================
-       8. FLASHCARD & KEYWORD REPOSITORY
-       ========================================================================== */
-    function toggleHideKeywords() {
-      hideKeywordsMode = !hideKeywordsMode;
-      const btn = document.getElementById('btn-toggle-kw');
-      btn.textContent = hideKeywordsMode
-        ? '👁️ Hiện toàn bộ từ khóa in đậm'
-        : '🙈 Ẩn từ khóa in đậm (Bấm vào từ để lật)';
-      document.getElementById('flash-container').classList.toggle('hide-keywords', hideKeywordsMode);
-    }
-
-    function renderFlashcards() {
-      const keyword = document.getElementById('flash-search').value.trim().toLowerCase();
-      const container = document.getElementById('flash-container');
-      container.classList.toggle('hide-keywords', hideKeywordsMode);
-
-      const groups = {};
-      QUESTIONS.forEach(q => {
-        const plain = (q.chapterName + ' ' + q.explain.replace(/<[^>]+>/g, '')).toLowerCase();
-        if (keyword && !plain.includes(keyword)) return;
-        if (!groups[q.chapterName]) groups[q.chapterName] = [];
-        groups[q.chapterName].push(q);
-      });
-
-      const keys = Object.keys(groups);
-      if (keys.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding: 30px; color: var(--text-muted);">Không tìm thấy từ khóa phù hợp.</div>`;
-        return;
-      }
-
-      container.innerHTML = keys.map(chName => `
-        <div class="flash-chapter-block">
-          <div class="flash-chapter-title">${chName} (${groups[chName].length} mục)</div>
-          ${groups[chName].map(item => {
-            const interactiveHtml = item.explain.replace(
-              /<strong>(.*?)<\/strong>/g,
-              `<span class="kw-blank" onclick="this.classList.toggle('revealed')">$1</span>`
-            );
-            return `<div class="flash-item"><strong>#${item.id}.</strong> ${interactiveHtml}</div>`;
-          }).join('')}
-        </div>
-      `).join('');
-    }
-
-    /* ==========================================================================
-       9. KEYBOARD SHORTCUTS (1-4, ENTER, SPACE)
-       ========================================================================== */
-    document.addEventListener('keydown', e => {
-      if (document.getElementById('view-quiz').classList.contains('hidden')) return;
-      if (['1', '2', '3', '4'].includes(e.key) && !isAnswered) {
-        const idx = parseInt(e.key, 10) - 1;
-        const tile = document.querySelector(`.option-tile[data-idx="${idx}"]`);
-        if (tile && !tile.classList.contains('eliminated')) {
-          selectAnswer(idx);
-        }
-      } else if ((e.key === 'Enter' || e.key === ' ') && isAnswered) {
-        e.preventDefault();
-        nextQuestion();
-      }
-    });
-
-    // Boot App
-    window.onload = () => {
-      initLobby();
-    };
-  </script>
+    </div>
+    <div class="pus">
+      <button class="pu" id="pu-5050" onclick="usePowerup('5050')">50:50 <em id="c-5050">1</em></button>
+      <button class="pu" id="pu-x2" onclick="usePowerup('x2')">x2 điểm <em id="c-x2">1</em></button>
+      <button class="pu" id="pu-freeze" onclick="usePowerup('freeze')">Đóng băng <em id="c-freeze">1</em></button>
+    </div>
+    <div class="qcard" id="qcard"><span class="qtag" id="qtag"></span><div class="qtext" id="qtext"></div></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb hidden" id="fb">
+      <div class="fbh"><div class="fbt"><i id="fb-ico"></i><span id="fb-title"></span></div><div class="fbp" id="fb-pts"></div></div>
+      <div class="fbx" id="fb-ex"></div>
+      <button class="btn pr" id="btn-next" onclick="nextQuestion()">Câu tiếp theo</button>
+    </div>
+  </main>
+
+  <main id="view-summary" class="view panel hidden">
+    <div class="sumhead"><h2 id="sum-title"></h2><p class="sub" id="sum-sub"></p></div>
+    <div class="ring" id="ring"><div id="ring-n">0%</div></div>
+    <div class="metrics">
+      <div class="stat"><b id="sum-score">0</b><span>Tổng điểm</span></div>
+      <div class="stat"><b id="sum-ratio" style="color:var(--ok)">0/0</b><span>Số câu đúng</span></div>
+      <div class="stat"><b id="sum-streak" style="color:#ea580c">0</b><span>Chuỗi dài nhất</span></div>
+    </div>
+    <div class="sumact">
+      <button class="btn go" onclick="startQuiz(false)">Chơi lại</button>
+      <button class="btn re" id="sum-wrong" onclick="startQuiz(true)">Ôn câu sai</button>
+      <button class="btn pr" onclick="switchView('lobby')">Về trang chủ</button>
+    </div>
+    <div class="row"><strong>Xem lại chi tiết</strong>
+      <div class="seg"><button class="on" id="f-all" onclick="renderReview('all')">Tất cả</button><button id="f-wrong" onclick="renderReview('wrong')">Chỉ câu sai</button></div>
+    </div>
+    <div class="review" id="review"></div>
+  </main>
+
+  <main id="view-flash" class="view panel hidden">
+    <div class="ptitle">Kho keyword và flashcard tự kiểm tra</div>
+    <div class="fctl">
+      <input type="search" id="search" class="search" placeholder="Tìm từ khóa, tác phẩm, câu nói..." oninput="renderFlash()">
+      <button class="icon-btn" id="btn-hide" onclick="toggleHide()">Ẩn từ khóa</button>
+    </div>
+    <div id="flash"></div>
+  </main>
+</div>
+
+<script>
+const CHMAP={I:['c1','CHƯƠNG I'],II:['c2','CHƯƠNG II'],III:['c34','CHƯƠNG III'],IV:['c34','CHƯƠNG IV'],V:['c56','CHƯƠNG V'],VI:['c56','CHƯƠNG VI'],VII:['c7','CHƯƠNG VII'],N:['note','PHẦN CHÚ Ý']};
+const RAW=[
+[1,'I','Cách mạng Tháng Mười Nga năm 1917 có ý nghĩa nào sau đây đối với các dân tộc phương Đông?',['Thức tỉnh các dân tộc châu Á','Chấm dứt hoàn toàn chủ nghĩa thực dân cũ','Thành lập ngay Mặt trận Việt Minh','Giải phóng toàn bộ các nước châu Phi'],'Cách mạng Tháng Mười Nga 1917 <strong>“thức tỉnh các dân tộc châu Á”</strong>.'],
+[2,'I','Cuộc cách mạng vô sản ở nước Nga nêu tấm gương sáng về sự giải phóng các dân tộc bị áp bức, “mở ra trước mắt họ [___]”.',['thời đại cách mạng chống đế quốc, thời đại giải phóng dân tộc','thời đại công nghiệp hóa, hiện đại hóa toàn cầu','thời đại hòa bình, hợp tác và phát triển','thời đại đấu tranh nghị trường hòa bình'],'Cuộc cách mạng vô sản ở nước Nga mở ra trước mắt họ <strong>“thời đại cách mạng chống đế quốc, thời đại giải phóng dân tộc”</strong>.'],
+[3,'I','Hồ Chí Minh đã đúc kết chân lý: “Dân ta có một [___]. Đó là một truyền thống quý báu của ta...”',['lòng nồng nàn yêu nước','tinh thần đoàn kết sắt son','ý chí tự lực tự cường','lòng căm thù giặc sâu sắc'],'HCM đã đúc kết chân lý: “Dân ta có một <strong>lòng nồng nàn yêu nước</strong>. Đó là...”'],
+[4,'I','Điền từ vào câu nói của Hồ Chí Minh: “Ai cũng có ít hay nhiều [___].”',['lòng ái quốc','tinh thần cách mạng','ý thức giai cấp','lòng tự tôn dân tộc'],'“Ai cũng có ít hay nhiều <strong>lòng ái quốc</strong>.”'],
+[5,'I','Câu nói: “Chỉ có những người cách mạng chân chính mới thu hái được nhiều điều hiểu biết quý báu của các đời trước để lại.” là của ai?',['V.I. Lênin','C. Mác','Ph. Ăngghen','Hồ Chí Minh'],'Câu nói về <strong>người cách mạng chân chính</strong> thu hái hiểu biết quý báu của các đời trước là của <strong>V.I. Lênin</strong>.'],
+[6,'I','Với Chủ nghĩa Tam dân của Tôn Trung Sơn, Hồ Chí Minh đã kế thừa “những điều [___] với [___] của nước ta”.',['thích hợp / điều kiện','gần gũi / hoàn cảnh','tương đồng / lịch sử','tiến bộ / văn hóa'],'Chủ nghĩa Tam dân của Tôn Trung Sơn: “những điều <strong>thích hợp</strong> với <strong>điều kiện</strong> của nước ta” (Lưu ý mẹo: 1 câu khác điền <strong>“phù hợp thực tiễn”</strong>).'],
+[7,'I','Trong bài “Con đường dẫn tôi đến chủ nghĩa Lênin”, Hồ Chí Minh viết: “Tôi [___] Lênin vì Lênin là một người yêu nước vĩ đại đã giải phóng [___]...”',['kính yêu / đồng bào mình','khâm phục / giai cấp vô sản','tin tưởng / nhân dân Nga','ngưỡng mộ / các dân tộc'],'Bài <strong>Con đường dẫn tôi đến chủ nghĩa Lênin</strong>: “Tôi <strong>kính yêu</strong> Lênin vì Lênin là một người yêu nước vĩ đại đã giải phóng <strong>đồng bào mình</strong>...”'],
+[8,'I','Trong bài “Con đường dẫn tôi đến chủ nghĩa Lênin”, lý do Hồ Chí Minh tham gia Đảng Xã hội Pháp là vì các “ông bà” ấy đã tỏ [___] với tôi, với cuộc đấu tranh của...',['đồng tình','ủng hộ','thiện chí','hợp tác'],'“Tôi tham gia Đảng Xã hội Pháp chẳng qua là vì các ‘ông bà’ ấy đã tỏ <strong>đồng tình</strong> với tôi, với cuộc đấu tranh của...”'],
+[9,'I','Điền từ vào câu nói của Hồ Chí Minh: “Lúc đầu, chính là [___], chứ chưa phải chủ nghĩa cộng sản đã đưa tôi tin theo Lênin, tin theo Quốc tế thứ ba.”',['chủ nghĩa yêu nước','tinh thần quốc tế vô sản','khát vọng tự do','ý thức giai cấp công nhân'],'“Lúc đầu, chính là <strong>chủ nghĩa yêu nước</strong>, chứ chưa phải chủ nghĩa cộng sản đã đưa tôi tin theo Lênin, tin theo Quốc tế thứ ba.”'],
+
+[10,'II','Ai đã nói: “Tự do cho đồng bào tôi, độc lập cho Tổ quốc tôi, đấy là tất cả những điều tôi muốn; đấy là tất cả những điều tôi hiểu.”?',['Hồ Chí Minh','Phan Bội Châu','Phan Châu Trinh','Trần Phú'],'<strong>Hồ Chí Minh</strong> nói: “Tự do cho đồng bào tôi, độc lập cho Tổ quốc tôi, đấy là tất cả những điều tôi muốn; đấy là tất cả những điều tôi hiểu.”'],
+[11,'II','Tháng 5/1941, Hội nghị lần thứ tám Ban chấp hành Trung ương Đảng, viết thư Kính cáo đồng bào, chỉ rõ: “trong lúc này quyền lợi [___] cao hơn hết thảy”.',['dân tộc giải phóng','giai cấp công nhân','ruộng đất nông dân','nhân dân lao động'],'5/1941, <strong>Hội nghị lần thứ tám Ban chấp hành Trung ương Đảng</strong>, thư <strong>Kính cáo đồng bào</strong>: “trong lúc này quyền lợi <strong>dân tộc giải phóng</strong> cao hơn hết thảy”.'],
+[12,'II','Điền từ vào Tuyên ngôn Độc lập: “... Toàn thể dân Việt Nam quyết đem tất cả [___] để giữ vững quyền tự do và độc lập ấy.”',['tinh thần và lực lượng, tính mạng và của cải','trí tuệ và sức lực, xương máu và tài sản','ý chí và nghị lực, tâm huyết và của cải','tinh thần và vật chất, sinh mạng và tài lực'],'“... Toàn thể dân Việt Nam quyết đem tất cả <strong>tinh thần và lực lượng, tính mạng và của cải</strong> để giữ vững quyền tự do và độc lập ấy.”'],
+[13,'II','Điền từ vào câu nói của Hồ Chí Minh: “... [___] cho Tổ quốc và [___] cho đất nước.”',['Toàn vẹn lãnh thổ / độc lập','Thống nhất non sông / tự do','Hòa bình vĩnh viễn / phồn vinh','Độc lập hoàn toàn / hạnh phúc'],'HCM: “... <strong>Toàn vẹn lãnh thổ</strong> cho Tổ quốc và <strong>độc lập</strong> cho đất nước.”'],
+[14,'II','Lời kêu gọi toàn quốc kháng chiến của Hồ Chí Minh khẳng định quyết tâm nào?',['“Không! Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ”','“Dù phải đốt cháy cả dãy Trường Sơn cũng phải kiên quyết giành cho được độc lập”','“Nước Việt Nam là một, dân tộc Việt Nam là một, sông có thể cạn, núi có thể mòn”','“Hễ là người Việt Nam thì phải đứng lên đánh thực dân Pháp để cứu Tổ quốc”'],'HCM ra lời kêu gọi: <strong>“Không! Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ”</strong>.'],
+[15,'II','Chân lý lớn nhất của thời đại theo tư tưởng Hồ Chí Minh là gì?',['“Không có gì quý hơn độc lập tự do”','“Đoàn kết, đoàn kết, đại đoàn kết”','“Dân làm gốc, nước lấy dân làm nền”','“Cách mạng là sự nghiệp của quần chúng”'],'Chân lý lớn nhất của thời đại: <strong>“Không có gì quý hơn độc lập tự do”</strong>.'],
+[16,'II','Năm 1987, UNESCO tôn vinh Hồ Chí Minh không chỉ là Anh hùng giải phóng [___] mà còn là Nhà văn hóa kiệt xuất. (Chú ý mẹo điền từ)',['dân tộc','dân tộc Việt Nam','nhân loại','các nước thuộc địa'],'HCM không chỉ là Anh hùng giải phóng <strong>dân tộc</strong> (Mẹo thi 1987: <strong>không điền Việt Nam</strong>).'],
+[17,'II','Theo HCM: “Chính do [___] mà quân đội và nhân dân ta... xây dựng một nước Việt Nam độc lập, thống nhất, dân chủ, tự do, [___], một nước Việt Nam dân chủ mới”.',['tinh thần yêu nước / phú cường','lòng căm thù giặc / giàu mạnh','sức mạnh đoàn kết / văn minh','chủ nghĩa anh hùng / thịnh vượng'],'“Chính do <strong>tinh thần yêu nước</strong> mà quân đội và nhân dân ta... xây dựng một nước Việt Nam độc lập, thống nhất, dân chủ, tự do, <strong>phú cường</strong>, một nước Việt Nam dân chủ mới”.'],
+[18,'II','Điền tiếp câu nói của Hồ Chí Minh: “Nước độc lập mà dân không hưởng hạnh phúc tự do, thì...”',['độc lập cũng chẳng có nghĩa lý gì','nước đó chưa thể gọi là cường quốc','cách mạng vẫn chưa thực sự thành công','nhân dân sẽ không còn tin tưởng chính quyền'],'HCM: <strong>“Nước độc lập mà dân không hưởng hạnh phúc tự do, thì độc lập cũng chẳng có nghĩa lý gì”</strong>.'],
+[19,'II','Mục tiêu thiết thực hàng đầu về đời sống nhân dân mà Hồ Chí Minh nhấn mạnh là gì?',['“ăn no mặc đủ”','“nhà cao cửa rộng”','“phú quý vinh hoa”','“công nghiệp hiện đại”'],'Mục tiêu thiết thực hàng đầu HCM nhấn mạnh cho nhân dân là <strong>“ăn no mặc đủ”</strong>.'],
+[20,'II','Điền từ: “Yêu Tổ quốc, yêu nhân dân phải gắn liền với yêu chủ nghĩa xã hội, vì có tiến lên [___] thì nhân dân ta...”',['chủ nghĩa xã hội','nền kinh tế thị trường','chế độ dân chủ tư sản','hội nhập quốc tế'],'“Yêu Tổ quốc, yêu nhân dân phải gắn liền với yêu chủ nghĩa xã hội, vì có tiến lên <strong>chủ nghĩa xã hội</strong> thì nhân dân ta...”'],
+[21,'II','Thời điểm nào Người cùng Trung ương Đảng khẳng định: “Trong lúc này... không giải quyết được vấn đề dân tộc giải phóng, không đòi được độc lập, tự do...”?',['5/1941','2/1930','8/1945','12/1946'],'<strong>5/1941</strong>, Người cùng <strong>Trung ương Đảng</strong> khẳng định: “Trong lúc này... không giải quyết được <strong>vấn đề dân tộc giải phóng</strong>, không đòi được độc lập, tự do...”'],
+[22,'II','HCM nhận xét: “Cách mệnh Pháp cũng như cách mệnh Mỹ, nghĩa là [___], tiếng là cộng hòa và dân chủ, kỳ thực trong thì nó [___], ngoài thì nó [___].”',['cách mệnh tư bản, cách mệnh không đến nơi / tước lục công nông / áp bức thuộc địa','cách mệnh nửa vời, cách mệnh chưa triệt để / bóc lột nông dân / xâm lược láng giềng','cách mệnh dân chủ, cách mệnh tư sản / đàn áp nhân dân / nô dịch phương Đông','cách mệnh giai cấp, cách mệnh không hoàn chỉnh / bóc lột thợ thuyền / cai trị thuộc địa'],'Keyword: <strong>cách mệnh tư bản, cách mệnh không đến nơi</strong>; trong thì <strong>tước lục công nông</strong>, ngoài thì <strong>áp bức thuộc địa</strong>.'],
+[23,'II','Trong tác phẩm nào Hồ Chí Minh viết: “Chỉ có giải phóng giai cấp vô sản thì mới giải phóng được dân tộc...”?',['Cuộc kháng chiến','Đường cách mệnh','Bản án chế độ thực dân Pháp','Nhật ký trong tù'],'Trong <strong>Cuộc kháng chiến</strong>, HCM viết: “Chỉ có <strong>giải phóng giai cấp vô sản</strong> thì mới <strong>giải phóng được dân tộc</strong>...”'],
+[24,'II','Điền từ vào câu nói của HCM (tài liệu Chương II mục 15 ghi chú: Nói về vai trò đoàn kết): “Muốn cứu nước và giải phóng dân tộc không còn con đường nào khác [___]”.',['con đường cách mạng vô sản','con đường cách mạng tư sản dân quyền','con đường cải cách ôn hòa','con đường đấu tranh bất bạo động'],'<strong>Nói về vai trò đoàn kết</strong> (mục 15 Chương II): “Muốn cứu nước và giải phóng dân tộc không còn con đường nào khác <strong>con đường cách mạng vô sản</strong>”.'],
+[25,'II','Điền từ: “Sửa cái xã hội cũ đã... Nhưng biết cách làm, biết [___] mà làm thì chắc làm được, thế thì không khó...”',['đồng tâm hiệp lực','tự lực cánh sinh','dựa vào quần chúng','đoàn kết nhất trí'],'“Sửa cái xã hội cũ đã... Nhưng biết cách làm, biết <strong>đồng tâm hiệp lực</strong> mà làm thì chắc làm được, thế thì không khó...”'],
+[26,'II','Theo Hồ Chí Minh: “... trở về nước, đi vào quần chúng, [___], đưa họ ra đấu tranh giành tự do độc lập”.',['thức tỉnh họ, tổ chức họ, đoàn kết họ, huấn luyện họ','tuyên truyền họ, giác ngộ họ, lãnh đạo họ, vũ trang họ','vận động họ, tập hợp họ, giáo dục họ, dẫn dắt họ','khơi dậy họ, liên kết họ, bồi dưỡng họ, chỉ huy họ'],'HCM: “... trở về nước, đi vào quần chúng, <strong>thức tỉnh họ, tổ chức họ, đoàn kết họ, huấn luyện họ</strong>, đưa họ ra đấu tranh giành tự do độc lập”.'],
+[27,'II','Điền từ vào câu nói: “[___] thì quân lính nào, súng ống nào cũng không chống lại nổi...”',['Dân khí mạnh','Lòng dân vững','Sức dân lớn','Quân đội mạnh'],'“<strong>Dân khí mạnh</strong> thì quân lính nào, súng ống nào cũng không chống lại nổi...”'],
+[28,'II','Điền từ: “... [___] thì chưa phân giai cấp, nghĩa là sĩ, nông, công, thương đều nhất trí chống lại cường quyền”.',['dân tộc cách mệnh','giai cấp cách mệnh','xã hội cách mệnh','thế giới cách mệnh'],'“... <strong>dân tộc cách mệnh</strong> thì chưa phân giai cấp, nghĩa là sĩ, nông, công, thương đều nhất trí chống lại cường quyền”.'],
+[29,'II','Điền từ vào nhận định của Hồ Chí Minh: “... [___] là tay không chân không rồi...”',['công nông','nông dân','vô sản','dân nghèo'],'“... <strong>công nông</strong> là tay không chân không rồi...”'],
+[30,'II','Theo Hồ Chí Minh, ai là gốc của cách mệnh?',['Công nông','Tư sản dân tộc','Học trò, nhà buôn nhỏ, điền chủ nhỏ','Trí thức yêu nước'],'Ai là <strong>gốc</strong> cách mệnh? => <strong>Công nông</strong>.'],
+[31,'II','Theo Hồ Chí Minh, ai là bầu bạn cách mệnh của công nông?',['Học trò, nhà buôn nhỏ, điền chủ nhỏ','Tư sản dân tộc','Công nhân và nông dân','Địa chủ phong kiến'],'Ai là <strong>bầu bạn</strong> cách mệnh? => <strong>Học trò, nhà buôn nhỏ, điền chủ nhỏ</strong>.'],
+[32,'II','Theo Hồ Chí Minh, ai là đồng minh cách mệnh?',['Tư sản dân tộc','Công nông','Học trò, nhà buôn nhỏ','Tư sản mại bản'],'Ai là <strong>đồng minh</strong> cách mệnh? => <strong>Tư sản dân tộc</strong>.'],
+[33,'II','“... học trò, nhà buôn nhỏ, điền chủ nhỏ cũng bị tư sản áp bức, song không cực khổ bằng công nông; 3 hạng ấy chỉ là [___] thôi”.',['bầu bạn cách mệnh của công nông','đồng minh cách mệnh của công nông','gốc rễ cách mệnh của dân tộc','lực lượng dự bị của cách mệnh'],'3 hạng ấy (<strong>học trò, nhà buôn nhỏ, điền chủ nhỏ</strong>) chỉ là <strong>bầu bạn cách mệnh của công nông</strong> thôi.'],
+[34,'II','Điền từ: “Tất cả sinh lực của [___] đều lấy ở các xứ thuộc địa...”',['chủ nghĩa tư bản quốc tế','chủ nghĩa đế quốc phương Tây','giai cấp tư sản cầm quyền','chế độ thực dân phong kiến'],'“Tất cả sinh lực của <strong>chủ nghĩa tư bản quốc tế</strong> đều lấy ở các xứ thuộc địa...”'],
+[35,'II','Điền từ vào hình ảnh ví von của Hồ Chí Minh: “... [___] đang tập trung ở các thuộc địa”.',['nọc độc và sức sống của con rắn độc tư bản chủ nghĩa','sức mạnh và nguồn lợi của con đỉa hai vòi đế quốc','tài nguyên và nhân lực của chế độ thực dân cũ','bản chất và quyền lực của chủ nghĩa đế quốc'],'“... <strong>nọc độc và sức sống của con rắn độc tư bản chủ nghĩa</strong> đang tập trung ở các thuộc địa”.'],
+[36,'II','Điền từ: “... Liên minh phương Đông tương lai, khối liên minh này sẽ là [___]”.',['một trong những cái cánh của cách mạng vô sản','lực lượng nòng cốt của phong trào giải phóng dân tộc','ngọn cờ đầu của cách mạng thế giới','chỗ dựa vững chắc của Quốc tế Cộng sản'],'“... Liên minh phương Đông tương lai, khối liên minh này sẽ là <strong>một trong những cái cánh của cách mạng vô sản</strong>”.'],
+[37,'II','Ai nói: “Sự giải phóng của giai cấp công nhân phải là sự nghiệp của bản thân giai cấp công nhân”?',['C. Mác','V.I. Lênin','Ph. Ăngghen','Hồ Chí Minh'],'Câu nói “Sự giải phóng của giai cấp công nhân phải là sự nghiệp của bản thân giai cấp công nhân” là của <strong>C. Mác</strong>.'],
+[38,'II','Hồ Chí Minh kêu gọi: “Toàn quốc đồng bào hãy đứng dậy [___]”.',['đem sức ta mà tự giải phóng cho ta','đoàn kết một lòng đánh đuổi giặc ngoại xâm','hy sinh tất cả vì nền độc lập tự do','cùng nhau tiến bước dưới cờ Mặt trận Việt Minh'],'HCM kêu gọi: <strong>“Toàn quốc đồng bào hãy đứng dậy đem sức ta mà tự giải phóng cho ta”</strong>.'],
+[39,'II','“Kháng chiến trường kỳ gian khổ đồng thời lại phải [___]. Cố nhiên sự giúp đỡ của các nước bạn là [___], nhưng không được ỷ lại... Một dân tộc không tự lực cánh sinh mà cứ [___] thì không xứng đáng được độc lập”.',['tự lực cánh sinh / quan trọng / ngồi chờ dân tộc khác giúp đỡ','tự cường tự lập / cần thiết / dựa dẫm vào nước ngoài','độc lập tự chủ / quý báu / trông chờ vào viện trợ quốc tế','tự lực tự cường / to lớn / ỷ lại vào phong trào thế giới'],'Keyword: <strong>tự lực cánh sinh</strong>, sự giúp đỡ của các nước bạn là <strong>quan trọng</strong>, không được <strong>ngồi chờ dân tộc khác giúp đỡ</strong>.'],
+[40,'II','Hồ Chí Minh khẳng định quan điểm nào về bạo lực cách mạng?',['“cần dùng bạo lực cách mạng chống lại bạo lực phản cách mạng”','“chỉ dùng đấu tranh vũ trang để giải quyết mọi mâu thuẫn”','“tuyệt đối không sử dụng bạo lực trong đấu tranh giành chính quyền”','“chờ thời cơ hòa bình để tiếp quản chính quyền từ thực dân”'],'Hồ Chí Minh: <strong>“cần dùng bạo lực cách mạng chống lại bạo lực phản cách mạng”</strong>.'],
+[41,'II','Ai là người nói câu “bạo lực là bà đỡ”?',['C. Mác','V.I. Lênin','Hồ Chí Minh','Ph. Ăngghen'],'<strong>C. Mác</strong>: <strong>“bạo lực là bà đỡ”</strong>.'],
+[42,'II','Hình thức của bạo lực cách mạng theo tư tưởng Hồ Chí Minh bao gồm những gì?',['Đấu tranh chính trị và đấu tranh vũ trang','Đấu tranh ngoại giao và đấu tranh kinh tế','Đấu tranh nghị trường và tổng bãi công','Đấu tranh tư tưởng và đấu tranh văn hóa'],'Hình thức của bạo lực cách mạng bao gồm cả <strong>đấu tranh chính trị</strong> và <strong>đấu tranh vũ trang</strong>.'],
+
+[43,'III','Hồ Chí Minh định nghĩa ngắn gọn: “Chủ nghĩa xã hội là lấy [___] làm của chung...”',['nhà máy, xe lửa, ngân hàng...','ruộng đất, hầm mỏ, đồn điền...','trường học, bệnh viện, công sở...','công cụ, tư liệu, tài nguyên...'],'HCM: <strong>“Chủ nghĩa xã hội là lấy nhà máy, xe lửa, ngân hàng... làm của chung...”</strong>'],
+[44,'III','Theo Hồ Chí Minh: “[___] là một điều kiện của CNXH...”',['Chế độ làm khoán','Chế độ bao cấp','Chế độ công hữu tuyệt đối','Chế độ hợp tác hóa'],'<strong>Hồ Chí Minh</strong>: “<strong>Chế độ làm khoán</strong> là một điều kiện của CNXH...”'],
+
+[45,'IV','Điền từ: “[___], khi quần chúng rộng rãi thừa nhận chính sách...”',['Chỉ trong đấu tranh và công tác hằng ngày','Chỉ trong học tập và rèn luyện lý luận','Chỉ trong hội nghị và sinh hoạt Đảng','Chỉ trong kháng chiến và kiến quốc'],'“<strong>Chỉ trong đấu tranh và công tác hằng ngày</strong>, khi quần chúng rộng rãi thừa nhận chính sách...”'],
+[46,'IV','Điền từ: “Đảng vừa lo tính công việc... đến những việc nhỏ như [___] cần thiết cho đời sống hằng ngày của nhân dân”.',['tương cà mắm muối','cơm áo gạo tiền','củi lửa gạo dầu','ăn ở đi lại'],'“Đảng vừa lo tính công việc... đến những việc nhỏ như <strong>tương cà mắm muối</strong> cần thiết cho đời sống hằng ngày của nhân dân”.'],
+[47,'IV','Điền từ: “Sự lãnh đạo trong mọi công tác thiết thực của Đảng, ắt phải [___]”.',['từ trong quần chúng ra, trở lại nơi quần chúng','từ trên xuống dưới, tập trung thống nhất','từ thực tiễn cách mạng, kiểm nghiệm qua lý luận','từ chi bộ cơ sở, báo cáo lên Trung ương'],'“Sự lãnh đạo trong mọi công tác thiết thực của <strong>Đảng, ắt phải từ trong quần chúng ra, trở lại nơi quần chúng</strong>”.'],
+[48,'IV','“Đối với mọi vấn đề, mọi người [___] của mình... quyền tự do tư tưởng hóa ra [___]”.',['tự do bày tỏ ý kiến / quyền tự do phục tùng chân lý','thẳng thắn phê bình / quyền tự do ngôn luận','dân chủ thảo luận / quyền tự do hành động','tích cực đóng góp / quyền tự do sáng tạo'],'“Đối với mọi vấn đề, mọi người <strong>tự do bày tỏ ý kiến</strong> của mình... <strong>quyền tự do tư tưởng hóa ra quyền tự do phục tùng chân lý</strong>”.'],
+[49,'IV','HCM: “... Nếu không có [___] thì sẽ sinh cái tệ người này ủy cho người kia, người kia ủy cho người nọ, kết quả là không ai thi hành...”',['cá nhân phụ trách','tập thể lãnh đạo','kỷ luật nghiêm minh','kiểm tra giám sát'],'“... <strong>Nếu không có cá nhân phụ trách thì sẽ sinh cái tệ người này ủy cho người kia, người kia ủy cho người nọ, kết quả là không ai thi hành</strong>...”'],
+[50,'IV','Về đoàn kết thống nhất trong Đảng, Hồ Chí Minh căn dặn cán bộ, đảng viên phải như thế nào?',['“sống với nhau có tình, có nghĩa”','“phê bình nghiêm khắc, không nể nang”','“tuyệt đối phục tùng cấp trên”','“hòa thuận, tránh mọi tranh luận”'],'Đoàn kết thống nhất trong Đảng: <strong>“sống với nhau có tình, có nghĩa”</strong>.'],
+
+[51,'V','Trong Chương V, Hồ Chí Minh khẳng định: “ai cũng có ít hay nhiều [___]”.',['tấm lòng yêu nước','tinh thần cộng đồng','ý thức dân tộc','lòng tự hào dân tộc'],'HCM: <strong>“ai cũng có ít hay nhiều tấm lòng yêu nước”</strong>.'],
+[52,'V','Trong tác phẩm Thường thức chính trị, HCM viết: “[___] là kiên quyết giữ gìn quyền độc lập, tự do và đất đai toàn vẹn của nước mình...”',['Tinh thần yêu nước','Chủ nghĩa dân tộc','Nghĩa vụ công dân','Lòng tự tôn dân tộc'],'Trong Thường thức chính trị, HCM: “<strong>Tinh thần yêu nước</strong> là kiên quyết giữ gìn quyền độc lập, tự do và đất đai toàn vẹn của nước mình...”'],
+[53,'V','Ai nói câu: “Con người là chủ thể sáng tạo ra lịch sử” và “Vô sản các nước trên thế giới liên hiệp lại”?',['C. Mác','V.I. Lênin','Hồ Chí Minh','Ph. Ăngghen'],'<strong>C. Mác</strong>: “Con người là chủ thể sáng tạo ra lịch sử”, “Vô sản <strong>các nước</strong> trên thế giới liên hiệp lại”.'],
+[54,'V','Ai nói câu: “Vô sản các dân tộc bị áp bức trên thế giới đoàn kết lại”?',['V.I. Lênin','C. Mác','Hồ Chí Minh','Ph. Ăngghen'],'<strong>Lênin</strong>: “Vô sản <strong>các dân tộc bị áp bức</strong> trên thế giới đoàn kết lại” (Phân biệt với C.Mác: các nước).'],
+[55,'V','Câu nói nổi tiếng “Lấy dân làm gốc” là của ai?',['Nguyễn Trãi','Trần Quốc Tuấn','Lý Thường Kiệt','Hồ Chí Minh'],'<strong>Nguyễn Trãi</strong>: “Lấy dân <strong>làm gốc</strong>”.'],
+[56,'V','Câu nói nổi tiếng “Khoan thư sức dân” là của ai?',['Hưng Đạo Vương Trần Quốc Tuấn','Nguyễn Trãi','Lê Lợi','Quang Trung'],'<strong>Hưng Đạo Vương Trần Quốc Tuấn</strong>: “Khoan thư sức dân”.'],
+[57,'V','Câu “Dễ trăm lần không dân cũng chịu, khó vạn lần dân liệu cũng xong” là của ai?',['Nhà thơ Thanh Tịnh','Hồ Chí Minh','Tố Hữu','Nguyễn Trãi'],'Nhà thơ <strong>Thanh Tịnh</strong>: “Dễ trăm lần không dân cũng chịu, khó vạn lần dân liệu cũng xong”.'],
+[58,'V','Theo mẹo ôn thi Chương V trong tài liệu, ngoại trừ các câu đặc trưng của Mác, Lênin, Nguyễn Trãi, Trần Quốc Tuấn, Thanh Tịnh thì các câu trích dẫn còn lại thường là của ai?',['Hồ Chí Minh','Ph. Ăngghen','Trường Chinh','Tôn Trung Sơn'],'Mẹo Chương V: Sau khi loại trừ Mác, Lênin, Nguyễn Trãi, Trần Quốc Tuấn, Thanh Tịnh => Còn lại của <strong>Hồ Chí Minh</strong>.'],
+[59,'V','Cơ sở thực tiễn của tư tưởng đại đoàn kết: Công xã Pari (cách mạng vô sản đầu tiên) và “Sự thất bại của các phong trào cách mạng Việt Nam là do [___]”.',['sự đơn độc','thiếu vũ khí','thiếu tài chính','sự chia rẽ địa phương'],'Cơ sở thực tiễn: Công xã Pari – cách mạng vô sản đầu tiên, “Sự thất bại của các phong trào cách mạng Việt Nam là do <strong>sự đơn độc</strong>”.'],
+[60,'V','Trong tư tưởng đại đoàn kết, Chiến lược có đặc điểm gì để phân biệt với thủ đoạn chính trị (giành chính quyền)?',['Cơ bản, nhất quán, xuyên suốt','Linh hoạt, tạm thời, ngắn hạn','Tình thế, cục bộ, tức thời','Bí mật, khéo léo, mềm dẻo'],'<strong>Chiến lược: cơ bản, nhất quán, xuyên suốt</strong> phân biệt với <strong>thủ đoạn</strong> chính trị: <strong>giành chính quyền</strong>.'],
+[61,'V','Mẹo cực quan trọng: Trong Chương Đại đoàn kết, cơ sở nào là quan trọng nhất? Còn ở các chương còn lại, cơ sở nào là quan trọng nhất?',['Đại đoàn kết: truyền thống dân tộc cố kết cộng đồng; Các chương còn lại: chủ nghĩa Mác - Lênin','Đại đoàn kết: chủ nghĩa Mác - Lênin; Các chương còn lại: truyền thống dân tộc','Tất cả các chương đều lấy văn hóa phương Đông làm quan trọng nhất','Đại đoàn kết: tinh hoa văn hóa nhân loại; Các chương còn lại: thực tiễn Việt Nam'],'Chương <strong>Đại đoàn kết</strong>: truyền thống <strong>dân tộc cố kết cộng đồng</strong> là quan trọng nhất; các chương <strong>còn lại: chủ nghĩa Mác - Lênin</strong> quan trọng nhất.'],
+
+[62,'VI','Trong tác phẩm Thường thức chính trị (1953), HCM viết: “... do [___]... Nhân dân [___] nắm chính quyền... Thế là [___].”',['nhân dân làm chủ / là ông chủ / dân chủ','Đảng lãnh đạo / là lực lượng / tự do','nhà nước quản lý / là người bầu / công bằng','quần chúng quyết định / là chủ thể / bình đẳng'],'Trong <strong>Thường thức chính trị (1953)</strong>, HCM: “... do <strong>nhân dân làm chủ</strong>... Nhân dân <strong>là ông chủ</strong> nắm chính quyền... Thế là <strong>dân chủ</strong>.”'],
+
+[63,'VII','Những câu trích dẫn liên quan đến định nghĩa văn hóa của Hồ Chí Minh thường được trích từ tác phẩm nào?',['Nhật ký trong tù','Đường cách mệnh','Sửa đổi lối làm việc','Đạo đức cách mạng'],'Liên quan đến văn hóa trích trong <strong>“Nhật ký trong tù”</strong>.'],
+[64,'VII','Điền từ vào định nghĩa văn hóa: “[___] cũng như mục đích của cuộc sống... Văn hóa là sự tổng hợp của mọi phương thức sinh hoạt cùng với biểu hiện của nó mà loài người đã sản sinh ra nhằm [___] những nhu cầu đời sống và đòi hỏi của sự sinh tồn.”',['Vì lẽ sinh tồn / thích ứng','Vì sự phát triển / đáp ứng','Vì mục tiêu sống / thỏa mãn','Vì lẽ tự nhiên / phù hợp'],'“<strong>Vì lẽ sinh tồn</strong> cũng như mục đích của cuộc sống... nhằm <strong>thích ứng</strong> những nhu cầu đời sống và đòi hỏi của sự sinh tồn.”'],
+[65,'VII','Thứ tự 5 điểm lớn định hướng xây dựng nền văn hóa dân tộc của Hồ Chí Minh là gì?',['1. Tâm lý -> 2. Luân lý -> 3. Xã hội -> 4. Chính trị -> 5. Kinh tế','1. Kinh tế -> 2. Chính trị -> 3. Xã hội -> 4. Luân lý -> 5. Tâm lý','1. Chính trị -> 2. Tâm lý -> 3. Luân lý -> 4. Kinh tế -> 5. Xã hội','1. Luân lý -> 2. Tâm lý -> 3. Chính trị -> 4. Xã hội -> 5. Kinh tế'],'Thứ tự 5 điểm lớn: 1. Xây dựng <strong>tâm lý</strong> -> 2. <strong>luân lý</strong> -> 3. <strong>xã hội</strong> -> 4. <strong>chính trị</strong> -> 5. <strong>kinh tế</strong>.'],
+[66,'VII','Trong 5 điểm lớn xây dựng văn hóa dân tộc, Xây dựng tâm lý và Xây dựng luân lý lần lượt là gì?',['Tâm lý: tinh thần độc lập tự cường; Luân lý: biết hy sinh mình, làm lợi cho quần chúng','Tâm lý: dân quyền; Luân lý: phúc lợi của nhân dân','Tâm lý: biết hy sinh mình; Luân lý: tinh thần độc lập tự cường','Tâm lý: nâng cao dân trí; Luân lý: phát triển kinh tế'],'1. Xây dựng <strong>tâm lý</strong>: tinh thần độc lập tự cường. 2. Xây dựng <strong>luân lý</strong>: biết hy sinh mình, làm lợi cho quần chúng.'],
+[67,'VII','Trong 5 điểm lớn xây dựng văn hóa dân tộc, Xây dựng xã hội và Xây dựng chính trị lần lượt là gì?',['Xã hội: mọi sự nghiệp liên quan đến phúc lợi của nhân dân; Chính trị: dân quyền','Xã hội: dân quyền; Chính trị: tinh thần độc lập tự cường','Xã hội: biết hy sinh mình; Chính trị: xây dựng kinh tế','Xã hội: xóa mù chữ; Chính trị: xây dựng Đảng'],'3. Xây dựng <strong>xã hội</strong>: mọi sự nghiệp có liên quan đến phúc lợi của nhân dân trong xã hội. 4. Xây dựng <strong>chính trị</strong>: dân quyền.'],
+[68,'VII','Điền tiếp câu nói của Hồ Chí Minh về văn nghệ: “Xã hội thế nào, [___]”.',['văn nghệ thế ấy...','con người thế ấy...','đạo đức thế ấy...','chính trị thế ấy...'],'“<strong>Xã hội thế nào, văn nghệ thế ấy...</strong>”'],
+[69,'VII','Điền từ: “[___] của nhân dân nâng cao... Nâng cao [___] của nhân dân cũng là một việc...”',['Trình độ văn hóa','Đời sống vật chất','Ý thức chính trị','Năng lực sản xuất'],'“<strong>Trình độ văn hóa</strong> của nhân dân nâng cao... Nâng cao <strong>trình độ văn hóa</strong> của nhân dân cũng là một việc...”'],
+[70,'VII','Điền từ: “nếu [___] mà phát triển đến cực điểm thì tức là đến chỗ [___] nó...”',['dân tộc hóa / thế giới hóa','hiện đại hóa / toàn cầu hóa','khoa học hóa / đại chúng hóa','truyền thống hóa / quốc tế hóa'],'“nếu <strong>dân tộc hóa</strong> mà phát triển đến cực điểm thì tức là đến chỗ <strong>thế giới hóa</strong> nó...”'],
+[71,'VII','“Văn hóa phục vụ ai? Cố nhiên, chúng ta phải nói là [___]...; [___] là những người sáng tạo, công nông là những người sáng tạo...”',['phục vụ công nông binh / Quần chúng','phục vụ nhân dân / Trí thức','phục vụ cách mạng / Văn nghệ sĩ','phục vụ Tổ quốc / Thanh niên'],'“Văn hóa phục vụ ai? Cố nhiên, chúng ta phải nói là <strong>phục vụ công nông binh</strong>...”; “<strong>Quần chúng</strong> là những người sáng tạo, công nông là những người sáng tạo...”'],
+[72,'VII','Mẹo nhận diện keyword Chương VII: Khi nói đến Đảng trong câu trích dẫn của Bác, cụm từ chính xác phải là gì?',['Đảng cách mệnh','Đảng cộng sản','Đảng cầm quyền','Đảng lao động'],'Mẹo Chương VII: Khi nói đến Đảng phải là <strong>Đảng cách mệnh</strong>.'],
+[73,'VII','Tác phẩm nào của Hồ Chí Minh được tài liệu lưu ý là có tới 4 câu thi?',['“Đạo đức cách mạng”','“Nhật ký trong tù”','“Sửa đổi lối làm việc”','“Thường thức chính trị”'],'Tác phẩm <strong>“Đạo đức cách mạng”</strong> có 4 câu thi.'],
+[74,'VII','Điền từ: “[___] mới gánh được nặng và đi được xa. Người cách mạng phải có [___] làm nền tảng...”',['Sức có mạnh / đạo đức cách mạng','Chí có bền / lý luận cách mạng','Tâm có sáng / bản lĩnh chính trị','Lực có vững / tinh thần yêu nước'],'“<strong>Sức có mạnh</strong> mới gánh được nặng và đi được xa. <strong>Người cách mạng phải có đạo đức cách mạng</strong> làm nền tảng...”'],
+[75,'VII','“Vì muốn giải phóng cho dân tộc, [___] là một công việc to tát, mà tự mình không có [___], không có căn bản...”',['giải phóng cho loài người / đạo đức','giải phóng cho giai cấp / lý tưởng','xây dựng chủ nghĩa xã hội / tri thức','bảo vệ nền độc lập / bản lĩnh'],'“Vì muốn giải phóng cho dân tộc, <strong>giải phóng cho loài người</strong> là một công việc to tát, mà tự mình không có <strong>đạo đức</strong>, không có căn bản...”'],
+[76,'VII','Điền từ: “Mỗi đảng viên và cán bộ phải thật sự thấm nhuần [___]...”',['đạo đức cách mạng','chủ nghĩa Mác - Lênin','đường lối của Đảng','tinh thần quốc tế'],'“Mỗi đảng viên và cán bộ phải thật sự thấm nhuần <strong>đạo đức cách mạng</strong>...”'],
+[77,'VII','Trong các chuẩn mực đạo đức cách mạng, nội dung nào là quan trọng nhất, phát triển từ truyền thống dân tộc?',['Trung với nước, hiếu với dân','Cần, kiệm, liêm, chính, chí công vô tư','Thương yêu con người, sống có tình nghĩa','Tinh thần quốc tế trong sáng'],'<strong>Trung với nước, hiếu với dân</strong> là nội dung <strong>quan trọng nhất</strong>, phát triển từ truyền thống dân tộc.'],
+[78,'VII','Nguyên tắc xây dựng đạo đức nào là quan trọng bậc nhất (nêu trong tác phẩm “Đường cách mệnh”)?',['Nói đi đôi với làm','Xây đi đôi với chống','Tu dưỡng đạo đức suốt đời','Tự phê bình và phê bình'],'<strong>Nói đi đôi với làm</strong> là nguyên tắc quan trọng bậc nhất (tác phẩm <strong>“Đường cách mệnh”</strong>).'],
+[79,'VII','Nguyên tắc đạo đức nào được coi là một nét đẹp truyền thống văn hóa phương Đông?',['Nêu gương về đạo đức','Xây đi đôi với chống','Tu dưỡng đạo đức suốt đời','Nói đi đôi với làm'],'<strong>Nêu gương về đạo đức</strong> là một nét đẹp truyền thống văn hóa phương Đông.'],
+[80,'VII','Ngoài “Nói đi đôi với làm, nêu gương về đạo đức”, hai nguyên tắc xây dựng đạo đức cách mạng còn lại trong tài liệu là gì?',['“Xây đi đôi với chống” và “Phải tu dưỡng đạo đức suốt đời”','“Học đi đôi với hành” và “Lý luận gắn với thực tiễn”','“Đoàn kết nội bộ” và “Kỷ luật nghiêm minh”','“Cần kiệm liêm chính” và “Chí công vô tư”'],'Hai nguyên tắc còn lại: <strong>Xây đi đôi với chống</strong> và <strong>Phải tu dưỡng đạo đức suốt đời</strong>.'],
+[81,'VII','Theo Hồ Chí Minh, trau dồi đạo đức cách mạng là một việc như thế nào?',['“sung sướng vẻ vang nhất trên đời”','“khó khăn gian khổ nhất trên đời”','“bắt buộc đối với mọi công dân”','“chỉ dành cho cán bộ lãnh đạo”'],'Trau dồi <strong>đạo đức cách mạng</strong> là một việc <strong>“sung sướng vẻ vang nhất trên đời”</strong>.'],
+[82,'VII','Điền từ: “[___] không phải trên trời sa xuống...”',['Đạo đức cách mạng','Văn hóa dân tộc','Tư tưởng tiến bộ','Tinh thần yêu nước'],'“<strong>Đạo đức cách mạng</strong> không phải trên trời sa xuống...”'],
+[83,'VII','C. Mác định nghĩa: “Trong [___] của nó, bản chất con người là [___] của các mối quan hệ xã hội”.',['tính hiện thực / tổng hòa','tính lịch sử / tổng hợp','tính khách quan / kết quả','tính tự nhiên / sự phản ánh'],'C. Mác: “Trong <strong>tính hiện thực</strong> của nó, bản chất con người là <strong>tổng hòa</strong> của các mối quan hệ xã hội”.'],
+[84,'VII','HCM: “trong bầu trời không gì quý bằng [___], trong thế giới không gì mạnh bằng [___]”.',['nhân dân / lực lượng đoàn kết của nhân dân','độc lập / sức mạnh vũ trang của quân đội','tự do / ý chí chiến đấu của dân tộc','con người / trí tuệ sáng tạo của quần chúng'],'HCM: “<strong>trong bầu trời không gì quý bằng nhân dân</strong>, trong thế giới không gì mạnh bằng <strong>lực lượng đoàn kết của nhân dân</strong>”.'],
+[85,'VII','“Vô luận việc gì, đều do [___] làm ra, và từ nhỏ đến to, từ gần đến xa, đều thế cả”. (Mẹo: câu duy nhất điền từ này)',['người','nhân dân','con người','quần chúng'],'“vô luận việc gì, đều do <strong>người</strong> làm ra, và từ nhỏ đến to, từ gần đến xa, đều thế cả” (Mẹo thi: <strong>câu duy nhất điền từ người</strong>).'],
+[86,'VII','“Muốn xây dựng chủ nghĩa xã hội, trước hết phải có [___]”.',['con người xã hội chủ nghĩa','nền công nghiệp hiện đại','cơ sở vật chất kỹ thuật lớn','hệ thống pháp luật hoàn chỉnh'],'“Muốn <strong>xây dựng chủ nghĩa xã hội</strong>, trước hết phải có <strong>con người xã hội chủ nghĩa</strong>”.'],
+[87,'VII','Theo C. Mác, nhà nước là sản phẩm của những mâu thuẫn giai cấp không thể điều hòa; 2 dấu hiệu của nhà nước là gì?',['Lãnh thổ và quyền lực công','Quân đội và cảnh sát','Pháp luật và thuế khóa','Chính phủ và quốc hội'],'<strong>C. Mác</strong>: nhà nước là sản phẩm của những mâu thuẫn giai cấp không thể điều hòa, 2 dấu hiệu nhà nước: <strong>lãnh thổ và quyền lực công</strong>.'],
+[88,'VII','Theo Lênin, chuyên chính vô sản là gì?',['Nhà nước 1/2 nhà nước, nhà nước công nông binh (thống trị giai cấp, quản lý xã hội)','Nhà nước toàn dân, không còn chức năng trấn áp giai cấp','Nhà nước pháp quyền tư sản kiểu mới','Tổ chức xã hội tự quản hoàn toàn không cần bộ máy nhà nước'],'<strong>Lênin</strong>: chuyên chính vô sản là <strong>nhà nước 1/2 nhà nước, nhà nước công nông binh (thống trị giai cấp, quản lý xã hội)</strong>.'],
+
+[89,'N','Câu nói “dù phải đốt cháy dãy Trường Sơn” gắn với mốc thời gian nào trong bảng chú ý?',['Trước cách mạng Tháng 8','Tuyên ngôn Độc lập (2/9/1945)','Lời kêu gọi toàn quốc kháng chiến (19/12/1946)','Chiến dịch Điện Biên Phủ (1954)'],'Bảng Thời gian: <strong>Trước cách mạng T8</strong> => “dù phải đốt cháy dãy Trường Sơn”.'],
+[90,'N','Câu nói “toàn thể dân tộc Việt Nam quyết đem tinh thần, lực lượng...” trích từ văn kiện nào trong bảng chú ý?',['Tuyên ngôn Độc lập (Tuyên ngôn ĐCS theo ghi chú bảng)','Trước cách mạng Tháng 8','Lời kêu gọi toàn quốc kháng chiến','Thư Kính cáo đồng bào'],'Bảng Thời gian: <strong>Tuyên ngôn ĐCS (Tuyên ngôn Độc lập)</strong> => “toàn thể dân tộc Việt Nam quyết đem tinh thần, lực lượng...”'],
+[91,'N','Câu nói “Không! Chúng ta thà hy sinh tất cả,...” trích từ văn kiện nào trong bảng chú ý?',['Lời kêu gọi toàn quốc kháng chiến','Tuyên ngôn Độc lập','Trước cách mạng Tháng 8','Cương lĩnh chính trị'],'Bảng Thời gian: <strong>Lời kêu gọi toàn quốc kháng chiến</strong> => “Không! Chúng ta thà hy sinh tất cả,...”'],
+[92,'N','Trong phần Chú ý, đâu KHÔNG nằm trong danh sách 7 “tác phẩm lạ” cần ghi nhớ?',['Bản án chế độ thực dân Pháp','Kháng chiến hóa','Thường thức chính trị','Kháng chiến báo cáo Bắc kỳ, Trung kỳ, Nam kỳ'],'7 tác phẩm lạ cần nhớ: 1. <strong>Thường thức chính trị</strong>; 2. <strong>Kháng chiến hóa</strong>; 3. <strong>Con đường dẫn tôi – Lênin</strong>; 4. <strong>Kính cáo đồng bào</strong>; 5. <strong>Hội nghị Trung Ương 8/1941</strong>; 6. <strong>Cương lĩnh chính trị</strong>; 7. <strong>Kháng chiến báo cáo Bắc kỳ, Trung kỳ, Nam kỳ</strong>.']
+];
+const QUESTIONS=RAW.map(([id,c,q,options,explain])=>({id,chapter:CHMAP[c][0],chapterName:CHMAP[c][1],q,options,answer:0,explain}));
+
+
+const CHAPTERS=[
+  {id:'all',name:'Tất cả các chương',f:()=>true},
+  {id:'c1',name:'Chương I',f:q=>q.chapter==='c1'},
+  {id:'c2',name:'Chương II',f:q=>q.chapter==='c2'},
+  {id:'c34',name:'Chương III và IV',f:q=>q.chapter==='c34'},
+  {id:'c56',name:'Chương V và VI',f:q=>q.chapter==='c56'},
+  {id:'c7',name:'Chương VII',f:q=>q.chapter==='c7'},
+  {id:'note',name:'Phần chú ý',f:q=>q.chapter==='note'}
+];
+const ICONS={
+  back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  star:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  vol:'<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+  mute:'<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M23 9l-6 6M17 9l6 6"/>',
+  check:'<path d="M20 6L9 17l-5-5"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='quizizz_tthcm_stats_v1';
+const TIME=20;
+const fresh=()=>({highScore:0,totalAnswered:0,totalCorrect:0,wrongIds:[]});
+function loadStats(){try{const p=JSON.parse(localStorage.getItem(KEY));if(p)return{highScore:p.highScore||0,totalAnswered:p.totalAnswered||0,totalCorrect:p.totalCorrect||0,wrongIds:Array.isArray(p.wrongIds)?p.wrongIds:[]}}catch(e){}return fresh()}
+let stats=loadStats();
+let selCh='all',selCount='20',sound=true;
+let game=[],cur=0,score=0,streak=0,maxStreak=0,correct=0,history=[],answered=false,wrongMode=false;
+let timerOn=true,timeLeft=TIME,frozen=false,raf=null,lastTs=null;
+let pu={'5050':1,x2:1,freeze:1},x2on=false,hideKw=false;
+
+/* sound */
+let actx=null;
+function ctx(){if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==='suspended')actx.resume();return actx}
+function tone(f,t0,dur,type,vol,f2){const c=ctx();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur*.5);g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+.02)}
+function sfx(kind){if(!sound)return;try{const c=ctx();if(!c)return;const n=c.currentTime;
+  if(kind==='ok'){const b=Math.min(523.25+(streak-1)*45,1046.5);tone(b,n,.32,'triangle',.2,b*1.25)}
+  else if(kind==='bad')tone(210,n,.28,'sawtooth',.12,140);
+  else [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,n+i*.11,.35,'triangle',.18))}catch(e){}}
+function paintSound(){document.querySelectorAll('.snd').forEach(b=>b.innerHTML=ic(sound?'vol':'mute')+'<span>'+(sound?'Âm thanh':'Đã tắt')+'</span>')}
+function toggleSound(){sound=!sound;paintSound()}
+paintSound();
+
+/* ui helpers */
+let tt=null;
+function toast(m){const b=$('toast');b.textContent=m;b.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>b.classList.remove('show'),2400)}
+function saveStats(){try{localStorage.setItem(KEY,JSON.stringify(stats))}catch(e){}paintLobby()}
+let rt=null;
+function resetStats(){const b=$('btn-reset');if(!rt){b.textContent='Bấm lần nữa để xác nhận';rt=setTimeout(()=>{b.textContent='Xóa lịch sử thống kê';rt=null},3000);return}
+  clearTimeout(rt);rt=null;b.textContent='Xóa lịch sử thống kê';stats=fresh();saveStats();toast('Đã xóa lịch sử thống kê')}
+
+function switchView(v){
+  stopTimer();
+  ['lobby','quiz','summary','flash'].forEach(n=>$('view-'+n).classList.toggle('hidden',n!==v));
+  $('nav').classList.toggle('hidden',v==='quiz');
+  $('tab-lobby').classList.toggle('on',v==='lobby');
+  $('tab-flash').classList.toggle('on',v==='flash');
+  if(v==='lobby')paintLobby();
+  if(v==='flash')renderFlash();
+  window.scrollTo({top:0})
+}
+function initLobby(){
+  const g=$('chapters');g.innerHTML='';
+  CHAPTERS.forEach(ch=>{
+    const b=document.createElement('button');b.className='chcard'+(ch.id===selCh?' sel':'');
+    b.innerHTML=`<b>${ch.name}</b><span>${QUESTIONS.filter(ch.f).length} câu hỏi</span>`;
+    b.onclick=()=>{selCh=ch.id;g.querySelectorAll('.chcard').forEach(e=>e.classList.remove('sel'));b.classList.add('sel')};
+    g.appendChild(b)});
+  $('counts').querySelectorAll('button').forEach(b=>b.onclick=()=>{selCount=b.dataset.c;$('counts').querySelectorAll('button').forEach(e=>e.classList.remove('on'));b.classList.add('on')});
+  paintLobby()
+}
+function paintLobby(){
+  $('st-high').textContent=stats.highScore.toLocaleString('vi-VN');
+  $('st-acc').textContent=(stats.totalAnswered?Math.round(stats.totalCorrect/stats.totalAnswered*100):0)+'%';
+  $('st-ans').textContent=stats.totalAnswered;
+  $('st-wrong').textContent=stats.wrongIds.length;
+  $('wrong-n').textContent=stats.wrongIds.length;
+  $('btn-wrong').disabled=!stats.wrongIds.length
+}
+
+/* quiz */
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(wrongOnly){
+  wrongMode=wrongOnly;timerOn=$('opt-timer').checked;const sh=$('opt-shuffle').checked;
+  let pool;
+  if(wrongOnly){pool=QUESTIONS.filter(q=>stats.wrongIds.includes(q.id));if(!pool.length){toast('Bạn chưa có câu nào làm sai');return}}
+  else pool=QUESTIONS.filter((CHAPTERS.find(c=>c.id===selCh)||CHAPTERS[0]).f);
+  if(sh)pool=shuffle(pool);
+  if(!wrongOnly&&selCount!=='all')pool=pool.slice(0,parseInt(selCount,10));
+  game=pool.map(q=>{const o=q.options.map((t,i)=>({t,ok:i===q.answer}));const f=sh?shuffle(o):o;return{...q,opts:f,ci:f.findIndex(x=>x.ok)}});
+  cur=0;score=0;streak=0;maxStreak=0;correct=0;history=[];pu={'5050':1,x2:1,freeze:1};
+  switchView('quiz');renderQuestion()
+}
+function exitQuiz(){switchView('lobby')}
+function stopTimer(){if(raf)cancelAnimationFrame(raf);raf=null;lastTs=null}
+function hud(){
+  $('hud-prog').textContent=`Câu ${cur+1} / ${game.length}`;
+  $('hud-score').textContent=score.toLocaleString('vi-VN');
+  $('hud-streak').textContent=streak;
+  ['5050','x2','freeze'].forEach(k=>$('c-'+k).textContent=pu[k]);
+  $('pu-5050').disabled=pu['5050']<=0||answered;
+  $('pu-x2').disabled=pu.x2<=0||answered||x2on;
+  $('pu-freeze').disabled=pu.freeze<=0||answered||!timerOn||frozen;
+  $('pu-x2').classList.toggle('act',x2on);$('pu-freeze').classList.toggle('act',frozen)
+}
+function tick(ts){
+  if(answered)return;
+  if(lastTs==null)lastTs=ts;
+  const dt=Math.min((ts-lastTs)/1000,.25);lastTs=ts;
+  if(!frozen)timeLeft=Math.max(0,timeLeft-dt);
+  const f=$('tfill');
+  f.style.transform=`scaleX(${timeLeft/TIME})`;
+  f.className=frozen?'ice':timeLeft<=5?'crit':timeLeft<=10?'warn':'';
+  $('hud-time').textContent=Math.ceil(timeLeft)+'s';
+  if(timeLeft<=0){selectAnswer(-1);return}
+  raf=requestAnimationFrame(tick)
+}
+function renderQuestion(){
+  stopTimer();answered=false;frozen=false;x2on=false;
+  const q=game[cur];
+  $('qtag').textContent=`${q.chapterName} · Câu #${q.id}`;
+  $('qtext').innerHTML=esc(q.q).replace(/\[___\]/g,'<span class="blank"></span>');
+  $('fb').classList.add('hidden');
+  const g=$('opts');g.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='opt';b.dataset.i=i;
+    b.innerHTML=`<span class="key">${'ABCD'[i]}</span><span class="txt"></span><span class="mark"></span>`;
+    b.querySelector('.txt').textContent=o.t;b.onclick=()=>selectAnswer(i);g.appendChild(b)});
+  $('timer').classList.toggle('hidden',!timerOn);
+  $('chip-time').classList.toggle('hidden',!timerOn);
+  if(timerOn){timeLeft=TIME;$('tfill').style.transform='scaleX(1)';$('tfill').className='';$('hud-time').textContent=TIME+'s';raf=requestAnimationFrame(tick)}
+  hud()
+}
+function usePowerup(t){
+  if(answered||pu[t]<=0)return;const q=game[cur];
+  if(t==='5050'){shuffle([0,1,2,3].filter(i=>i!==q.ci)).slice(0,2).forEach(i=>document.querySelector(`.opt[data-i="${i}"]`).classList.add('eli'));pu['5050']--;toast('Đã loại bỏ 2 đáp án sai')}
+  else if(t==='x2'){x2on=true;pu.x2--;toast('Câu này được nhân đôi điểm')}
+  else if(t==='freeze'){if(!timerOn)return;frozen=true;pu.freeze--;toast('Đồng hồ đã được đóng băng')}
+  hud()
+}
+function selectAnswer(ch){
+  if(answered)return;answered=true;stopTimer();
+  const q=game[cur],ok=ch===q.ci;
+  document.querySelectorAll('.opt').forEach((t,i)=>{
+    t.disabled=true;
+    if(i===q.ci){t.classList.add('right');t.querySelector('.mark').innerHTML=ic('check')}
+    else if(i===ch){t.classList.add('wrong');t.querySelector('.mark').innerHTML=ic('x')}
+    else t.classList.add('dim')});
+  let earned=0;
+  if(ok){
+    correct++;streak++;maxStreak=Math.max(maxStreak,streak);
+    earned=600+(timerOn?Math.round(timeLeft/TIME*400):250)+Math.min(streak*60,500);
+    if(x2on)earned*=2;score+=earned;sfx('ok');
+    const c=$('chip-streak');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+    if(streak%5===0){const k=['5050','x2','freeze'][Math.floor(Math.random()*3)];pu[k]++;toast(`Chuỗi ${streak} câu đúng. Tặng thêm 1 quyền ${{'5050':'50:50',x2:'x2 điểm',freeze:'đóng băng'}[k]}`)}
+    stats.wrongIds=stats.wrongIds.filter(id=>id!==q.id)
+  }else{streak=0;sfx('bad');if(!stats.wrongIds.includes(q.id))stats.wrongIds.push(q.id)}
+  stats.totalAnswered++;if(ok)stats.totalCorrect++;if(score>stats.highScore)stats.highScore=score;saveStats();
+  history.push({q:q.q,ch:q.chapterName,chosen:ch>=0?q.opts[ch].t:'(Hết thời gian)',right:q.opts[q.ci].t,ok,ex:q.explain});
+  const fb=$('fb');fb.className='fb'+(ok?'':' bad');
+  $('fb-ico').innerHTML=ic(ok?'check':'x');
+  $('fb-title').textContent=ok?(x2on?'Chính xác, x2 điểm':'Chính xác'):(ch===-1?'Hết thời gian':'Chưa chính xác');
+  $('fb-pts').textContent=ok?`+${earned} điểm`:'+0 điểm';
+  $('fb-ex').innerHTML=`<strong>Giải thích:</strong> ${q.explain}`;
+  $('btn-next').textContent=cur===game.length-1?'Xem tổng kết':'Câu tiếp theo';
+  hud()
+}
+function nextQuestion(){if(cur<game.length-1){cur++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}else showSummary()}
+
+/* summary */
+function showSummary(){
+  switchView('summary');
+  const n=game.length,acc=n?Math.round(correct/n*100):0;
+  $('sum-title').textContent=acc>=80?'Tuyệt vời, bạn nắm rất chắc keyword':acc>=50?'Khá tốt, hãy tiếp tục phát huy':'Cố gắng lên, ôn lại các câu sai nhé';
+  $('sum-sub').textContent=wrongMode?'Hoàn thành phiên ôn câu làm sai':`Hoàn thành ${n} câu hỏi`;
+  $('ring').style.setProperty('--p',acc);$('ring-n').textContent=acc+'%';
+  $('sum-score').textContent=score.toLocaleString('vi-VN');
+  $('sum-ratio').textContent=`${correct}/${n}`;$('sum-streak').textContent=maxStreak;
+  $('sum-wrong').disabled=!stats.wrongIds.length;
+  renderReview('all');
+  if(acc>=80){sfx('win');confetti()}
+}
+function renderReview(f){
+  $('f-all').classList.toggle('on',f==='all');$('f-wrong').classList.toggle('on',f==='wrong');
+  const items=f==='wrong'?history.filter(h=>!h.ok):history;
+  $('review').innerHTML=items.length?items.map((h,i)=>`<div class="ritem ${h.ok?'':'bad'}"><div class="q">${i+1}. [${h.ch}] ${esc(h.q)}</div><div class="m">Bạn chọn: <b style="color:${h.ok?'var(--ok)':'var(--bad)'}">${esc(h.chosen)}</b></div>${h.ok?'':`<div class="m">Đáp án đúng: <b style="color:var(--ok)">${esc(h.right)}</b></div>`}<div class="m" style="margin-top:4px">${h.ex}</div></div>`).join(''):'<p class="sub" style="text-align:center;padding:18px">Không có câu hỏi nào trong mục này</p>'
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=$('confetti'),c=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#10b981','#f59e0b','#f43f5e','#3b82f6','#a855f7','#fde047'];
+  const ps=Array.from({length:110},()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height*.5,w:Math.random()*9+5,h:Math.random()*6+4,c:cols[Math.floor(Math.random()*cols.length)],vy:Math.random()*4+2.5,vx:(Math.random()-.5)*3,r:Math.random()*360,vr:(Math.random()-.5)*10}));
+  let n=0;(function d(){c.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;c.save();c.translate(p.x,p.y);c.rotate(p.r*Math.PI/180);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()});if(++n<150)requestAnimationFrame(d);else c.clearRect(0,0,cv.width,cv.height)})()
+}
+
+/* flashcards */
+function toggleHide(){hideKw=!hideKw;$('btn-hide').textContent=hideKw?'Hiện từ khóa':'Ẩn từ khóa';$('flash').classList.toggle('hidekw',hideKw)}
+function renderFlash(){
+  const k=$('search').value.trim().toLowerCase(),box=$('flash');box.classList.toggle('hidekw',hideKw);
+  const g={};
+  QUESTIONS.forEach(q=>{if(k&&!(q.chapterName+' '+q.explain.replace(/<[^>]+>/g,'')).toLowerCase().includes(k))return;(g[q.chapterName]=g[q.chapterName]||[]).push(q)});
+  const ks=Object.keys(g);
+  box.innerHTML=ks.length?ks.map(n=>`<div class="fch"><h3>${n} (${g[n].length} mục)</h3>${g[n].map(it=>`<div class="fitem"><b>#${it.id}.</b> ${it.explain.replace(/<strong>(.*?)<\/strong>/g,'<span class="kw" onclick="this.classList.toggle(\'rev\')">$1</span>')}</div>`).join('')}</div>`).join(''):'<p class="sub" style="text-align:center;padding:26px">Không tìm thấy từ khóa phù hợp.</p>'
+}
+
+document.addEventListener('keydown',e=>{
+  if($('view-quiz').classList.contains('hidden'))return;
+  if(['1','2','3','4'].includes(e.key)&&!answered){const t=document.querySelector(`.opt[data-i="${+e.key-1}"]`);if(t&&!t.classList.contains('eli'))selectAnswer(+e.key-1)}
+  else if((e.key==='Enter'||e.key===' ')&&answered){e.preventDefault();nextQuestion()}
+});
+initLobby();
+</script>
 </body>
 </html>
