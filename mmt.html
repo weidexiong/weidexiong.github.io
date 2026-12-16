@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Mạng Máy Tính - FIT-HaUI (75 Câu Trắc Nghiệm)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo & Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md shrink-0">
+          M
+        </div>
+        <div class="truncate">
+          <h1 class="font-bold text-base sm:text-lg leading-tight truncate bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
+            Mạng Máy Tính FIT-HaUI
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Ôn thi cấp tốc • 75 câu chuẩn đề cương</p>
+        </div>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Cheat Sheet Button -->
+        <button id="btnCheatSheet" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Tóm tắt tủ</span>
+        </button>
+
+        <!-- Reset Progress Button -->
+        <button id="btnResetModal" title="Xóa tiến độ học" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-rose-950/40 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button id="btnTheme" title="Chuyển chế độ Sáng/Tối" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition">
+          <svg id="iconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="iconMoon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+
+    <!-- STATS & CONTROLS PANEL -->
+    <section id="setupSection" class="mb-6 space-y-4">
+      <!-- Quick Progress Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Tổng ngân hàng</p>
+          <p class="text-2xl font-extrabold text-slate-800 dark:text-white mt-0.5"><span id="statTotal">75</span> <span class="text-xs font-normal text-slate-400">câu</span></p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Đã thuộc (Đúng)</p>
+          <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5"><span id="statMastered">0</span> <span class="text-xs font-normal text-slate-400">/ 75</span></p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Ngân hàng câu sai</p>
+          <p class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5"><span id="statWrong">0</span> <span class="text-xs font-normal text-slate-400">câu</span></p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Tiến độ hoàn thành</p>
+          <div class="flex items-center gap-2 mt-1.5">
+            <div class="flex-1 h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div id="statProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="statPercent" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Tabs & Filters Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <!-- 3 Learning Modes -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex flex-wrap gap-2 bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-xl w-full sm:w-auto">
+            <button data-mode="study" class="mode-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition">
+              ⚡ Ôn luyện nhanh
+            </button>
+            <button data-mode="exam" class="mode-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition">
+              ⏱️ Thi thử bấm giờ
+            </button>
+            <button data-mode="wrong" class="mode-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition">
+              🎯 Ôn lại câu sai (<span id="wrongBadge">0</span>)
+            </button>
+          </div>
+
+          <!-- Shuffle Toggles -->
+          <div class="flex flex-wrap items-center gap-4 text-sm">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" id="chkShuffleQ" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600 dark:bg-slate-800" />
+              <span class="text-slate-700 dark:text-slate-300 font-medium">Trộn câu hỏi</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" id="chkShuffleA" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600 dark:bg-slate-800" />
+              <span class="text-slate-700 dark:text-slate-300 font-medium">Trộn đáp án A/B/C/D</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Lesson Filter & Exam Options -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <!-- Lesson Filter Pills -->
+          <div id="lessonFilters" class="flex flex-wrap gap-1.5">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Exam Settings (Visible only in Exam mode before starting) -->
+          <div id="examConfigBar" class="hidden flex-wrap items-center gap-2 bg-indigo-50/70 dark:bg-indigo-950/40 p-2.5 rounded-xl border border-indigo-100 dark:border-indigo-900">
+            <select id="examCount" class="text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 font-medium">
+              <option value="20">20 câu</option>
+              <option value="40">40 câu</option>
+              <option value="all" selected>Toàn bộ (theo lọc)</option>
+            </select>
+            <select id="examTime" class="text-xs sm:text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 font-medium">
+              <option value="15">15 phút</option>
+              <option value="30" selected>30 phút</option>
+              <option value="45">45 phút</option>
+            </select>
+            <button id="btnStartExam" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              Bắt đầu thi
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAM RESULT SUMMARY (Hidden until exam submitted) -->
+    <section id="resultSection" class="hidden mb-6 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-md">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-100 dark:border-slate-800">
+          <div class="text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300 mb-2">KẾT QUẢ THI THỬ</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white" id="resTitle">Hoàn thành bài thi!</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1" id="resSub">Thời gian làm bài: 00:00</p>
+          </div>
+          <div class="flex items-center gap-5">
+            <div class="text-center px-5 py-3 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg">
+              <p class="text-xs uppercase tracking-wider opacity-80 font-semibold">Điểm thang 10</p>
+              <p class="text-3xl sm:text-4xl font-black mt-0.5" id="resScore10">0.0</p>
+            </div>
+            <div class="space-y-1 text-sm">
+              <p class="font-semibold text-emerald-600 dark:text-emerald-400">✔ Đúng: <span id="resCorrect">0</span></p>
+              <p class="font-semibold text-rose-600 dark:text-rose-400">✘ Sai / Bỏ trống: <span id="resWrong">0</span></p>
+              <p class="font-semibold text-indigo-600 dark:text-indigo-400">📊 Tỷ lệ: <span id="resPercent">0%</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown by Lesson -->
+        <div class="mt-5">
+          <h3 class="text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">Phân tích điểm mạnh / yếu theo từng bài:</h3>
+          <div id="resBreakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button id="btnReviewAll" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+            Xem lại lời giải chi tiết bên dưới
+          </button>
+          <button id="btnRetryWrongExam" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-sm font-semibold transition">
+            Ôn lại các câu sai ngay
+          </button>
+          <button id="btnNewExam" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition">
+            Làm đề thi mới
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN QUIZ WORKSPACE -->
+    <div id="quizWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT: QUESTION CARD (8 cols) -->
+      <div class="lg:col-span-8 space-y-4">
+        <!-- Empty State (e.g. Wrong Bank empty) -->
+        <div id="emptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl mb-4">
+            🎉
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 dark:text-white" id="emptyTitle">Tuyệt vời! Bạn không còn câu sai nào.</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto" id="emptyDesc">
+            Tất cả các câu bạn từng làm sai đều đã được ôn lại và trả lời đúng. Hãy chuyển sang Ôn luyện nhanh hoặc Thi thử bấm giờ nhé!
+          </p>
+          <button onclick="switchMode('study')" class="mt-5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+            Quay lại Ôn luyện nhanh
+          </button>
+        </div>
+
+        <!-- Active Question Card -->
+        <div id="questionCard" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden fade-in">
+          <!-- Card Top Bar -->
+          <div class="px-5 py-3.5 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="qNumberBadge" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">Câu 1 / 75</span>
+              <span id="qLessonBadge" class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300 text-xs font-semibold">Bài 2</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <!-- Timer (Exam Mode) -->
+              <div id="timerBox" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 text-xs font-bold">
+                <span>⏱️</span>
+                <span id="timerText">30:00</span>
+              </div>
+              <!-- Flag Button -->
+              <button id="btnFlag" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 dark:hover:bg-amber-950/40 transition">
+                <span>🚩</span>
+                <span id="flagText">Đánh dấu</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Bar inside Card -->
+          <div class="w-full h-1 bg-slate-100 dark:bg-slate-800">
+            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-300" style="width: 1%"></div>
+          </div>
+
+          <!-- Question Body -->
+          <div class="p-5 sm:p-6">
+            <h2 id="qText" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed mb-5">
+              Đang tải câu hỏi...
+            </h2>
+
+            <!-- Options List -->
+            <div id="optionsContainer" class="space-y-3">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Explanation Box -->
+            <div id="explanationBox" class="hidden mt-5 p-4 rounded-xl border text-sm leading-relaxed fade-in">
+              <div class="flex items-start gap-2.5">
+                <span id="expIcon" class="text-lg shrink-0">💡</span>
+                <div>
+                  <p id="expTitle" class="font-bold mb-1">Giải thích chi tiết:</p>
+                  <p id="expText" class="text-slate-700 dark:text-slate-300"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer Navigation -->
+          <div class="px-5 py-4 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+            <button id="btnPrev" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition">
+              ← Câu trước
+            </button>
+
+            <span class="text-xs text-slate-400 hidden sm:inline">Phím tắt: <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-mono">1-4</kbd> chọn • <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-mono">← →</kbd> chuyển</span>
+
+            <div class="flex items-center gap-2">
+              <button id="btnSubmitExam" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                Nộp bài
+              </button>
+              <button id="btnNext" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-sm disabled:opacity-40 transition">
+                Câu tiếp →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: QUESTION NAVIGATOR GRID (4 cols) -->
+      <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm lg:sticky lg:top-20">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-sm text-slate-800 dark:text-white">Danh sách câu hỏi</h3>
+          <span id="navCounter" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0/75 đã làm</span>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-500 dark:text-slate-400 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span>Đúng</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500"></span>Sai</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-500"></span>Đã chọn</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400"></span>Đánh dấu</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-200 dark:bg-slate-700"></span>Chưa làm</span>
+        </div>
+
+        <!-- Grid -->
+        <div id="navGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-[340px] overflow-y-auto pr-1">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Submit Button in Sidebar for Exam Mode -->
+        <button id="btnSubmitExamSide" class="hidden w-full mt-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+          ✔ Nộp bài & Chấm điểm
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <!-- CHEAT SHEET MODAL -->
+  <div id="cheatModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-5xl max-h-[90vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden fade-in">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/60">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">📘 Tóm Tắt Nhớ Nhanh (Cheat Sheet)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">5 bảng tủ trọng tâm dễ ra thi nhất môn Mạng Máy Tính</p>
+        </div>
+        <button id="closeCheatModal" class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-6 text-xs sm:text-sm">
+
+        <!-- Table 1: 7 tầng OSI -->
+        <div>
+          <h3 class="font-bold text-indigo-600 dark:text-indigo-400 text-sm sm:text-base mb-2">1. Mô hình 7 tầng OSI, Đơn vị dữ liệu (PDU) & TCP/IP</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <tr>
+                  <th class="p-2.5 border-b dark:border-slate-700">Tầng OSI</th>
+                  <th class="p-2.5 border-b dark:border-slate-700">PDU</th>
+                  <th class="p-2.5 border-b dark:border-slate-700">Tầng TCP/IP</th>
+                  <th class="p-2.5 border-b dark:border-slate-700">Từ khóa nhớ nhanh</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="p-2.5 font-semibold">7. Application (Ứng dụng)</td><td class="p-2.5">Data</td><td class="p-2.5 font-medium text-indigo-600 dark:text-indigo-400" rowspan="3">Application</td><td class="p-2.5">Ngữ nghĩa, giao diện người dùng (HTTP, FTP, SMTP, Telnet, DNS, SNMP)</td></tr>
+                <tr><td class="p-2.5 font-semibold">6. Presentation (Trình bày)</td><td class="p-2.5">Data</td><td class="p-2.5">Cú pháp, mã hóa/giải mã, nén/giải nén (JPEG, ASCII, EBCDIC)</td></tr>
+                <tr><td class="p-2.5 font-semibold">5. Session (Phiên)</td><td class="p-2.5">Data</td><td class="p-2.5">Điểm kiểm tra (checkpoint), lấy lượt bằng thẻ bài (token)</td></tr>
+                <tr><td class="p-2.5 font-semibold">4. Transport (Vận chuyển)</td><td class="p-2.5 font-bold text-blue-600 dark:text-blue-400">Segment</td><td class="p-2.5 font-medium text-indigo-600 dark:text-indigo-400">Transport</td><td class="p-2.5">End-to-end, TCP (tin cậy, có kết nối) & UDP (nhanh, không kết nối)</td></tr>
+                <tr><td class="p-2.5 font-semibold">3. Network (Mạng)</td><td class="p-2.5 font-bold text-blue-600 dark:text-blue-400">Packet</td><td class="p-2.5 font-medium text-indigo-600 dark:text-indigo-400">Internet</td><td class="p-2.5">Địa chỉ IP, chọn đường (routing) & chuyển tiếp (relaying), ARP, ICMP</td></tr>
+                <tr><td class="p-2.5 font-semibold">2. Data Link (Liên kết DL)</td><td class="p-2.5 font-bold text-blue-600 dark:text-blue-400">Frame</td><td class="p-2.5 font-medium text-indigo-600 dark:text-indigo-400" rowspan="2">Network Interface</td><td class="p-2.5">Địa chỉ MAC, thêm trailer (trl) kiểm tra lỗi, hướng ký tự & hướng bit</td></tr>
+                <tr><td class="p-2.5 font-semibold">1. Physical (Vật lý)</td><td class="p-2.5 font-bold text-blue-600 dark:text-blue-400">Bit</td><td class="p-2.5">Không có header; truyền dị bộ (START/STOP) & đồng bộ (SYN/EOT/flag)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table 2 & 3 Side by Side -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Table 2: Ports -->
+          <div>
+            <h3 class="font-bold text-indigo-600 dark:text-indigo-400 text-sm sm:text-base mb-2">2. Bảng cổng TCP & UDP thông dụng (&lt;1024 - IANA)</h3>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-100 dark:bg-slate-800">
+                  <tr>
+                    <th class="p-2 border-b dark:border-slate-700">Cổng TCP</th>
+                    <th class="p-2 border-b dark:border-slate-700">Dịch vụ</th>
+                    <th class="p-2 border-b dark:border-slate-700">Cổng UDP</th>
+                    <th class="p-2 border-b dark:border-slate-700">Dịch vụ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr><td class="p-2 font-bold">7</td><td class="p-2">Echo</td><td class="p-2 font-bold">53</td><td class="p-2">DNS</td></tr>
+                  <tr><td class="p-2 font-bold">20 / 21</td><td class="p-2">FTP (Data / Control)</td><td class="p-2 font-bold">69</td><td class="p-2">TFTP</td></tr>
+                  <tr><td class="p-2 font-bold">23</td><td class="p-2">Telnet</td><td class="p-2 font-bold">137</td><td class="p-2">NetBIOS Name</td></tr>
+                  <tr><td class="p-2 font-bold">25</td><td class="p-2">SMTP (Mail)</td><td class="p-2 font-bold">138</td><td class="p-2">NetBIOS Data</td></tr>
+                  <tr><td class="p-2 font-bold">80</td><td class="p-2">HTTP (Web)</td><td class="p-2 font-bold">161</td><td class="p-2">SNMP</td></tr>
+                  <tr><td class="p-2 font-bold">139</td><td class="p-2">NetBIOS Session</td><td class="p-2"></td><td class="p-2"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Table 3: 8 CMD commands -->
+          <div>
+            <h3 class="font-bold text-indigo-600 dark:text-indigo-400 text-sm sm:text-base mb-2">3. 8 lệnh CMD kiểm tra kết nối mạng</h3>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-100 dark:bg-slate-800">
+                  <tr><th class="p-2 border-b dark:border-slate-700">Lệnh</th><th class="p-2 border-b dark:border-slate-700">Chức năng</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tr><td class="p-2 font-mono font-bold text-blue-600 dark:text-blue-400">ipconfig</td><td class="p-2">Xem cấu hình TCP/IP, địa chỉ IP</td></tr>
+                  <tr><td class="p-2 font-mono font-bold text-blue-600 dark:text-blue-400">ping</td><td class="p-2">Kiểm tra kết nối (dùng ICMP)</td></tr>
+                  <tr><td class="p-2 font-mono font-bold text-blue-600 dark:text-blue-400">arp -a</td><td class="p-2">Xem thiết bị kết nối & địa chỉ MAC</td></tr>
+                  <tr><td class="p-2 font-mono font-bold text-blue-600 dark:text-blue-400">netstat</td><td class="p-2">Xem các kết nối vào / ra</td></tr>
+                  <tr><td class="p-2 font-mono font-bold text-blue-600 dark:text-blue-400">tracert</td><td class="p-2">Kiểm tra đường đi của gói tin</td></tr>
+                  <tr><td class="p-2 font-mono font-bold text-blue-600 dark:text-blue-400">hostname</td><td class="p-2">Hiển thị tên máy tính</td></tr>
+                  <tr><td class="p-2 font-mono font-bold text-blue-600 dark:text-blue-400">net view</td><td class="p-2">Xem danh sách máy tính / tài nguyên chia sẻ</td></tr>
+                  <tr><td class="p-2 font-mono font-bold text-blue-600 dark:text-blue-400">route print</td><td class="p-2">Hiển thị hoặc sửa đổi bảng định tuyến</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table 4: Network Devices -->
+        <div>
+          <h3 class="font-bold text-indigo-600 dark:text-indigo-400 text-sm sm:text-base mb-2">4. Thiết bị mạng – Tầng OSI – Collision & Broadcast Domain</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="p-2.5 border-b dark:border-slate-700">Thiết bị</th>
+                  <th class="p-2.5 border-b dark:border-slate-700">Tầng OSI</th>
+                  <th class="p-2.5 border-b dark:border-slate-700">Địa chỉ xử lý</th>
+                  <th class="p-2.5 border-b dark:border-slate-700">Collision / Broadcast Domain</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="p-2.5 font-semibold">Repeater / Hub</td><td class="p-2.5">Tầng 1 (Vật lý)</td><td class="p-2.5">Không</td><td class="p-2.5">Toàn bộ thiết bị = <b>1 Collision Domain</b></td></tr>
+                <tr><td class="p-2.5 font-semibold">Bridge / Switch</td><td class="p-2.5">Tầng 2 (Data Link)</td><td class="p-2.5">Bảng địa chỉ MAC</td><td class="p-2.5">Mỗi cổng = <b>1 Collision</b>; cả Switch = <b>1 Broadcast</b> (chia VLAN để tách)</td></tr>
+                <tr><td class="p-2.5 font-semibold">Router</td><td class="p-2.5">Tầng 3 (Network)</td><td class="p-2.5">Bảng định tuyến IP</td><td class="p-2.5">Mỗi cổng = <b>1 Broadcast Domain</b></td></tr>
+                <tr><td class="p-2.5 font-semibold">Gateway</td><td class="p-2.5">Tầng 4+ (hoặc 7 tầng)</td><td class="p-2.5">Chuyển đổi toàn bộ giao thức</td><td class="p-2.5">Nối mạng không thuần nhất (LAN - Mainframe), chậm hơn Router</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table 5: Windows Server 2008 -->
+        <div>
+          <h3 class="font-bold text-indigo-600 dark:text-indigo-400 text-sm sm:text-base mb-2">5. So sánh các phiên bản Windows Server 2008</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="p-2.5 border-b dark:border-slate-700">Phiên bản</th>
+                  <th class="p-2.5 border-b dark:border-slate-700">CPU</th>
+                  <th class="p-2.5 border-b dark:border-slate-700">RAM (32b / 64b)</th>
+                  <th class="p-2.5 border-b dark:border-slate-700">Đặc điểm nổi bật & Failover Clustering</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="p-2.5 font-semibold">Standard</td><td class="p-2.5">4</td><td class="p-2.5">4GB</td><td class="p-2.5">DN vừa & nhỏ, ít tốn kém. Nâng cấp từ 2000 Server, 2003 Std.</td></tr>
+                <tr><td class="p-2.5 font-semibold">Enterprise</td><td class="p-2.5">8</td><td class="p-2.5">64GB / 2TB</td><td class="p-2.5"><b>Clustering 8 nút</b>, AD FS. DN vừa & lớn.</td></tr>
+                <tr><td class="p-2.5 font-semibold">Datacenter</td><td class="p-2.5">8 – 64</td><td class="p-2.5">64GB / 2TB</td><td class="p-2.5"><b>Clustering</b>, tùy chỉnh <b>HAL</b>. Trung tâm dữ liệu lớn.</td></tr>
+                <tr><td class="p-2.5 font-semibold">Web Server 2008</td><td class="p-2.5">4</td><td class="p-2.5">4GB / 32GB</td><td class="p-2.5">IIS 7.0, SMTP, Telnet. Thiếu phân nhóm, BitLocker, WINS, SAN...</td></tr>
+                <tr><td class="p-2.5 font-semibold">Itanium-Based</td><td class="p-2.5">64 CPU/nhân</td><td class="p-2.5">2TB</td><td class="p-2.5">Kiến trúc <b>EPIC</b> (6 lệnh song song), thêm/thay nóng, <b>8 nút Clustering</b>.</td></tr>
+                <tr><td class="p-2.5 font-semibold">HPC Server 2008</td><td class="p-2.5">Hàng nghìn lõi</td><td class="p-2.5">64-bit</td><td class="p-2.5">Tính toán hiệu năng cao, tích hợp Windows & Linux, hỗ trợ SOA.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM RESET MODAL (No browser confirm()) -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl fade-in">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Xóa toàn bộ tiến độ học?</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+        Thao tác này sẽ đặt lại số câu đã thuộc và xóa danh sách câu sai đã lưu. Bạn có chắc chắn muốn tiếp tục?
+      </p>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button id="cancelReset" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">Hủy</button>
+        <button id="confirmReset" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">Xóa tiến độ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-xl fade-in"></div>
+
+  <script>
+    // =========================================================================
+    // 1. NGÂN HÀNG 75 CÂU HỎI ĐẦY ĐỦ 100% (BÀI 2, 3, 5, 6, 7, 8)
+    // =========================================================================
+    const QUESTIONS = [
+      // BÀI 2: KIẾN TRÚC PHÂN TẦNG, OSI & TCP/IP (13 câu: 1-13)
+      {
+        id: 1, lesson: 'Bài 2',
+        question: 'Trong kiến trúc phân tầng, quan hệ theo chiều ngang giữa các tiến trình đồng mức trên hai máy tính khác nhau được thực hiện thông qua yếu tố nào?',
+        options: ['Giao diện (Interface)', 'Giao thức (Protocol)', 'Hàm nguyên thủy (Primitives)', 'Đường truyền vật lý trực tiếp'],
+        answer: 1,
+        explanation: 'Chiều ngang là hội thoại giữa các máy đồng tầng nhờ Giao thức (Protocol); chiều dọc là quan hệ giữa 2 tầng kề nhau trên cùng máy qua Giao diện (Interface).'
+      },
+      {
+        id: 2, lesson: 'Bài 2',
+        question: 'Theo nguyên tắc phân tầng trong mô hình OSI, nhận định nào sau đây là ĐÚNG?',
+        options: [
+          'Dữ liệu có thể truyền trực tiếp từ tầng thứ i của máy gửi sang tầng thứ i của máy nhận ở mọi tầng.',
+          'Chỉ có hai tầng thấp nhất (tầng Vật lý) có liên kết vật lý với nhau, các tầng trên là liên kết logic/ảo.',
+          'Bên nhận sẽ thêm dần các phần đầu (header) khi đẩy dữ liệu từ dưới lên trên.',
+          'Mỗi tầng đều thêm cả phần đầu (hdr) và phần đuôi kiểm tra lỗi (trl).'
+        ],
+        answer: 1,
+        explanation: 'Chỉ tầng 1 có liên kết vật lý; bên gửi thêm header từ trên xuống (chỉ tầng Data Link thêm trailer trl), bên nhận gỡ dần header từ dưới lên.'
+      },
+      {
+        id: 3, lesson: 'Bài 2',
+        question: 'Mô hình tham chiếu OSI (7 tầng) do tổ chức nào đề xuất năm 1977 và chính thức công bố năm nào?',
+        options: ['IEEE đề xuất năm 1977, công bố năm 1980', 'IETF đề xuất năm 1977, công bố năm 1982', 'ISO đề xuất tháng 3/1977, công bố năm 1984', 'ARPA đề xuất tháng 3/1977, công bố năm 1984'],
+        answer: 2,
+        explanation: 'Mô hình OSI (Open System Interconnection) do Tổ chức tiêu chuẩn hóa quốc tế ISO đề ra tháng 3/1977 và công bố bản 7 tầng năm 1984.'
+      },
+      {
+        id: 4, lesson: 'Bài 2',
+        question: 'Thứ tự đúng của đơn vị dữ liệu (PDU) từ tầng 4 (Vận chuyển) xuống tầng 1 (Vật lý) trong mô hình OSI là gì?',
+        options: ['Packet -> Segment -> Frame -> Bit', 'Segment -> Packet -> Frame -> Bit', 'Frame -> Packet -> Segment -> Bit', 'Data -> Packet -> Frame -> Bit'],
+        answer: 1,
+        explanation: 'Tầng 7, 6, 5 dùng Data; Tầng 4 (Transport) dùng Segment; Tầng 3 (Network) dùng Packet; Tầng 2 (Data Link) dùng Frame; Tầng 1 (Physical) dùng Bit.'
+      },
+      {
+        id: 5, lesson: 'Bài 2',
+        question: 'Đặc điểm nào sau đây thuộc về tầng Vật lý (Physical Layer) trong mô hình OSI?',
+        options: [
+          'Không có gói tin riêng và không có phần đầu (header), truyền dữ liệu theo dòng bit.',
+          'Thêm trailer kiểm tra lỗi vào cuối khung dữ liệu.',
+          'Sử dụng địa chỉ vật lý MAC để truyền dữ liệu.',
+          'Thực hiện mã hóa và nén dữ liệu trước khi truyền.'
+        ],
+        answer: 0,
+        explanation: 'Tầng Vật lý truyền luồng bit 0/1 qua môi trường vật lý, không có gói tin riêng và không có header.'
+      },
+      {
+        id: 6, lesson: 'Bài 2',
+        question: 'Trong tầng Vật lý, phương thức truyền dị bộ (asynchronous) và truyền đồng bộ (synchronous) khác nhau như thế nào?',
+        options: [
+          'Truyền dị bộ dùng bit START và STOP; truyền đồng bộ dùng ký tự đặc biệt như SYN, EOT hoặc cờ (flag).',
+          'Truyền dị bộ dùng SYN, EOT; truyền đồng bộ dùng bit START và STOP.',
+          'Truyền dị bộ chỉ truyền theo gói; truyền đồng bộ chỉ truyền theo khung.',
+          'Cả hai đều không dùng tín hiệu báo hiệu điểm bắt đầu và kết thúc.'
+        ],
+        answer: 0,
+        explanation: 'Truyền dị bộ dùng bit START/STOP để tách xâu bit ký tự; truyền đồng bộ chèn SYN, EOT hoặc flag giữa các dữ liệu.'
+      },
+      {
+        id: 7, lesson: 'Bài 2',
+        question: 'Hai chức năng chủ yếu của tầng Mạng (Network Layer) trong mô hình OSI là gì?',
+        options: ['Mã hóa dữ liệu và nén dữ liệu.', 'Tạo điểm kiểm tra và cấp thẻ bài (token).', 'Chọn đường (routing) và chuyển tiếp (relaying).', 'Đóng khung dữ liệu và phát hiện lỗi bit.'],
+        answer: 2,
+        explanation: 'Tầng Mạng có hai chức năng chính là chọn đường (routing) và chuyển tiếp (relaying) gói tin qua các nút trung gian.'
+      },
+      {
+        id: 8, lesson: 'Bài 2',
+        question: 'Ở tầng Vận chuyển (Transport), khi tầng mạng bên dưới thuộc "Mạng loại C" (tỷ suất lỗi không chấp nhận được / giao thức không liên kết), tầng Vận chuyển phải làm gì?',
+        options: [
+          'Không cần phục hồi hay sắp xếp lại thứ tự gói tin.',
+          'Chỉ cần phục hồi khi có sự cố có báo hiệu.',
+          'Phải có khả năng phục hồi lại khi xảy ra lỗi và sắp xếp lại thứ tự các gói tin.',
+          'Chuyển trách nhiệm sửa lỗi xuống tầng Vật lý.'
+        ],
+        answer: 2,
+        explanation: 'Mạng loại A: không cần phục hồi/sắp xếp; Mạng loại B: cần phục hồi khi có sự cố; Mạng loại C: không tin cậy -> cần vừa phục hồi lỗi vừa sắp xếp lại thứ tự.'
+      },
+      {
+        id: 9, lesson: 'Bài 2',
+        question: 'Tầng nào trong mô hình OSI đảm nhiệm đồng bộ số liệu bằng "điểm kiểm tra" (checkpoint) và cung cấp cơ chế "lấy lượt" thông qua trao đổi thẻ bài (token)?',
+        options: ['Tầng Vận chuyển (Transport)', 'Tầng Phiên (Session)', 'Tầng Trình bày (Presentation)', 'Tầng Liên kết dữ liệu (Data Link)'],
+        answer: 1,
+        explanation: 'Tầng Phiên (Session) quản lý hội thoại, đặt điểm kiểm tra để khôi phục khi sự cố mà không cần làm lại từ đầu, và phân bổ quyền truyền hai chiều luân phiên qua thẻ bài (token).'
+      },
+      {
+        id: 10, lesson: 'Bài 2',
+        question: 'Sự khác biệt cơ bản giữa Tầng Trình bày (Presentation) và Tầng Ứng dụng (Application) trong mô hình OSI là gì?',
+        options: [
+          'Tầng Trình bày giải quyết vấn đề cú pháp (mã hóa, nén, chuyển đổi biểu diễn), còn tầng Ứng dụng giải quyết vấn đề ngữ nghĩa.',
+          'Tầng Trình bày giải quyết ngữ nghĩa, tầng Ứng dụng giải quyết cú pháp.',
+          'Tầng Trình bày cung cấp dịch vụ HTTP/FTP, tầng Ứng dụng thực hiện nén JPEG.',
+          'Tầng Ứng dụng cung cấp dịch vụ cho tầng Trình bày.'
+        ],
+        answer: 0,
+        explanation: 'Tầng Trình bày lo cú pháp dữ liệu (mã hóa, nén, JPEG, ASCII, EBCDIC); tầng Ứng dụng là tầng cao nhất, lo ngữ nghĩa và cung cấp dịch vụ cho ứng dụng người dùng.'
+      },
+      {
+        id: 11, lesson: 'Bài 2',
+        question: 'Quá trình truyền thông của giao thức có liên kết (Connection-oriented) trong mô hình OSI gồm mấy giai đoạn?',
+        options: [
+          '1 giai đoạn (Truyền dữ liệu)',
+          '2 giai đoạn (Thiết lập và Truyền dữ liệu)',
+          '3 giai đoạn (Thiết lập liên kết logic, Truyền dữ liệu, Hủy bỏ liên kết logic)',
+          '4 giai đoạn (Khảo sát, Thiết lập, Truyền, Kiểm tra)'
+        ],
+        answer: 2,
+        explanation: 'Giao thức có liên kết gồm 3 giai đoạn rõ rệt: Thiết lập liên kết -> Truyền dữ liệu -> Hủy bỏ liên kết. Giao thức không liên kết chỉ có 1 giai đoạn truyền dữ liệu.'
+      },
+      {
+        id: 12, lesson: 'Bài 2',
+        question: 'Trong mô hình TCP/IP (4 tầng), tầng Liên kết mạng (Network Interface Layer) tương ứng với các tầng nào của mô hình OSI?',
+        options: [
+          'Tầng Ứng dụng, Trình bày và Phiên',
+          'Tầng Mạng và Liên kết dữ liệu',
+          'Tầng Liên kết dữ liệu (Data Link) và Tầng Vật lý (Physical)',
+          'Chỉ tương ứng với Tầng Vật lý (Physical)'
+        ],
+        answer: 2,
+        explanation: 'Mô hình TCP/IP gộp Application + Presentation + Session thành Application, và gộp Data Link + Physical thành Network Interface.'
+      },
+      {
+        id: 13, lesson: 'Bài 2',
+        question: 'Khi so sánh mô hình OSI và mô hình TCP/IP, phát biểu nào sau đây là CHÍNH XÁC?',
+        options: [
+          'Cả OSI và TCP/IP đều có tầng mạng hỗ trợ cả dịch vụ có kết nối và không kết nối.',
+          'Tầng vận chuyển của OSI chỉ cung cấp dịch vụ có kết nối, còn tầng vận chuyển của TCP/IP cung cấp cả hai dịch vụ có kết nối và không kết nối.',
+          'Mô hình TCP/IP phân biệt rõ ràng dịch vụ, giao tiếp và giao thức hơn mô hình OSI.',
+          'Trong TCP/IP, Ethernet Frame ở tầng Network Interface có kích thước tối đa là 536 bytes.'
+        ],
+        answer: 1,
+        explanation: 'OSI: tầng Mạng có cả 2, tầng Vận chuyển chỉ có kết nối. TCP/IP: tầng Mạng chỉ không kết nối, tầng Vận chuyển có cả 2 (TCP & UDP). Ethernet Frame tối đa 1,526 bytes.'
+      },
+
+      // BÀI 3: CÁC GIAO THỨC MẠNG (15 câu: 14-28)
+      {
+        id: 14, lesson: 'Bài 3',
+        question: 'Cặp giao thức nào sau đây đều là giao thức KHÔNG kết nối (Connectionless)?',
+        options: ['TCP và SPX', 'UDP và IP', 'TCP và UDP', 'IP và SPX'],
+        answer: 1,
+        explanation: 'Giao thức không kết nối: UDP, IP (không kiểm soát đường truyền, dạng datagram). Giao thức hướng kết nối: TCP, SPX (gửi ACK xác nhận).'
+      },
+      {
+        id: 15, lesson: 'Bài 3',
+        question: 'Giao thức nào sau đây là giao thức KHÔNG có khả năng định tuyến (Non-routable - không đi qua được Router)?',
+        options: ['TCP/IP', 'SPX/IPX', 'NETBEUI', 'OSPF'],
+        answer: 2,
+        explanation: 'TCP/IP và SPX/IPX định tuyến được (routable); NETBEUI không có khả năng định tuyến (non-routable).'
+      },
+      {
+        id: 16, lesson: 'Bài 3',
+        question: 'Trong quá trình "ba bước bắt tay" (Three-way Handshake) của giao thức TCP, ở Bước 2 (Host B phản hồi Host A), giá trị các cờ và số thứ tự là gì?',
+        options: ['SYN=1, ACK=0, Seq=x, Ack=0', 'SYN=1, ACK=1, Seq=y, Ack=x+1', 'SYN=0, ACK=1, Seq=x+1, Ack=y+1', 'SYN=0, ACK=0, Seq=y+1, Ack=x+1'],
+        answer: 1,
+        explanation: 'B1 (A->B): SYN=1, ACK=0, Seq=x, Ack=0. B2 (B->A): SYN=1, ACK=1, Seq=y, Ack=x+1. B3 (A->B): SYN=0, ACK=1, Seq=x+1, Ack=y+1.'
+      },
+      {
+        id: 17, lesson: 'Bài 3',
+        question: 'Trong cấu trúc gói tin TCP, trường Flags bao gồm 6 cờ điều khiển nào?',
+        options: ['URG, ACK, PSH, RST, SYN, FIN', 'DF, MF, SYN, ACK, RST, TTL', 'URG, ACK, DF, MF, SYN, FIN', 'PSH, RST, SYN, FIN, ARP, ICMP'],
+        answer: 0,
+        explanation: '6 cờ điều khiển của TCP là URG, ACK, PSH, RST, SYN, FIN. (DF và MF là cờ phân mảnh của IP).'
+      },
+      {
+        id: 18, lesson: 'Bài 3',
+        question: 'Trong giao thức TCP, độ dài tối đa ngầm định của vùng Data trong một segment là bao nhiêu và khái niệm Endpoint được định nghĩa thế nào?',
+        options: [
+          '1526 byte; Endpoint là địa chỉ MAC',
+          '536 byte; Endpoint là cặp số nguyên (Host IP, Port)',
+          '1024 byte; Endpoint là chỉ số cổng Port',
+          '8192 byte; Endpoint là cặp (MAC, IP)'
+        ],
+        answer: 1,
+        explanation: 'Data mặc định tối đa 536 byte (có thể đổi trong Options). Endpoint trong TCP là cặp (Host, Port), ví dụ (192.168.1.200, 23).'
+      },
+      {
+        id: 19, lesson: 'Bài 3',
+        question: 'Các cổng TCP thông dụng có giá trị nhỏ hơn 1024 được quản lý và gán bởi tổ chức nào?',
+        options: ['ISO', 'IEEE', 'IANA', 'Cisco'],
+        answer: 2,
+        explanation: 'Các cổng có số dưới 1024 là cổng thông dụng, được gán bởi tổ chức IANA (Internet Assigned Numbers Authority).'
+      },
+      {
+        id: 20, lesson: 'Bài 3',
+        question: 'Trong bảng cổng TCP thông dụng, cặp cổng 20 và 21 thuộc về giao thức nào?',
+        options: ['Telnet và SMTP', 'FTP (20: kênh dữ liệu, 21: kênh điều khiển)', 'HTTP và HTTPS', 'DNS và TFTP'],
+        answer: 1,
+        explanation: 'Các cổng TCP cần nhớ: 7 (Echo), 20 (FTP dữ liệu), 21 (FTP điều khiển), 23 (Telnet), 25 (SMTP), 80 (HTTP), 139 (NetBIOS session).'
+      },
+      {
+        id: 21, lesson: 'Bài 3',
+        question: 'Cổng TCP 23, 25 và 80 lần lượt tương ứng với các dịch vụ/giao thức nào?',
+        options: ['SMTP, Telnet, HTTP', 'Telnet, SMTP, HTTP', 'FTP, SMTP, NetBIOS', 'Echo, Telnet, DNS'],
+        answer: 1,
+        explanation: '23 = Telnet, 25 = SMTP, 80 = HTTP.'
+      },
+      {
+        id: 22, lesson: 'Bài 3',
+        question: 'Trong phần tiêu đề gói tin IP (IP Header), nếu phần tiêu đề có độ dài 5 × 32 bit thì trường HLength (4 bit) có giá trị nhị phân là bao nhiêu?',
+        options: ['0100', '0101', '1010', '0011'],
+        answer: 1,
+        explanation: 'HLength tính theo đơn vị từ 32 bit. Với 5 × 32 bit -> giá trị là 5, viết dạng 4 bit nhị phân là 0101.'
+      },
+      {
+        id: 23, lesson: 'Bài 3',
+        question: 'Trong IP Header, ý nghĩa của hai bit cờ DF và MF trong trường Flags (3 bit) là gì?',
+        options: [
+          'DF=1: được phép phân mảnh; MF=1: là gói cuối cùng.',
+          'DF=1: không được phép phân mảnh; MF=1: chưa phải là gói cuối cùng.',
+          'DF=1: gói bị lỗi; MF=1: gói ưu tiên cao.',
+          'DF=1: hủy gói ngay; MF=1: gửi báo nhận ACK.'
+        ],
+        answer: 1,
+        explanation: 'DF (Don\'t Fragment)=1 -> không được phân mảnh. MF (More Fragments)=1 -> còn mảnh tiếp theo (chưa phải mảnh cuối).'
+      },
+      {
+        id: 24, lesson: 'Bài 3',
+        question: 'Trường Fragment Offset trong IP Header dài 13 bit cho phép một gói tin lớn phân mảnh thành tối đa bao nhiêu gói tin con?',
+        options: ['255 gói', '1024 gói', '4096 gói', '8192 gói'],
+        answer: 3,
+        explanation: 'Vì Fragment Offset có 13 bit nên số gói tin con tối đa là 2^13 = 8192 gói.'
+      },
+      {
+        id: 25, lesson: 'Bài 3',
+        question: 'Nhận định nào sau đây ĐÚNG về trường Time To Live (TTL) và Header Checksum trong gói tin IP?',
+        options: [
+          'TTL dài 8 bit (0-255), qua mỗi nút mạng giảm 1, về 0 sẽ hủy gói; Header Checksum chỉ kiểm tra lỗi cho phần tiêu đề IP.',
+          'TTL dài 16 bit, qua mỗi nút mạng tăng 1; Header Checksum kiểm tra lỗi toàn bộ gói tin kể cả Data.',
+          'TTL dài 8 bit, về 0 sẽ gửi lại gói; Header Checksum kiểm tra lỗi cả TCP và IP.',
+          'TTL dùng để đồng bộ hóa đồng hồ giữa hai máy tính.'
+        ],
+        answer: 0,
+        explanation: 'TTL (8 bit, 0-255) giảm 1 qua mỗi nút, về 0 thì hủy gói để tránh lặp vô tận. Header Checksum (16 bit) CHỈ kiểm tra phần tiêu đề để tiết kiệm thời gian.'
+      },
+      {
+        id: 26, lesson: 'Bài 3',
+        question: 'Giao thức ARP và RARP thực hiện chức năng nào?',
+        options: [
+          'ARP phân giải IP (32 bit) -> MAC (48 bit); RARP phân giải ngược MAC -> IP (dùng cho máy trạm không ổ đĩa khi khởi động).',
+          'ARP phân giải MAC -> IP; RARP phân giải IP -> MAC.',
+          'ARP phân giải tên miền -> IP; RARP phân giải IP -> tên miền.',
+          'Cả hai đều dùng để định tuyến gói tin giữa các mạng khác nhau.'
+        ],
+        answer: 0,
+        explanation: 'ARP (Address Resolution Protocol) tra IP -> MAC; RARP (Reverse ARP) tra ngược MAC -> IP cho máy trạm không có bộ nhớ phụ.'
+      },
+      {
+        id: 27, lesson: 'Bài 3',
+        question: 'Trong các thông điệp ICMP thông thường, thông điệp nào được Router gửi để báo trạm gửi hạ thấp tỉ lệ truyền do nghẽn (không bắt buộc)?',
+        options: ['Echo Request', 'Redirect', 'Source Quench', 'Destination Unreachable'],
+        answer: 2,
+        explanation: '5 thông điệp ICMP: Echo Request/Reply (dùng qua ping), Redirect (chỉ đường tốt hơn), Source Quench (tắt nguồn/giảm tốc độ do nghẽn, không bắt buộc), Destination Unreachable (không tới được đích).'
+      },
+      {
+        id: 28, lesson: 'Bài 3',
+        question: 'Cổng UDP số 53, 69 và 161 lần lượt tương ứng với các giao thức nào?',
+        options: ['TFTP, DNS, SNMP', 'DNS, TFTP, SNMP', 'DNS, NetBIOS, HTTP', 'SNMP, TFTP, DNS'],
+        answer: 1,
+        explanation: 'Các cổng UDP thông dụng: 53 (DNS), 69 (TFTP), 137 (dịch vụ tên NetBIOS), 138 (dịch vụ truyền dữ liệu NetBIOS), 161 (SNMP).'
+      },
+
+      // BÀI 5: THỰC HÀNH NHẬN BIẾT MÔ HÌNH MẠNG & LỆNH MẠNG (8 câu: 29-36)
+      {
+        id: 29, lesson: 'Bài 5',
+        question: 'Mô hình mạng nào được sử dụng phổ biến nhất trong thực tế hiện nay?',
+        options: ['Mô hình Peer-to-Peer (Ngang hàng)', 'Mô hình Client - Server thuần túy', 'Mô hình mạng lai (Hybrid - kết hợp Client-Server và Peer-to-Peer)', 'Mô hình mạng không dây độc lập'],
+        answer: 2,
+        explanation: 'Phần lớn các mạng máy tính thực tế hiện nay đều sử dụng mô hình lai (Hybrid), kết hợp ưu điểm của Client-Server và Peer-to-Peer.'
+      },
+      {
+        id: 30, lesson: 'Bài 5',
+        question: 'Trên Windows, để mở nhanh cửa sổ "Network Connections" nhằm cấu hình IP tĩnh hoặc cài giao thức mạng, ta nhấn Win + R rồi gõ lệnh nào?',
+        options: ['cmd', 'ncpa.cpl', 'msconfig', 'regedit'],
+        answer: 1,
+        explanation: 'Nhấn Windows + R, gõ ncpa.cpl rồi chọn OK để mở trực tiếp cửa sổ Network Connections.'
+      },
+      {
+        id: 31, lesson: 'Bài 5',
+        question: 'Trong cửa sổ thuộc tính adapter mạng, khi muốn cài đặt thêm một giao thức mạng từ thư mục/đĩa ngoài, ta chọn theo trình tự nào?',
+        options: ['Install -> Protocol -> Add -> Have Disk -> Browse', 'Properties -> TCP/IPv4 -> Advanced -> Browse', 'Configure -> Driver -> Add Protocol', 'Uninstall -> Protocol -> Have Disk'],
+        answer: 0,
+        explanation: 'Chọn Install -> Protocol -> Add; để cài giao thức mới từ ngoài chọn Have Disk -> Browse tới đường dẫn chứa giao thức.'
+      },
+      {
+        id: 32, lesson: 'Bài 5',
+        question: 'Lệnh CMD nào dùng để hiển thị danh sách các thiết bị đang kết nối đến Host cùng với địa chỉ MAC của chúng?',
+        options: ['ipconfig', 'netstat', 'arp -a', 'hostname'],
+        answer: 2,
+        explanation: 'arp -a hiển thị bảng ánh xạ thiết bị đang kết nối và địa chỉ MAC.'
+      },
+      {
+        id: 33, lesson: 'Bài 5',
+        question: 'Lệnh CMD nào dùng để kiểm tra đường đi của các gói tin qua các nút mạng đến đích?',
+        options: ['ping', 'tracert', 'route print', 'net view'],
+        answer: 1,
+        explanation: 'tracert kiểm tra đường đi của gói tin; ping kiểm tra kết nối; route print hiển thị/sửa bảng định tuyến; netstat hiển thị kết nối vào/ra.'
+      },
+      {
+        id: 34, lesson: 'Bài 5',
+        question: 'Lệnh net view và route print lần lượt có chức năng gì?',
+        options: [
+          'net view hiển thị tên máy tính; route print kiểm tra kết nối.',
+          'net view hiển thị danh sách máy tính trong mạng hoặc tài nguyên chia sẻ; route print hiển thị hoặc sửa đổi bảng định tuyến.',
+          'net view hiển thị kết nối vào/ra; route print hiển thị địa chỉ IP.',
+          'net view kiểm tra đường đi gói tin; route print hiển thị địa chỉ MAC.'
+        ],
+        answer: 1,
+        explanation: 'net view xem danh sách máy tính/tài nguyên chia sẻ trong mạng; route print hiển thị hoặc sửa đổi bảng định tuyến.'
+      },
+      {
+        id: 35, lesson: 'Bài 5',
+        question: 'Khi chia sẻ thư mục trong tab Sharing, điểm khác biệt của chế độ "Advanced Share" so với "Share" đơn giản là gì?',
+        options: [
+          'Chỉ cho phép quyền Read và Owner.',
+          'Cho phép giới hạn số tài khoản kết nối đồng thời và cấp quyền Full Control, Change, Read.',
+          'Không cần bật chia sẻ file trong mạng LAN.',
+          'Tự động mã hóa thư mục bằng BitLocker.'
+        ],
+        answer: 1,
+        explanation: 'Share đơn giản có quyền Read/Write, Read, Owner. Advanced Share cho giới hạn số kết nối cùng lúc và cấp quyền Permissions: Full Control, Change, Read.'
+      },
+      {
+        id: 36, lesson: 'Bài 5',
+        question: 'Để truy cập nhanh thư mục chia sẻ trên máy có địa chỉ IP 170.10.1.10 qua cửa sổ Run, ta nhập cú pháp nào?',
+        options: ['http://170.10.1.10', '//170.10.1.10', '\\\\170.10.1.10', 'ping 170.10.1.10'],
+        answer: 2,
+        explanation: 'Dùng hai dấu gạch chéo ngược trước địa chỉ IP hoặc tên máy: \\\\170.10.1.10.'
+      },
+
+      // BÀI 6: ĐẶC TRƯNG MẠNG CỤC BỘ (LAN) & CẤU TRÚC MẠNG (5 câu: 37-41)
+      {
+        id: 37, lesson: 'Bài 6',
+        question: 'Đặc trưng về tốc độ truyền và độ tin cậy (tỷ suất lỗi) của mạng cục bộ (LAN) so với mạng diện rộng (WAN) là gì?',
+        options: [
+          'Tốc độ 100 Mb/s đến 1 Gb/s; tỷ suất lỗi thấp từ 10^-8 đến 10^-11.',
+          'Tốc độ dưới 10 Mb/s; tỷ suất lỗi cao từ 10^-3 đến 10^-5.',
+          'Tốc độ 100 Mb/s đến 1 Gb/s; tỷ suất lỗi cao hơn WAN.',
+          'Tốc độ thấp hơn WAN; tỷ suất lỗi bằng 0.'
+        ],
+        answer: 0,
+        explanation: 'LAN có phạm vi nhỏ (vài chục m - vài chục km), tốc độ cao (100 Mb/s đến 1 Gb/s), tỷ suất lỗi thấp (10^-8 đến 10^-11), quản lý tập trung thống nhất.'
+      },
+      {
+        id: 38, lesson: 'Bài 6',
+        question: 'Cấu trúc mạng hình sao (Topo Star) có nhược điểm lớn nhất là gì?',
+        options: [
+          'Dễ xảy ra đụng độ và khó khắc phục lỗi.',
+          'Tốc độ truyền dữ liệu thấp nhất trong 3 cấu trúc.',
+          'Tốn dây cáp và nếu thiết bị trung tâm hỏng thì toàn bộ hệ thống mạng ngừng hoạt động.',
+          'Khi một máy trạm bị hỏng sẽ làm tê liệt toàn bộ mạng.'
+        ],
+        answer: 2,
+        explanation: 'Topo Star nối điểm-điểm vào thiết bị trung tâm (Switch/Hub/Router): không đụng độ, tốc độ cao, dễ sửa lỗi nhưng tốn cáp và phụ thuộc hoàn toàn vào thiết bị trung tâm.'
+      },
+      {
+        id: 39, lesson: 'Bài 6',
+        question: 'Trong cấu trúc dạng đường thẳng (Topo Bus), hai đầu đường dây chính được giới hạn bằng thiết bị gì và các trạm nối vào bus qua bộ phận nào?',
+        options: [
+          'Switch và cổng RJ-45',
+          'Đầu bịt Terminator; nối trạm qua đầu nối chữ T (T-connector) hoặc bộ thu phát (transceiver)',
+          'Repeater và cổng quang',
+          'Modem và thẻ bài Token'
+        ],
+        answer: 1,
+        explanation: 'Topo Bus có 2 đầu giới hạn bởi terminator, mỗi trạm nối qua T-connector hoặc transceiver.'
+      },
+      {
+        id: 40, lesson: 'Bài 6',
+        question: 'Đặc điểm hoạt động và nhược điểm chính của cấu trúc mạng dạng vòng (Topo Ring) là gì?',
+        options: [
+          'Truyền dữ liệu hai chiều đồng thời; tốn rất nhiều cáp.',
+          'Truyền dữ liệu theo vòng một chiều từng gói một; nếu một trạm gặp sự cố sẽ ảnh hưởng đến toàn mạng và khó phát hiện lỗi.',
+          'Không tốn cáp; dễ dàng cô lập lỗi khi một trạm hỏng.',
+          'Mọi máy tính đều nối chung vào một thiết bị trung tâm.'
+        ],
+        answer: 1,
+        explanation: 'Topo Ring nối điểm-điểm thành vòng tròn, truyền 1 chiều theo từng gói; ưu điểm ít cáp, tốc độ tương đối cao; nhược điểm 1 trạm hỏng ảnh hưởng toàn mạng, khó tìm lỗi.'
+      },
+      {
+        id: 41, lesson: 'Bài 6',
+        question: 'Giữa 3 cấu trúc cơ bản Star, Bus và Ring, hai cấu trúc nào có ưu điểm "không tốn nhiều dây cáp" nhưng "khó phát hiện lỗi khi xảy ra sự cố"?',
+        options: ['Star và Bus', 'Star và Ring', 'Bus và Ring', 'Cả 3 cấu trúc'],
+        answer: 2,
+        explanation: 'Star tốn cáp nhưng dễ kiểm soát/khắc phục lỗi. Cả Bus và Ring đều ít tốn cáp, dễ lắp đặt nhưng khó phát hiện lỗi khi có sự cố.'
+      },
+
+      // BÀI 7: CÁC THIẾT BỊ MẠNG & QUY TRÌNH THIẾT KẾ PPDIOO (22 câu: 42-63)
+      {
+        id: 42, lesson: 'Bài 7',
+        question: 'Trong card giao tiếp mạng (NIC), thành phần nào đóng vai trò như "CPU mini" trực tiếp quyết định hiệu suất của NIC, và bộ phận nào giúp máy trạm không ổ đĩa vẫn kết nối được mạng?',
+        options: ['Bus interface và Giá đỡ', 'Bộ điều khiển (Controller) và Boot ROM socket', 'Đèn LED và Cổng RJ-45', 'Cổng AUI và Controller'],
+        answer: 1,
+        explanation: 'Controller là CPU mini xử lý dữ liệu quyết định hiệu suất NIC; Boot ROM socket giúp máy trạm không ổ đĩa kết nối mạng, tăng bảo mật và hạ giá thành.'
+      },
+      {
+        id: 43, lesson: 'Bài 7',
+        question: 'Địa chỉ MAC (địa chỉ vật lý) trên card mạng NIC có cấu trúc như thế nào?',
+        options: [
+          '4 byte (32 bit): 2 byte mã mạng + 2 byte mã máy',
+          '6 byte (48 bit): 3 byte mã nhà sản xuất + 3 byte số seri của card mạng',
+          '8 byte (64 bit): 4 byte mã hãng + 4 byte mã vùng',
+          '6 byte (48 bit) có thể thay đổi tùy ý và được phép trùng nhau trong LAN'
+        ],
+        answer: 1,
+        explanation: 'Địa chỉ MAC duy nhất, do Viện công nghệ điện và điện tử (IEEE) cấp, gồm 6 byte (48 bit): 3 byte mã nhà sản xuất + 3 byte số seri.'
+      },
+      {
+        id: 44, lesson: 'Bài 7',
+        question: 'Ghép đúng chuẩn Bus của card mạng NIC với tốc độ truyền tải dữ liệu tương ứng:',
+        options: [
+          'ISA: 9 Mbps; PCI (32-bit): 133 MB/s; PCI (64-bit): 266 MB/s; PCI-X (64-bit): lên tới 1064 MB/s.',
+          'ISA: 133 MB/s; PCI: 9 Mbps; PCI-X: 266 MB/s.',
+          'ISA: 100 Mbps; PCI: 1064 MB/s; PCIe chỉ có 3 phiên bản.',
+          'USB là chuẩn bus bên trong bo mạch chủ.'
+        ],
+        answer: 0,
+        explanation: 'ISA (1981, 9Mbps); PCI (1990, 32-bit 133MB/s, 64-bit 266MB/s); PCI-X (64-bit, 1064MB/s); PCIe (6 phiên bản 1.0–6.0, mới nhất); USB (bus ngoài).'
+      },
+      {
+        id: 45, lesson: 'Bài 7',
+        question: 'Loại cổng kết nối nào trên card NIC dùng cho cáp xoắn đôi, cáp đồng trục dày và cáp đồng trục mỏng?',
+        options: [
+          'RJ-45 (đồng trục mỏng), AUI (xoắn đôi), BNC (đồng trục dày)',
+          'RJ-45 (xoắn đôi Cat5/Cat6), AUI (đồng trục dày), BNC (đồng trục mỏng)',
+          'BNC (xoắn đôi), RJ-45 (đồng trục dày), AUI (cáp quang)',
+          'AUI (đồng trục mỏng), BNC (đồng trục dày), RJ-45 (cáp quang)'
+        ],
+        answer: 1,
+        explanation: 'RJ-45 cho cáp xoắn đôi; AUI cho cáp đồng trục dày; BNC cho cáp đồng trục mỏng; Cổng quang cho cáp quang (10G/25G).'
+      },
+      {
+        id: 46, lesson: 'Bài 7',
+        question: 'Đặc điểm nào sau đây ĐÚNG về bộ khuếch đại tín hiệu (Repeater)?',
+        options: [
+          'Hoạt động ở tầng 2 OSI, đọc được địa chỉ MAC và lọc nhiễu rất tốt.',
+          'Hoạt động ở tầng 1 OSI, khuếch đại mọi tín hiệu kể cả khung lỗi/nhiễu, chỉ nối được 2 mạng cùng giao thức và không thích hợp cho CSMA/CD.',
+          'Có thể nối mạng Ethernet với mạng Token Ring.',
+          'Luôn giảm khối lượng vận chuyển lưu lượng trên mạng lớn.'
+        ],
+        answer: 1,
+        explanation: 'Repeater ở tầng 1 (Vật lý), không phân biệt tín hiệu nhiễu/hỏng, không đổi nội dung nên chỉ nối 2 mạng cùng giao thức, không lắng nghe đường truyền nên không hợp CSMA/CD.'
+      },
+      {
+        id: 47, lesson: 'Bài 7',
+        question: 'Bộ lặp sóng WiFi Repeater (WiFi Extender) hoạt động dựa trên cơ chế nào?',
+        options: [
+          'Dùng 1 cáp quang chuyển sang tín hiệu điện.',
+          'Được trang bị hai bộ định tuyến không dây: bộ 1 nhận tín hiệu WiFi rồi truyền sang bộ 2 để khuếch đại và phát tới thiết bị người dùng.',
+          'Dùng bảng địa chỉ IP để định tuyến lại sóng WiFi.',
+          'Tự động cấp phát dải địa chỉ IP mới cho từng tầng nhà.'
+        ],
+        answer: 1,
+        explanation: 'Trong WiFi Repeater có 2 bộ định tuyến không dây (nhận sóng và phát sóng) để nhận, khuếch đại và phát lại tín hiệu mở rộng vùng phủ sóng.'
+      },
+      {
+        id: 48, lesson: 'Bài 7',
+        question: 'Thiết bị Hub hoạt động ở tầng nào của mô hình OSI và phân loại gồm 3 loại nào?',
+        options: [
+          'Tầng 1 (Vật lý); gồm Passive Hub (bị động), Active Hub (chủ động), Intelligent Hub (thông minh).',
+          'Tầng 2 (Liên kết dữ liệu); gồm Workgroup Hub, Segment Hub, Backbone Hub.',
+          'Tầng 1 (Vật lý); gồm Core Hub, Edge Hub, Access Hub.',
+          'Tầng 3 (Mạng); gồm Passive Hub, Active Hub, Virtual Hub.'
+        ],
+        answer: 0,
+        explanation: 'Hub hoạt động ở tầng 1 (toàn bộ Hub = 1 Collision Domain), có 3 loại: Passive (không nguồn/không khuếch đại), Active (có nguồn, như repeater nhiều cổng), Intelligent (quản lý từ xa, switching đúng cổng).'
+      },
+      {
+        id: 49, lesson: 'Bài 7',
+        question: 'Cầu nối (Bridge) hoạt động ở tầng nào và quyết định chuyển hay không chuyển gói tin dựa vào thông tin gì?',
+        options: ['Tầng 1; dựa vào cường độ tín hiệu điện.', 'Tầng 2 (Liên kết dữ liệu); dựa vào bảng địa chỉ MAC.', 'Tầng 3 (Mạng); dựa vào bảng định tuyến IP.', 'Tầng 4 (Vận chuyển); dựa vào số cổng Port.'],
+        answer: 1,
+        explanation: 'Bridge hoạt động ở tầng 2, dùng bảng địa chỉ MAC: nếu địa chỉ đích nằm cùng nhánh phía gửi thì không chuyển, nếu ở nhánh bên kia thì chuyển qua.'
+      },
+      {
+        id: 50, lesson: 'Bài 7',
+        question: 'Để kết nối hai mạng cục bộ có giao thức tầng liên kết dữ liệu khác nhau (ví dụ Ethernet và Token Ring), ta dùng loại Bridge nào?',
+        options: ['Bridge vận chuyển (Transparent Bridge)', 'Bridge biên dịch (Translational Bridge)', 'Source-route Bridge', 'Passive Bridge'],
+        answer: 1,
+        explanation: 'Bridge biên dịch (Translational Bridge) có khả năng chuyển đổi cấu trúc gói tin giữa 2 mạng khác giao thức (Ethernet <-> Token Ring). Transparent Bridge (vô hình) dùng cho Ethernet; Source-route Bridge do IBM thiết kế cho Token Ring (nhúng đường đi trong frame).'
+      },
+      {
+        id: 51, lesson: 'Bài 7',
+        question: 'Phát biểu nào sau đây là ĐÚNG về miền đụng độ (Collision Domain) và miền quảng bá (Broadcast Domain) của Switch và Router?',
+        options: [
+          'Mỗi cổng Switch là 1 Collision Domain, toàn bộ Switch là 1 Broadcast Domain; mỗi cổng Router là 1 Broadcast Domain.',
+          'Toàn bộ Switch là 1 Collision Domain; toàn bộ Router là 1 Broadcast Domain.',
+          'Mỗi cổng Hub là 1 Collision Domain; mỗi cổng Switch là 1 Broadcast Domain.',
+          'Switch không thể chia Broadcast Domain ngay cả khi dùng VLAN.'
+        ],
+        answer: 0,
+        explanation: 'Hub/Repeater: cả thiết bị = 1 Collision Domain. Switch: mỗi cổng = 1 Collision Domain, cả Switch = 1 Broadcast Domain (muốn chia nhỏ dùng VLAN). Router: mỗi cổng = 1 Broadcast Domain.'
+      },
+      {
+        id: 52, lesson: 'Bài 7',
+        question: 'Trong 3 phương pháp chuyển gói tin (Switching mode) trên thiết bị Switch Cisco, kỹ thuật nào đọc 64 byte đầu tiên rồi bắt đầu truyền dữ liệu?',
+        options: ['Store and Forward', 'Cut Through', 'Fragment Free', 'Spanning Tree'],
+        answer: 2,
+        explanation: 'Store and Forward: nhận đủ cả frame vào đệm mới gửi (trễ phụ thuộc chiều dài); Cut Through: biết địa chỉ đích là gửi ngay (trễ thấp cố định); Fragment Free: đọc 64 byte đầu rồi truyền.'
+      },
+      {
+        id: 53, lesson: 'Bài 7',
+        question: 'Phát biểu nào sau đây ĐÚNG về VLAN, Trunking (Cisco) và Spanning Tree trên Switch?',
+        options: [
+          'Mỗi VLAN là một Broadcast Domain; muốn các VLAN khác nhau liên lạc được phải dùng Router; Spanning Tree tạo đường dự phòng và hạn chế đường dư thừa.',
+          'Các thiết bị khác VLAN có thể giao tiếp trực tiếp qua Switch Layer 2 mà không cần Router.',
+          'Trên thiết bị Cisco, Trunking là kỹ thuật chặn thông tin của các VLAN.',
+          'Spanning Tree dùng để gộp băng thông giữa 2 máy tính.'
+        ],
+        answer: 0,
+        explanation: 'VLAN phân vùng Broadcast Domain theo logic không phụ thuộc vị trí địa lý (liên lạc giữa các VLAN cần Router); Trunking (Cisco) mang thông tin các VLAN; Spanning Tree tạo dự phòng & chống lặp/dư thừa.'
+      },
+      {
+        id: 54, lesson: 'Bài 7',
+        question: 'Phân loại Switch theo chức năng, loại Switch nào nối các Segment Switch lại với nhau và đòi hỏi bộ nhớ lớn, tốc độ tải rất nhanh?',
+        options: ['Workgroup Switch', 'Segment Switch', 'Backbone Switch', 'Unmanaged Switch'],
+        answer: 2,
+        explanation: 'Workgroup Switch nối các PC ngang hàng; Segment Switch nối Hub/Workgroup; Backbone Switch nối các Segment Switch (cần bộ nhớ lớn, tốc độ rất nhanh).'
+      },
+      {
+        id: 55, lesson: 'Bài 7',
+        question: 'Khi một gói tin đến Router mà địa chỉ mạng của IP đích KHÔNG có trong bảng định tuyến, Router sẽ xử lý thế nào?',
+        options: [
+          'Gửi quảng bá (broadcast) gói tin ra tất cả các cổng còn lại.',
+          'Kiểm tra xem có khai báo Default Gateway hay không: nếu có thì gửi tới Default Gateway, nếu không thì loại bỏ gói tin.',
+          'Tự động chuyển đổi địa chỉ IP đích thành địa chỉ MAC.',
+          'Lưu gói tin vào bộ đệm vô thời hạn cho đến khi quản trị viên cấu hình.'
+        ],
+        answer: 1,
+        explanation: 'Router tra mạng của IP đích trong bảng định tuyến -> nếu không có, kiểm tra Default Gateway -> có thì đẩy ra Default Gateway, không có thì hủy bỏ gói tin.'
+      },
+      {
+        id: 56, lesson: 'Bài 7',
+        question: 'Trong các giao thức định tuyến trên Router, giao thức nào có giới hạn số hop lớn nhất là 15 và giao thức nào chỉ gửi thông báo thay đổi cho neighbor thay vì gửi toàn bộ bảng?',
+        options: ['OSPF (tối đa 15 hop) và BGP (gửi thay đổi)', 'RIP (tối đa 15 hop) và EIGRP (chỉ gửi thay đổi cho neighbor)', 'IGRP (tối đa 15 hop) và EGP (chỉ gửi thay đổi)', 'BGP (tối đa 15 hop) và RIP (chỉ gửi thay đổi)'],
+        answer: 1,
+        explanation: 'RIP giới hạn tối đa 15 hop; EIGRP (nâng cấp từ IGRP) khi có mục thay đổi chỉ báo cho các neighbor thay vì gửi toàn bộ bảng.'
+      },
+      {
+        id: 57, lesson: 'Bài 7',
+        question: 'Thiết bị Gateway hoạt động ở tầng nào trong mô hình OSI và thường được dùng trong trường hợp nào?',
+        options: [
+          'Tầng 1 và 2; dùng để nối mạng LAN - LAN tốc độ cao.',
+          'Tầng 4 trở lên (hoặc chuyển đổi cả 7 tầng); dùng để kết nối các mạng không thuần nhất (như LAN với Mainframe, TCP/IP với IPX) hoặc máy chủ cài Proxy Server.',
+          'Tầng 3; có tốc độ xử lý nhanh hơn nhiều so với Router.',
+          'Tầng 2; chuyên dùng lọc địa chỉ MAC.'
+        ],
+        answer: 1,
+        explanation: 'Gateway hoạt động ở tầng 4 trở lên (cả 7 tầng khi nối mạng không thuần nhất như LAN - Mainframe), chuyển đổi hoàn toàn giao thức; hoạt động phức tạp nên chậm hơn Router, ít dùng nối LAN-LAN.'
+      },
+      {
+        id: 58, lesson: 'Bài 7',
+        question: 'Modem (Modulator and Demodulator) thực hiện 4 chức năng chính nào sau đây?',
+        options: [
+          'Định tuyến, chia VLAN, tạo tường lửa, cấp IP.',
+          'Điều chế/giải điều chế tín hiệu; Kiểm soát lưu lượng; Kiểm soát và sửa lỗi; Nén dữ liệu.',
+          'Khuếch đại tín hiệu điện, chặn broadcast, lọc MAC, mã hóa BitLocker.',
+          'Tạo mạng ảo, lưu bảng định tuyến, phân giải DNS, cấp DHCP.'
+        ],
+        answer: 1,
+        explanation: '4 chức năng của Modem: (1) Điều chế & giải điều chế, (2) Kiểm soát lưu lượng (đồng bộ tốc độ modem nhanh/chậm), (3) Kiểm soát & sửa lỗi, (4) Nén dữ liệu.'
+      },
+      {
+        id: 59, lesson: 'Bài 7',
+        question: 'Nhận định nào sau đây ĐÚNG về Điểm truy cập mạng không dây (Wireless Access Point - AP)?',
+        options: [
+          'Thiết kế theo chuẩn IEEE 802.11, có 2 chế độ Bridge Mode và Repeater Mode, xử lý hơn 60 thiết bị/điểm và KHÔNG cấp địa chỉ IP như Modem.',
+          'Thiết kế theo chuẩn IEEE 802.3 và chức năng chính là cấp phát địa chỉ IP động.',
+          'Chỉ hoạt động được ở chế độ lặp sóng Repeater Mode.',
+          'Không hỗ trợ Captive Portal hay Access Control List (ACL).'
+        ],
+        answer: 0,
+        explanation: 'AP theo chuẩn IEEE 802.11, nối WLAN với mạng dây, xử lý >60 thiết bị, hỗ trợ Captive Portal/ACL, hoạt động ở Bridge Mode & Repeater Mode, nhưng KHÔNG cấp địa chỉ IP.'
+      },
+      {
+        id: 60, lesson: 'Bài 7',
+        question: 'Thứ tự đúng của 6 giai đoạn trong quy trình thiết kế hệ thống mạng PPDIOO (do Cisco phát triển) là gì?',
+        options: [
+          'Plan -> Prepare -> Design -> Implement -> Operate -> Optimize',
+          'Prepare -> Plan -> Design -> Implement -> Operate -> Optimize',
+          'Prepare -> Design -> Plan -> Implement -> Optimize -> Operate',
+          'Prepare -> Plan -> Implement -> Design -> Operate -> Optimize'
+        ],
+        answer: 1,
+        explanation: 'PPDIOO = Prepare (Chuẩn bị) -> Plan (Lập kế hoạch) -> Design (Thiết kế) -> Implement (Triển khai) -> Operate (Vận hành) -> Optimize (Tối ưu hóa).'
+      },
+      {
+        id: 61, lesson: 'Bài 7',
+        question: 'Công việc "Quan sát địa hình thực tế" và "Lập bảng báo giá, bản hợp đồng, bản thanh lý hợp đồng" lần lượt thuộc giai đoạn nào của PPDIOO?',
+        options: ['Design và Implement', 'Prepare (Chuẩn bị) và Plan (Lập kế hoạch)', 'Plan và Design', 'Operate và Optimize'],
+        answer: 1,
+        explanation: 'Prepare thu thập yêu cầu & khảo sát địa hình thực tế. Plan lập kế hoạch mua thiết bị (3 bảng), chọn HĐH/phần mềm, lập báo giá, hợp đồng và thanh lý hợp đồng.'
+      },
+      {
+        id: 62, lesson: 'Bài 7',
+        question: 'Trong quy trình PPDIOO, công việc quy hoạch IP, vẽ sơ đồ logic/vật lý thuộc bước nào; và các công cụ giám sát mạng Syslog, SNMP thường được dùng ở bước nào?',
+        options: [
+          'Quy hoạch IP/sơ đồ ở bước Design (Thiết kế); Syslog và SNMP dùng ở bước Operate (Vận hành).',
+          'Quy hoạch IP ở bước Plan; Syslog và SNMP ở bước Implement.',
+          'Quy hoạch IP ở bước Implement; Syslog và SNMP ở bước Prepare.',
+          'Cả hai đều thuộc bước Optimize.'
+        ],
+        answer: 0,
+        explanation: 'Design là bước quyết định (quy hoạch IP, định tuyến, bảo mật PIX/ASA/ISA/IDS, sơ đồ logic & vật lý, tài liệu). Operate tiến hành hàng ngày với công cụ hỗ trợ Syslog, SNMP.'
+      },
+      {
+        id: 63, lesson: 'Bài 7',
+        question: 'Giai đoạn nào trong quy trình PPDIOO có thể đề xuất "thiết kế lại mạng mới" nếu hệ thống phát sinh lỗi hoặc không còn đáp ứng nhu cầu?',
+        options: ['Implement (Triển khai)', 'Operate (Vận hành)', 'Optimize (Tối ưu hóa)', 'Plan (Lập kế hoạch)'],
+        answer: 2,
+        explanation: 'Ở giai đoạn Optimize (Tối ưu hóa), kỹ sư mạng thiết lập ưu tiên cải tiến và có thể đề xuất thiết kế lại mạng mới nếu hệ thống không đáp ứng nhu cầu.'
+      },
+
+      // BÀI 8: HỆ ĐIỀU HÀNH MẠNG WINDOWS SERVER 2008 (12 câu: 64-75)
+      {
+        id: 64, lesson: 'Bài 8',
+        question: 'Tính năng nào trong Windows Server 2008 cho phép cài đặt tối giản hỗ trợ một số Role cụ thể, chỉ tương tác qua dòng lệnh và KHÔNG bao gồm .NET Framework hay Internet Explorer?',
+        options: ['Server Manager', 'Windows Server Core', 'Terminal Services', 'Windows Deployment Services'],
+        answer: 1,
+        explanation: 'Windows Server Core tương tác hoàn toàn qua dòng lệnh, bỏ .NET Framework và IE giúp giảm phần mềm, giảm nguy cơ xâm nhập qua cổng mở mặc định và tiết kiệm phần cứng.'
+      },
+      {
+        id: 65, lesson: 'Bài 8',
+        question: 'Phát biểu nào sau đây ĐÚNG về Windows PowerShell trong Windows Server 2008?',
+        options: [
+          'Kết nối dòng lệnh shell với ngôn ngữ script và hơn 130 cmdlets; mặc định CHƯA được cài đặt (cài qua Server Manager).',
+          'Là giao diện đồ họa quản lý Role mặc định đã được cài sẵn.',
+          'Chỉ có 13 cmdlets và chỉ dùng để cấu hình tường lửa.',
+          'Không thể dùng để quản trị Exchange Server hay SQL Server.'
+        ],
+        answer: 0,
+        explanation: 'PowerShell gồm shell + ngôn ngữ script + hơn 130 cmdlets; mặc định chưa cài sẵn mà cài thông qua Server Manager.'
+      },
+      {
+        id: 66, lesson: 'Bài 8',
+        question: 'Hai dịch vụ giúp (1) cài đặt hệ điều hành từ xa cho máy Client qua file ảnh và (2) cho phép người dùng truy cập dùng phần mềm cài trên Server mà không cần cài ở Client lần lượt là gì?',
+        options: ['Hyper-V và NAP', 'Windows Deployment Services (WDS) và Terminal Services', 'Server Core và RODC', 'Server Manager và Failover Clustering'],
+        answer: 1,
+        explanation: 'WDS cài HĐH từ xa qua file ảnh (từ DVD hoặc máy mẫu); Terminal Services cho người dùng chạy phần mềm cài sẵn trên Server để dễ triển khai và bảo trì.'
+      },
+      {
+        id: 67, lesson: 'Bài 8',
+        question: 'Tính năng nào trong Windows Server 2008 giúp kiểm tra độ an toàn của máy Client, giới hạn truy cập và tự động cập nhật thành phần cần thiết cho máy chưa an toàn, đồng thời cung cấp bộ thư viện API?',
+        options: ['Windows Firewall with Advanced Security', 'Network Access Protection (NAP)', 'Read-Only Domain Controller (RODC)', 'Active Directory Federated Services (AD FS)'],
+        answer: 1,
+        explanation: 'NAP kiểm soát máy nào được tham gia mạng, cách ly/giới hạn và cập nhật máy Client không an toàn cho đến khi đủ điều kiện, có bộ thư viện API để lập trình bảo mật.'
+      },
+      {
+        id: 68, lesson: 'Bài 8',
+        question: 'Đặc điểm quan trọng của Read-Only Domain Controller (RODC) và tính năng giúp nó giảm thời gian, băng thông khi xác thực là gì?',
+        options: [
+          'Lưu mọi đối tượng AD DS ngoại trừ mật khẩu; dùng tính năng Credential Caching để lưu lại các mật khẩu đã được chứng thực.',
+          'Chỉ lưu mật khẩu người dùng; dùng tính năng BitLocker.',
+          'Chỉ cài được ở trung tâm dữ liệu bảo mật tuyệt đối; dùng tính năng Hyper-V.',
+          'Cho phép chỉnh sửa trực tiếp mọi chính sách AD DS ngay trên RODC.'
+        ],
+        answer: 0,
+        explanation: 'RODC triển khai ở nơi bảo mật kém, không lưu mật khẩu mặc định mà gửi về DC chính xác thực; tính năng Credential Caching giúp lưu lại mật khẩu đã chứng thực để tiết kiệm băng thông/thời gian.'
+      },
+      {
+        id: 69, lesson: 'Bài 8',
+        question: 'Trong Windows Firewall with Advanced Security của Windows Server 2008, công nghệ IPsec đã được thay thế bằng tính năng nào?',
+        options: ['Access Control List', 'Connection Security Rule', 'Credential Caching', 'Hardware Abstraction Layer'],
+        answer: 1,
+        explanation: 'Windows Firewall with Advanced Security kiểm soát chặt inbound/outbound, thay IPsec bằng Connection Security Rule, kết hợp Active Directory và hỗ trợ đầy đủ IPv6.'
+      },
+      {
+        id: 70, lesson: 'Bài 8',
+        question: 'Tính năng chuyển đổi dự phòng (Failover Clustering) trong Windows Server 2008 CHỈ được hỗ trợ trên 3 phiên bản nào sau đây?',
+        options: ['Standard, Enterprise, Web Server', 'Enterprise, Datacenter, Itanium', 'Standard, Datacenter, HPC Server', 'Web Server, Itanium, HPC Server'],
+        answer: 1,
+        explanation: 'Theo tài liệu, Failover Clustering được hỗ trợ trên 3 phiên bản: Windows Server 2008 Enterprise, Datacenter và Itanium.'
+      },
+      {
+        id: 71, lesson: 'Bài 8',
+        question: 'Công nghệ ảo hóa Hyper-V trên Windows Server 2008 hoạt động trên nền tảng nào và hỗ trợ bộ nhớ ảo tối đa bao nhiêu?',
+        options: [
+          'Nền 32-bit, tối đa 4GB bộ nhớ ảo.',
+          'Nền 64-bit, tối đa 64GB bộ nhớ ảo và đa bộ vi xử lý.',
+          'Cả 32-bit và 64-bit, tối đa 2TB bộ nhớ ảo.',
+          'Chỉ chạy trên nền Itanium, tối đa 32GB bộ nhớ ảo.'
+        ],
+        answer: 1,
+        explanation: 'Hyper-V hoạt động trên nền HĐH 64-bit, hỗ trợ bộ nhớ ảo lên đến 64GB, đa vi xử lý, bảo mật như Server vật lý (kết hợp Firewall, NAP).'
+      },
+      {
+        id: 72, lesson: 'Bài 8',
+        question: 'Theo đề cương bài giảng, thông số hỗ trợ phần cứng (CPU và RAM) của Windows Server 2008 Standard Edition và Enterprise Edition là gì?',
+        options: [
+          'Standard: tới 4 CPU & 4GB RAM; Enterprise: tới 8 CPU & 64GB RAM (32-bit) / 2TB RAM (64-bit).',
+          'Standard: tới 8 CPU & 64GB RAM; Enterprise: tới 64 CPU & 2TB RAM.',
+          'Standard: tới 2 CPU & 2GB RAM; Enterprise: tới 4 CPU & 32GB RAM.',
+          'Cả hai bản đều hỗ trợ tối đa 64 CPU và 2TB RAM.'
+        ],
+        answer: 0,
+        explanation: 'Standard: 32/64-bit, 4 CPU, 4GB RAM (nâng cấp từ Win 2000 Server, 2003 Std). Enterprise: 32/64-bit, 8 CPU, 64GB (32-bit) / 2TB (64-bit), Clustering 8 nút, AD FS.'
+      },
+      {
+        id: 73, lesson: 'Bài 8',
+        question: 'Phiên bản Windows Server 2008 Datacenter Edition hỗ trợ số lượng bộ vi xử lý là bao nhiêu và có đặc điểm kỹ thuật nổi bật gì?',
+        options: [
+          'Tối thiểu 4, tối đa 8 CPU; tích hợp sẵn IIS 7.0.',
+          'Tối thiểu 8, tối đa 64 CPU (RAM 64GB 32-bit / 2TB 64-bit); tùy chỉnh Hardware Abstraction Layer (HAL).',
+          'Mở rộng hàng nghìn lõi xử lý; hỗ trợ SOA.',
+          'Tối đa 4 CPU; thiếu mã hóa BitLocker.'
+        ],
+        answer: 1,
+        explanation: 'Datacenter dành cho trung tâm dữ liệu lớn: 8–64 CPU, 64GB/2TB RAM, liên hệ chặt phần cứng qua tùy chỉnh HAL, nâng cấp từ Datacenter 2000 và 2003.'
+      },
+      {
+        id: 74, lesson: 'Bài 8',
+        question: 'Phiên bản Windows Web Server 2008 tích hợp dịch vụ web nào và THIẾU những tính năng nào so với các phiên bản khác?',
+        options: [
+          'Tích hợp IIS 7.0 (cùng SMTP, Telnet), hỗ trợ 4 CPU, 4GB/32GB RAM; thiếu phân nhóm, BitLocker, Multi I/O, WINS, Removable Storage Management và SAN Management.',
+          'Tích hợp IIS 6.0; chỉ thiếu Hyper-V và PowerShell.',
+          'Tích hợp Apache; hỗ trợ 64 CPU và 2TB RAM.',
+          'Tích hợp IIS 7.0 và hỗ trợ đầy đủ 8 nút Failover Clustering.'
+        ],
+        answer: 0,
+        explanation: 'Windows Web Server 2008 có IIS 7.0, SMTP, Telnet; hỗ trợ 4 CPU, 4GB (32-bit) / 32GB (64-bit); thiếu phân nhóm, BitLocker, Multi I/O, WINS, Removable Storage & SAN Management.'
+      },
+      {
+        id: 75, lesson: 'Bài 8',
+        question: 'Nhận định nào sau đây ĐÚNG về Windows Server 2008 for Itanium-Based Systems và Windows HPC Server 2008?',
+        options: [
+          'Itanium dùng kiến trúc EPIC thực thi song song tối đa 6 câu lệnh (64 CPU/nhân, 2TB RAM, thêm/thay nóng RAM & CPU); HPC Server 2008 chạy 64-bit mở rộng hàng nghìn lõi, tích hợp Windows & Linux, hỗ trợ SOA.',
+          'Itanium mở rộng từ kiến trúc 32-bit, thực thi tối đa 2 lệnh song song; HPC Server 2008 chỉ chạy trên 32-bit.',
+          'Itanium không hỗ trợ Failover Clustering; HPC Server 2008 không tích hợp được với Linux.',
+          'Cả hai phiên bản đều là bản rút gọn without Hyper-V.'
+        ],
+        answer: 0,
+        explanation: 'Itanium dùng cấu trúc mới hoàn toàn với kiến trúc EPIC (tối đa 6 lệnh song song), 64 CPU/nhân, 2TB RAM, thêm/thay nóng phần cứng, 8 nút Failover Clustering. HPC Server 2008 (64-bit) cho tính toán hiệu năng cao, mở rộng hàng nghìn lõi, tích hợp Windows & Linux, hỗ trợ tải theo mẻ và SOA.'
+      }
+    ];
+
+    const LESSONS = [
+      { key: 'ALL', label: 'Tất cả (75)' },
+      { key: 'Bài 2', label: 'Bài 2: OSI & TCP/IP' },
+      { key: 'Bài 3', label: 'Bài 3: Giao thức & Cổng' },
+      { key: 'Bài 5', label: 'Bài 5: Mô hình & CMD' },
+      { key: 'Bài 6', label: 'Bài 6: LAN & Topo' },
+      { key: 'Bài 7', label: 'Bài 7: Thiết bị & PPDIOO' },
+      { key: 'Bài 8', label: 'Bài 8: Win Server 2008' }
+    ];
+
+    // =========================================================================
+    // 2. STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'fit_haui_mmt_progress_v1';
+    let savedData = loadProgress();
+
+    let state = {
+      mode: 'study', // 'study' | 'exam' | 'wrong'
+      lesson: 'ALL',
+      shuffleQ: false,
+      shuffleA: true,
+      sessionQuestions: [], // array of { ...q, shuffledOptions: [{text, origIdx}] }
+      currentIdx: 0,
+      userAnswers: {}, // { qId: chosenOrigIdx }
+      flagged: new Set(),
+      examRunning: false,
+      examSubmitted: false,
+      timerInterval: null,
+      timeLeftSec: 1800,
+      examTotalSec: 1800
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            mastered: Array.isArray(parsed.mastered) ? parsed.mastered : [],
+            wrongBank: Array.isArray(parsed.wrongBank) ? parsed.wrongBank : []
+          };
+        }
+      } catch (e) {}
+      return { mastered: [], wrongBank: [] };
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedData));
+      } catch (e) {}
+      updateStatsUI();
+    }
+
+    function markCorrect(qId) {
+      if (!savedData.mastered.includes(qId)) savedData.mastered.push(qId);
+      const wIdx = savedData.wrongBank.indexOf(qId);
+      if (wIdx !== -1) savedData.wrongBank.splice(wIdx, 1);
+      saveProgress();
+    }
+
+    function markWrong(qId) {
+      if (!savedData.wrongBank.includes(qId)) savedData.wrongBank.push(qId);
+      const mIdx = savedData.mastered.indexOf(qId);
+      if (mIdx !== -1) savedData.mastered.splice(mIdx, 1);
+      saveProgress();
+    }
+
+    // =========================================================================
+    // 3. UTILITIES
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // =========================================================================
+    // 4. SESSION BUILDER
+    // =========================================================================
+    function buildSession(customCount = null) {
+      clearInterval(state.timerInterval);
+      state.userAnswers = {};
+      state.flagged.clear();
+      state.currentIdx = 0;
+      state.examSubmitted = false;
+      document.getElementById('resultSection').classList.add('hidden');
+
+      let pool = [];
+      if (state.mode === 'wrong') {
+        pool = QUESTIONS.filter(q => savedData.wrongBank.includes(q.id));
+        if (state.lesson !== 'ALL') {
+          pool = pool.filter(q => q.lesson === state.lesson);
+        }
+      } else {
+        pool = state.lesson === 'ALL' ? [...QUESTIONS] : QUESTIONS.filter(q => q.lesson === state.lesson);
+      }
+
+      if (state.shuffleQ || state.mode === 'exam') {
+        pool = shuffleArray(pool);
+      }
+
+      if (customCount && customCount !== 'all') {
+        pool = pool.slice(0, parseInt(customCount, 10));
+      }
+
+      state.sessionQuestions = pool.map(q => {
+        const opts = q.options.map((text, idx) => ({ text, origIdx: idx }));
+        return {
+          ...q,
+          displayOptions: state.shuffleA ? shuffleArray(opts) : opts
+        };
+      });
+
+      renderWorkspace();
+    }
+
+    // =========================================================================
+    // 5. RENDERING UI
+    // =========================================================================
+    function updateStatsUI() {
+      const total = QUESTIONS.length;
+      const mastered = savedData.mastered.length;
+      const wrong = savedData.wrongBank.length;
+      const pct = Math.round((mastered / total) * 100);
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statMastered').textContent = mastered;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('wrongBadge').textContent = wrong;
+      document.getElementById('statPercent').textContent = pct + '%';
+      document.getElementById('statProgressBar').style.width = pct + '%';
+    }
+
+    function renderLessonFilters() {
+      const container = document.getElementById('lessonFilters');
+      container.innerHTML = LESSONS.map(l => {
+        const active = state.lesson === l.key;
+        const cls = active
+          ? 'bg-indigo-600 text-white shadow-sm'
+          : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
+        return `<button onclick="selectLesson('${l.key}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${cls}">${l.label}</button>`;
+      }).join('');
+    }
+
+    function renderModeButtons() {
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const isActive = btn.dataset.mode === state.mode;
+        if (isActive) {
+          btn.className = 'mode-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
+        } else {
+          btn.className = 'mode-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+        }
+      });
+
+      const examBar = document.getElementById('examConfigBar');
+      if (state.mode === 'exam') {
+        examBar.classList.remove('hidden');
+        examBar.classList.add('flex');
+      } else {
+        examBar.classList.add('hidden');
+        examBar.classList.remove('flex');
+      }
+    }
+
+    function renderWorkspace() {
+      const emptyEl = document.getElementById('emptyState');
+      const cardEl = document.getElementById('questionCard');
+      const navGrid = document.getElementById('navGrid');
+
+      if (state.sessionQuestions.length === 0) {
+        emptyEl.classList.remove('hidden');
+        cardEl.classList.add('hidden');
+        navGrid.innerHTML = '<p class="col-span-full text-xs text-slate-400 text-center py-4">Không có câu hỏi</p>';
+        document.getElementById('navCounter').textContent = '0/0';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      cardEl.classList.remove('hidden');
+
+      renderCurrentQuestion();
+      renderNavGrid();
+    }
+
+    function renderCurrentQuestion() {
+      const q = state.sessionQuestions[state.currentIdx];
+      const total = state.sessionQuestions.length;
+      const chosen = state.userAnswers[q.id];
+      const hasAnswered = chosen !== undefined;
+      const showFeedback = (state.mode !== 'exam' && hasAnswered) || (state.mode === 'exam' && state.examSubmitted);
+
+      document.getElementById('qNumberBadge').textContent = `Câu ${state.currentIdx + 1} / ${total}`;
+      document.getElementById('qLessonBadge').textContent = `${q.lesson} • ID #${q.id}`;
+      document.getElementById('qText').textContent = q.question;
+      document.getElementById('quizProgressBar').style.width = `${((state.currentIdx + 1) / total) * 100}%`;
+
+      // Flag button state
+      const btnFlag = document.getElementById('btnFlag');
+      const isFlagged = state.flagged.has(q.id);
+      if (isFlagged) {
+        btnFlag.classList.add('bg-amber-100', 'border-amber-400', 'text-amber-800', 'dark:bg-amber-950/70', 'dark:text-amber-300');
+        document.getElementById('flagText').textContent = 'Đã đánh dấu';
+      } else {
+        btnFlag.classList.remove('bg-amber-100', 'border-amber-400', 'text-amber-800', 'dark:bg-amber-950/70', 'dark:text-amber-300');
+        document.getElementById('flagText').textContent = 'Đánh dấu';
+      }
+
+      // Timer & Submit buttons visibility
+      const timerBox = document.getElementById('timerBox');
+      const btnSubmit = document.getElementById('btnSubmitExam');
+      const btnSubmitSide = document.getElementById('btnSubmitExamSide');
+      if (state.mode === 'exam' && state.examRunning && !state.examSubmitted) {
+        timerBox.classList.remove('hidden');
+        timerBox.classList.add('flex');
+        btnSubmit.classList.remove('hidden');
+        btnSubmitSide.classList.remove('hidden');
+      } else {
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+        btnSubmit.classList.add('hidden');
+        btnSubmitSide.classList.add('hidden');
+      }
+
+      // Options
+      const letters = ['A', 'B', 'C', 'D'];
+      const optsHtml = q.displayOptions.map((opt, idx) => {
+        const isSelected = chosen === opt.origIdx;
+        const isCorrectOpt = opt.origIdx === q.answer;
+
+        let styleCls = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30';
+        let badgeCls = 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+        let statusIcon = '';
+
+        if (showFeedback) {
+          if (isCorrectOpt) {
+            styleCls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100 ring-1 ring-emerald-500';
+            badgeCls = 'bg-emerald-600 text-white';
+            statusIcon = '<span class="ml-auto text-emerald-600 dark:text-emerald-400 font-bold text-base">✔</span>';
+          } else if (isSelected && !isCorrectOpt) {
+            styleCls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100 ring-1 ring-rose-500';
+            badgeCls = 'bg-rose-600 text-white';
+            statusIcon = '<span class="ml-auto text-rose-600 dark:text-rose-400 font-bold text-base">✘</span>';
+          } else {
+            styleCls = 'border-slate-200 dark:border-slate-800 opacity-60';
+          }
+        } else if (isSelected) {
+          styleCls = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 ring-1 ring-indigo-600';
+          badgeCls = 'bg-indigo-600 text-white';
+        }
+
+        const disabledAttr = (state.mode !== 'exam' && hasAnswered) || state.examSubmitted ? 'disabled' : '';
+
+        return `
+          <button onclick="selectOption(${opt.origIdx})" ${disabledAttr}
+            class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-start gap-3 transition duration-150 ${styleCls} disabled:cursor-default">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeCls}">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base leading-snug font-medium flex-1">${opt.text}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+      document.getElementById('optionsContainer').innerHTML = optsHtml;
+
+      // Explanation
+      const expBox = document.getElementById('explanationBox');
+      if (showFeedback) {
+        const isCorrect = chosen === q.answer;
+        expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'dark:bg-emerald-950/30', 'dark:border-emerald-800', 'bg-rose-50', 'border-rose-200', 'dark:bg-rose-950/30', 'dark:border-rose-800');
+        if (isCorrect) {
+          expBox.classList.add('bg-emerald-50', 'border-emerald-200', 'dark:bg-emerald-950/30', 'dark:border-emerald-800');
+          document.getElementById('expIcon').textContent = '✅';
+          document.getElementById('expTitle').textContent = 'Chính xác! Giải thích:';
+          document.getElementById('expTitle').className = 'font-bold mb-1 text-emerald-700 dark:text-emerald-400';
+        } else {
+          expBox.classList.add('bg-rose-50', 'border-rose-200', 'dark:bg-rose-950/30', 'dark:border-rose-800');
+          document.getElementById('expIcon').textContent = '💡';
+          document.getElementById('expTitle').textContent = chosen === undefined ? 'Chưa trả lời! Giải thích:' : 'Chưa đúng! Giải thích:';
+          document.getElementById('expTitle').className = 'font-bold mb-1 text-rose-700 dark:text-rose-400';
+        }
+        document.getElementById('expText').textContent = q.explanation;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Prev / Next buttons
+      document.getElementById('btnPrev').disabled = state.currentIdx === 0;
+      document.getElementById('btnNext').disabled = state.currentIdx === total - 1;
+    }
+
+    function renderNavGrid() {
+      const total = state.sessionQuestions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      document.getElementById('navCounter').textContent = `${answeredCount}/${total} đã làm`;
+
+      const html = state.sessionQuestions.map((q, idx) => {
+        const chosen = state.userAnswers[q.id];
+        const isCurrent = idx === state.currentIdx;
+        const isFlagged = state.flagged.has(q.id);
+        const showFeedback = (state.mode !== 'exam' && chosen !== undefined) || (state.mode === 'exam' && state.examSubmitted);
+
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        if (showFeedback) {
+          if (chosen === q.answer) {
+            cls = 'bg-emerald-500 text-white';
+          } else {
+            cls = 'bg-rose-500 text-white';
+          }
+        } else if (chosen !== undefined) {
+          cls = 'bg-indigo-600 text-white';
+        }
+
+        if (isFlagged) {
+          cls += ' ring-2 ring-amber-400';
+        }
+        if (isCurrent) {
+          cls += ' ring-2 ring-offset-2 ring-blue-600 dark:ring-offset-slate-900 scale-105 font-extrabold';
+        }
+
+        return `
+          <button onclick="jumpTo(${idx})" class="h-9 rounded-lg text-xs font-bold transition ${cls}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('navGrid').innerHTML = html;
+    }
+
+    // =========================================================================
+    // 6. INTERACTIONS
+    // =========================================================================
+    function selectOption(origIdx) {
+      const q = state.sessionQuestions[state.currentIdx];
+      if (!q) return;
+      if (state.mode !== 'exam' && state.userAnswers[q.id] !== undefined) return;
+      if (state.mode === 'exam' && state.examSubmitted) return;
+
+      state.userAnswers[q.id] = origIdx;
+
+      if (state.mode !== 'exam') {
+        if (origIdx === q.answer) {
+          markCorrect(q.id);
+          if (state.mode === 'wrong') {
+            showToast('✔ Đã thuộc! Câu này sẽ được gỡ khỏi danh sách sai.');
+          }
+        } else {
+          markWrong(q.id);
+        }
+      }
+
+      renderCurrentQuestion();
+      renderNavGrid();
+    }
+
+    function jumpTo(idx) {
+      if (idx < 0 || idx >= state.sessionQuestions.length) return;
+      state.currentIdx = idx;
+      renderCurrentQuestion();
+      renderNavGrid();
+    }
+
+    function switchMode(newMode) {
+      state.mode = newMode;
+      state.examRunning = false;
+      clearInterval(state.timerInterval);
+      renderModeButtons();
+
+      if (newMode === 'exam') {
+        startExamSession();
+      } else {
+        buildSession();
+      }
+    }
+
+    function selectLesson(lessonKey) {
+      state.lesson = lessonKey;
+      renderLessonFilters();
+      if (state.mode === 'exam') {
+        startExamSession();
+      } else {
+        buildSession();
+      }
+    }
+
+    function startExamSession() {
+      const countVal = document.getElementById('examCount').value;
+      const mins = parseInt(document.getElementById('examTime').value, 10);
+      state.examTotalSec = mins * 60;
+      state.timeLeftSec = state.examTotalSec;
+      state.examRunning = true;
+
+      buildSession(countVal);
+
+      document.getElementById('timerText').textContent = formatTime(state.timeLeftSec);
+      state.timerInterval = setInterval(() => {
+        state.timeLeftSec--;
+        document.getElementById('timerText').textContent = formatTime(Math.max(0, state.timeLeftSec));
+        if (state.timeLeftSec <= 0) {
+          clearInterval(state.timerInterval);
+          showToast('⏰ Hết giờ! Hệ thống tự động nộp bài.');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function submitExam() {
+      if (state.examSubmitted) return;
+      clearInterval(state.timerInterval);
+      state.examSubmitted = true;
+      state.examRunning = false;
+
+      let correct = 0;
+      const total = state.sessionQuestions.length;
+      const lessonStats = {};
+
+      state.sessionQuestions.forEach(q => {
+        if (!lessonStats[q.lesson]) lessonStats[q.lesson] = { correct: 0, total: 0 };
+        lessonStats[q.lesson].total++;
+
+        const chosen = state.userAnswers[q.id];
+        if (chosen === q.answer) {
+          correct++;
+          lessonStats[q.lesson].correct++;
+          markCorrect(q.id);
+        } else {
+          markWrong(q.id);
+        }
+      });
+
+      const score10 = total > 0 ? ((correct / total) * 10).toFixed(1) : '0.0';
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const usedSec = state.examTotalSec - Math.max(0, state.timeLeftSec);
+
+      document.getElementById('resScore10').textContent = score10;
+      document.getElementById('resCorrect').textContent = `${correct} / ${total}`;
+      document.getElementById('resWrong').textContent = `${total - correct}`;
+      document.getElementById('resPercent').textContent = `${pct}%`;
+      document.getElementById('resSub').textContent = `Thời gian làm bài: ${formatTime(usedSec)}`;
+      document.getElementById('resTitle').textContent =
+        pct >= 80 ? 'Xuất sắc! Sẵn sàng đi thi đạt A+' :
+        pct >= 50 ? 'Khá tốt! Hãy ôn kỹ các câu sai nhé' :
+        'Cần ôn thêm! Xem lại Tóm tắt tủ & câu sai';
+
+      // Render Breakdown
+      const bdHtml = Object.entries(lessonStats).map(([lesson, st]) => {
+        const lPct = Math.round((st.correct / st.total) * 100);
+        const barColor = lPct >= 80 ? 'bg-emerald-500' : lPct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span>${lesson}</span>
+              <span>${st.correct}/${st.total} (${lPct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width: ${lPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('resBreakdown').innerHTML = bdHtml;
+      document.getElementById('resultSection').classList.remove('hidden');
+
+      renderCurrentQuestion();
+      renderNavGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 7. EVENT LISTENERS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+    });
+
+    document.getElementById('chkShuffleQ').addEventListener('change', (e) => {
+      state.shuffleQ = e.target.checked;
+      if (state.mode !== 'exam') buildSession();
+    });
+
+    document.getElementById('chkShuffleA').addEventListener('change', (e) => {
+      state.shuffleA = e.target.checked;
+      if (state.mode !== 'exam') buildSession();
+    });
+
+    document.getElementById('btnStartExam').addEventListener('click', startExamSession);
+    document.getElementById('btnSubmitExam').addEventListener('click', submitExam);
+    document.getElementById('btnSubmitExamSide').addEventListener('click', submitExam);
+
+    document.getElementById('btnPrev').addEventListener('click', () => jumpTo(state.currentIdx - 1));
+    document.getElementById('btnNext').addEventListener('click', () => jumpTo(state.currentIdx + 1));
+
+    document.getElementById('btnFlag').addEventListener('click', () => {
+      const q = state.sessionQuestions[state.currentIdx];
+      if (!q) return;
+      if (state.flagged.has(q.id)) state.flagged.delete(q.id);
+      else state.flagged.add(q.id);
+      renderCurrentQuestion();
+      renderNavGrid();
+    });
+
+    document.getElementById('btnReviewAll').addEventListener('click', () => {
+      document.getElementById('quizWorkspace').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('btnRetryWrongExam').addEventListener('click', () => switchMode('wrong'));
+    document.getElementById('btnNewExam').addEventListener('click', startExamSession);
+
+    // Modals
+    const cheatModal = document.getElementById('cheatModal');
+    document.getElementById('btnCheatSheet').addEventListener('click', () => {
+      cheatModal.classList.remove('hidden');
+      cheatModal.classList.add('flex');
+    });
+    document.getElementById('closeCheatModal').addEventListener('click', () => {
+      cheatModal.classList.add('hidden');
+      cheatModal.classList.remove('flex');
+    });
+    cheatModal.addEventListener('click', (e) => {
+      if (e.target === cheatModal) {
+        cheatModal.classList.add('hidden');
+        cheatModal.classList.remove('flex');
+      }
+    });
+
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('btnResetModal').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancelReset').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirmReset').addEventListener('click', () => {
+      savedData = { mastered: [], wrongBank: [] };
+      saveProgress();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      showToast('🔄 Đã đặt lại toàn bộ tiến độ học.');
+      buildSession();
+    });
+
+    // Dark Mode
+    function initTheme() {
+      const savedTheme = localStorage.getItem('fit_haui_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('fit_haui_theme', isDark ? 'dark' : 'light');
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (!cheatModal.classList.contains('hidden') || !resetModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          cheatModal.classList.add('hidden'); cheatModal.classList.remove('flex');
+          resetModal.classList.add('hidden'); resetModal.classList.remove('flex');
+        }
+        return;
+      }
+      if (state.sessionQuestions.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const mapKey = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+      if (key in mapKey) {
+        const q = state.sessionQuestions[state.currentIdx];
+        const opt = q.displayOptions[mapKey[key]];
+        if (opt) selectOption(opt.origIdx);
+      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        if (state.currentIdx < state.sessionQuestions.length - 1) jumpTo(state.currentIdx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        if (state.currentIdx > 0) jumpTo(state.currentIdx - 1);
+      }
+    });
+
+    // =========================================================================
+    // 8. INIT
+    // =========================================================================
+    initTheme();
+    updateStatsUI();
+    renderLessonFilters();
+    renderModeButtons();
+    buildSession();
+  </script>
+</body>
+</html>
